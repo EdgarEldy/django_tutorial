@@ -11,3 +11,7 @@ from django.apps import AppConfig
 class AccountsConfig(AppConfig):
     """Registers the application under the `accounts` label."""
     name = "apps.accounts"
+
+    def ready(self):
+        """Connect the signal receivers once the models are loaded."""
+        from apps.accounts import signals  # noqa: F401
