@@ -501,19 +501,27 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 ### Tasks
 
-- [ ] Create the `apps/customers` app, `Customer` model, migration
-- [ ] Telephone format validator, case-insensitive unique email
-- [ ] Form, views, search on names and email
-- [ ] Admin registration
-- [ ] Tests: validation, duplicate email, search, access rules
+- [x] Create the `apps/customers` app, `Customer` model, migration
+- [x] Telephone format validator, case-insensitive unique email
+- [x] Form, views, search on names and email
+- [x] Admin registration
+- [x] Tests: validation, duplicate email, search, access rules
 
 ### Django concepts in practice
 
-- [ ] Custom model field and reusable validator for telephone numbers
-- [ ] Raw SQL with parameters (`Manager.raw`) for one report, compared with the ORM
-- [ ] Data import management command with validation and a transaction per file
-- [ ] Time zones and localised formats, `django.contrib.humanize`
-- [ ] Internationalisation: `gettext_lazy`, `{% translate %}`, French and English messages, `LocaleMiddleware`
+- [x] Custom model field and reusable validator for telephone numbers
+- [x] Raw SQL with parameters (`Manager.raw`) for one report, compared with the ORM
+- [x] Data import management command with validation and a transaction per file
+- [x] Time zones and localised formats, `django.contrib.humanize`
+- [x] Internationalisation: `gettext_lazy`, `{% translate %}`, French and English messages, `LocaleMiddleware`
+
+### Configuration notes
+
+- `python manage.py import_customers customers.csv` imports a file entirely or not at all.
+- The interface is in English and French; the switch in the toolbar posts to `/i18n/setlang/`.
+- Dates are shown in the time zone of the browser (`timezone` cookie), stored in UTC.
+- `locale/fr/LC_MESSAGES/django.mo` is committed, so GNU gettext is only needed to change the
+  messages (`python manage.py makemessages -l fr`, then `compilemessages`).
 
 ## feature/orders
 
