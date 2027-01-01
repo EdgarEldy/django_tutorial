@@ -1,0 +1,1 @@
+<span class="badge {% if order.status == 'CONFIRMED' %}badge-success{% elif order.status == 'CANCELLED' %}badge-danger{% else %}badge-warning{% endif %}">{{ order.get_status_display }}</span>
