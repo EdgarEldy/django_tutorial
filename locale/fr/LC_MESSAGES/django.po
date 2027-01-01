@@ -457,6 +457,9 @@ msgstr "Réinitialisation de votre mot de passe ShopAdmin"
 msgid "Revenue"
 msgstr "Chiffre d'affaires"
 
+msgid "Role"
+msgstr "Rôle"
+
 msgid "Roles"
 msgstr "Rôles"
 
@@ -595,6 +598,9 @@ msgstr "Cette commande n'existe plus."
 msgid "This product has been ordered and cannot be deleted. Deactivate it instead."
 msgstr "Ce produit a été commandé et ne peut pas être supprimé. Désactivez-le plutôt."
 
+msgid "This role has no permission."
+msgstr "Ce rôle n’a aucune permission."
+
 msgid "Toggle theme"
 msgstr "Changer de thème"
 
@@ -619,6 +625,9 @@ msgstr "Nom d'utilisateur ou e-mail"
 
 msgid "Users"
 msgstr "Utilisateurs"
+
+msgid "View"
+msgstr "Consulter"
 
 msgid "Welcome back."
 msgstr "Heureux de vous revoir."
