@@ -1,7 +1,7 @@
 """A category, its figures and its products ranked by price.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -23,7 +23,7 @@ class CategoryDetailView(DetailView):
         """Fetch the products in one extra query."""
         products = Product.objects.visible_to(self.request.user).with_price_rank().order_by("price_rank", "pk")
         return (
-            Category.objects.with_product_count(only_active=not self.request.user.is_staff)
+            Category.objects.with_product_count(only_active=not self.request.user.has_perm("catalog.change_product"))
             .with_top_product()
             .prefetch_related(Prefetch("products", queryset=products, to_attr="ranked_products"))
         )

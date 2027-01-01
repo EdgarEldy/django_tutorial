@@ -10,7 +10,7 @@
       <span class="card-title">{{ customer }}</span>
       <div class="page-actions">
         <a class="btn btn-outline" href="{% url 'customers_index' %}">{% translate "Back to customers" %}</a>
-        <a class="btn btn-primary" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>
+        {% if perms.customers.change_customer %}<a class="btn btn-primary" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
       </div>
     </div>
     <div class="card-body">
@@ -19,8 +19,33 @@
         <dt>{% translate "Telephone" %}</dt><dd>{{ customer.telephone }}</dd>
         <dt>{% translate "Address" %}</dt><dd>{{ customer.address }}</dd>
         <dt>{% translate "Added" %}</dt><dd>{{ customer.created_at|date:"DATETIME_FORMAT" }}</dd>
+        {% if perms.orders.view_order %}<dt>{% translate "Total of confirmed orders" %}</dt><dd>{{ confirmed_total|floatformat:2 }}</dd>{% endif %}
       </dl>
     </div>
+  </div>
+  {% if perms.orders.view_order %}
+  <div class="card card-table card-spaced">
+    <div class="card-header"><span class="card-title">{% translate "Ordered products" %}</span></div>
+    {% if ordered_items %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{% translate "Product" %}</th><th>{% translate "Order" %}</th><th>{% translate "Quantity" %}</th><th>{% translate "Unit price" %}</th><th>{% translate "Line total" %}</th></tr></thead>
+          <tbody>
+            {% for item in ordered_items %}
+              <tr>
+                <td><a href="{{ item.product.get_absolute_url }}">{{ item.product }}</a></td>
+                <td><a href="{{ item.order.get_absolute_url }}">{{ item.order }}</a></td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unit_price }}</td>
+                <td>{{ item.subtotal }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">{% translate "No ordered product yet" %}</div>
+    {% endif %}
   </div>
   <div class="card card-table card-spaced">
     <div class="card-header"><span class="card-title">{% translate "Orders" %}</span></div>
@@ -44,4 +69,5 @@
       <div class="empty-state">{% translate "No orders yet" %}</div>
     {% endif %}
   </div>
+  {% endif %}
 {% endblock %}

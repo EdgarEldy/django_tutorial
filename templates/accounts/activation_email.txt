@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.get_username %}Hello {{ name }},{% endblocktranslate %}
+
+{% translate "Open this link to activate your ShopAdmin account:" %}
+{{ link }}
+
+{% translate "Ignore this message if you did not create it." %}
+{% endautoescape %}

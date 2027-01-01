@@ -3,6 +3,10 @@ msgid ""
 msgstr "Project-Id-Version: django_tutorial\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #, python-format
+msgid "%(count)d accounts updated."
+msgstr "%(count)d comptes mis à jour."
+
+#, python-format
 msgid "%(count)s orders confirmed."
 msgstr "%(count)s commandes confirmées."
 
@@ -19,12 +23,19 @@ msgid ", average price %(average)s"
 msgstr ", prix moyen %(average)s"
 
 #, python-format
+msgid ", created %(value)s"
+msgstr ", créée le %(value)s"
+
+#, python-format
 msgid ", most expensive: %(name)s"
 msgstr ", le plus cher : %(name)s"
 
 #, python-format
 msgid ", total price %(value)s"
 msgstr ", prix total %(value)s"
+
+msgid "A built-in role cannot be deleted."
+msgstr "Un rôle prédéfini ne peut pas être supprimé."
 
 msgid "A customer with that email already exists."
 msgstr "Un client avec cette adresse e-mail existe déjà."
@@ -47,8 +58,23 @@ msgstr "Un utilisateur avec ce nom existe déjà."
 msgid "A username cannot contain the @ character."
 msgstr "Un nom d'utilisateur ne peut pas contenir le caractère @."
 
+msgid "Access denied"
+msgstr "Accès refusé"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Action"
+msgstr "Action"
+
 msgid "Actions"
 msgstr "Actions"
+
+msgid "Activate your ShopAdmin account"
+msgstr "Activez votre compte ShopAdmin"
+
+msgid "Activate your account"
+msgstr "Activer votre compte"
 
 msgid "Active"
 msgstr "Actif"
@@ -65,11 +91,17 @@ msgstr "Ajouté"
 msgid "Address"
 msgstr "Adresse"
 
+msgid "Admin"
+msgstr "Administration"
+
 msgid "All categories"
 msgstr "Toutes les catégories"
 
 msgid "All customers"
 msgstr "Tous les clients"
+
+msgid "All products"
+msgstr "Tous les produits"
 
 msgid "All statuses"
 msgstr "Tous les états"
@@ -87,6 +119,12 @@ msgstr "Un produit inactif ne peut pas être commandé : %(names)s."
 msgid "An order needs at least one line."
 msgstr "Une commande doit contenir au moins une ligne."
 
+msgid "Anyone with this link can download the datasheet for 24 hours."
+msgstr "Toute personne ayant ce lien peut télécharger la fiche pendant 24 heures."
+
+msgid "Available permissions"
+msgstr "Permissions disponibles"
+
 msgid "Back to categories"
 msgstr "Retour aux catégories"
 
@@ -99,8 +137,14 @@ msgstr "Retour aux commandes"
 msgid "Back to products"
 msgstr "Retour aux produits"
 
+msgid "Back to roles"
+msgstr "Retour aux rôles"
+
 msgid "Back to sign in"
 msgstr "Retour à la connexion"
+
+msgid "Back to the dashboard"
+msgstr "Retour au tableau de bord"
 
 msgid "Cancel"
 msgstr "Annuler"
@@ -138,6 +182,9 @@ msgstr "Choisissez un nouveau mot de passe ici :"
 msgid "Close"
 msgstr "Fermer"
 
+msgid "Code"
+msgstr "Code"
+
 msgid "Confirm"
 msgstr "Confirmer"
 
@@ -172,6 +219,9 @@ msgstr "Créer une commande"
 msgid "Create product"
 msgstr "Créer un produit"
 
+msgid "Create role"
+msgstr "Créer un rôle"
+
 msgid "Create your account."
 msgstr "Créez votre compte."
 
@@ -180,6 +230,9 @@ msgstr "Créée le"
 
 msgid "Created by"
 msgstr "Créée par"
+
+msgid "Current password"
+msgstr "Mot de passe actuel"
 
 msgid "Customer"
 msgstr "Client"
@@ -215,6 +268,12 @@ msgstr "Supprimer la commande"
 msgid "Delete product"
 msgstr "Supprimer le produit"
 
+msgid "Delete role"
+msgstr "Supprimer le rôle"
+
+msgid "Delete user"
+msgstr "Supprimer l'utilisateur"
+
 msgid "Deleting..."
 msgstr "Suppression..."
 
@@ -245,6 +304,15 @@ msgstr "Modifier la commande"
 msgid "Edit product"
 msgstr "Modifier le produit"
 
+msgid "Edit profile"
+msgstr "Modifier le profil"
+
+msgid "Edit role"
+msgstr "Modifier le rôle"
+
+msgid "Edit user"
+msgstr "Modifier l'utilisateur"
+
 msgid "Email"
 msgstr "E-mail"
 
@@ -260,6 +328,9 @@ msgstr "Exporter en CSV"
 msgid "Filter"
 msgstr "Filtrer"
 
+msgid "First name"
+msgstr "Prénom"
+
 msgid "Forgot password"
 msgstr "Mot de passe oublié"
 
@@ -270,17 +341,44 @@ msgstr "Mot de passe oublié ?"
 msgid "Hello %(name)s,"
 msgstr "Bonjour %(name)s,"
 
+msgid "Help"
+msgstr "Aide"
+
+msgid "Hide"
+msgstr "Masquer"
+
 msgid "History"
 msgstr "Historique"
 
 msgid "If an account matches this email, a reset link has been sent to it."
 msgstr "Si un compte correspond à cet e-mail, un lien de réinitialisation lui a été envoyé."
 
+msgid "Ignore this message if you did not create it."
+msgstr "Ignorez ce message si vous n'avez pas créé ce compte."
+
 msgid "Ignore this message if you did not request it."
 msgstr "Ignorez ce message si vous n'êtes pas à l'origine de la demande."
 
 msgid "Inactive"
 msgstr "Inactif"
+
+msgid "Invalid link"
+msgstr "Lien non valide"
+
+msgid "Last name"
+msgstr "Nom"
+
+msgid "Line total"
+msgstr "Total de la ligne"
+
+msgid "Lock"
+msgstr "Verrouiller"
+
+msgid "Lock selected accounts"
+msgstr "Verrouiller les comptes sélectionnés"
+
+msgid "Locked"
+msgstr "Verrouillé"
 
 msgid "Main"
 msgstr "Principal"
@@ -312,6 +410,9 @@ msgstr "Nom, de A à Z"
 msgid "Name, Z to A"
 msgstr "Nom, de Z à A"
 
+msgid "Needed to change the email address."
+msgstr "Nécessaire pour changer l'adresse e-mail."
+
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
@@ -330,14 +431,23 @@ msgstr "Aucune commande confirmée"
 msgid "No customers found"
 msgstr "Aucun client trouvé"
 
+msgid "No description"
+msgstr "Aucune description"
+
 msgid "No description."
 msgstr "Aucune description."
+
+msgid "No ordered product yet"
+msgstr "Aucun produit commandé"
 
 msgid "No orders found"
 msgstr "Aucune commande trouvée"
 
 msgid "No orders yet"
 msgstr "Aucune commande"
+
+msgid "No permission"
+msgstr "Aucune permission"
 
 msgid "No product in this category"
 msgstr "Aucun produit dans cette catégorie"
@@ -348,17 +458,29 @@ msgstr "Aucun produit trouvé"
 msgid "No result"
 msgstr "Aucun résultat"
 
+msgid "No role"
+msgstr "Aucun rôle"
+
 msgid "Number"
 msgstr "Numéro"
 
 msgid "Only a pending order can be changed or deleted."
 msgstr "Seule une commande en attente peut être modifiée ou supprimée."
 
+msgid "Open the link we sent you to activate your account."
+msgstr "Ouvrez le lien que nous vous avons envoyé pour activer votre compte."
+
+msgid "Open this link to activate your ShopAdmin account:"
+msgstr "Ouvrez ce lien pour activer votre compte ShopAdmin :"
+
 msgid "Order"
 msgstr "Commande"
 
 msgid "Order lines"
 msgstr "Lignes de commande"
+
+msgid "Ordered products"
+msgstr "Produits commandés"
 
 msgid "Orders"
 msgstr "Commandes"
@@ -373,6 +495,9 @@ msgstr "PDF de 2 Mo au plus."
 msgid "Page %(number)s of %(total)s"
 msgstr "Page %(number)s sur %(total)s"
 
+msgid "Page not found"
+msgstr "Page introuvable"
+
 msgid "Pages"
 msgstr "Pages"
 
@@ -384,6 +509,12 @@ msgstr "En attente"
 
 msgid "Pending orders"
 msgstr "Commandes en attente"
+
+msgid "Permission"
+msgstr "Permission"
+
+msgid "Permissions"
+msgstr "Permissions"
 
 msgid "Previous page"
 msgstr "Page précédente"
@@ -403,6 +534,9 @@ msgstr "Produits"
 msgid "Products by price"
 msgstr "Produits par prix"
 
+msgid "Profile"
+msgstr "Profil"
+
 msgid "Quantity"
 msgstr "Quantité"
 
@@ -411,6 +545,12 @@ msgstr "Augmenter le prix de 10 %%"
 
 msgid "Rank"
 msgstr "Rang"
+
+msgid "Recent order value"
+msgstr "Valeur des commandes récentes"
+
+msgid "Recent orders"
+msgstr "Commandes récentes"
 
 msgid "Remember me"
 msgstr "Se souvenir de moi"
@@ -424,11 +564,23 @@ msgstr "Retirer la fiche technique"
 msgid "Request a new link"
 msgstr "Demander un nouveau lien"
 
+msgid "Required. 150 characters or fewer. Letters, digits and ./+/-/_ only."
+msgstr "Requis. 150 caractères maximum. Uniquement des lettres, des chiffres et les caractères . + - _"
+
 msgid "Reset your ShopAdmin password"
 msgstr "Réinitialisation de votre mot de passe ShopAdmin"
 
+msgid "Resource"
+msgstr "Ressource"
+
 msgid "Revenue"
 msgstr "Chiffre d'affaires"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "Roles"
+msgstr "Rôles"
 
 msgid "Sales summary"
 msgstr "Synthèse des ventes"
@@ -448,8 +600,17 @@ msgstr "Rechercher"
 msgid "Search by name"
 msgstr "Rechercher par nom"
 
+msgid "Send a new link"
+msgstr "Envoyer un nouveau lien"
+
 msgid "Send link"
 msgstr "Envoyer le lien"
+
+msgid "Server error"
+msgstr "Erreur du serveur"
+
+msgid "Show"
+msgstr "Afficher"
 
 msgid "Sign in"
 msgstr "Se connecter"
@@ -459,6 +620,9 @@ msgstr "Se déconnecter"
 
 msgid "Sign up"
 msgstr "S'inscrire"
+
+msgid "Something went wrong on our side. Please try again later."
+msgstr "Une erreur s'est produite de notre côté. Réessayez plus tard."
 
 msgid "Status"
 msgstr "État"
@@ -471,6 +635,15 @@ msgstr "Sous-total"
 
 msgid "Telephone"
 msgstr "Téléphone"
+
+msgid "Temporary link"
+msgstr "Lien temporaire"
+
+msgid "The account has been locked."
+msgstr "Le compte a été verrouillé."
+
+msgid "The account has been unlocked."
+msgstr "Le compte a été déverrouillé."
 
 msgid "The category has been created."
 msgstr "La catégorie a été créée."
@@ -514,6 +687,9 @@ msgstr "La commande a été supprimée."
 msgid "The order has been updated."
 msgstr "La commande a été modifiée."
 
+msgid "The page you asked for does not exist or has been removed."
+msgstr "La page demandée n'existe pas ou a été supprimée."
+
 msgid "The password needs at least one letter, one digit and one symbol."
 msgstr "Le mot de passe doit contenir au moins une lettre, un chiffre et un symbole."
 
@@ -526,11 +702,29 @@ msgstr "Le produit a été supprimé."
 msgid "The product has been updated."
 msgstr "Le produit a été modifié."
 
+msgid "The role has been created."
+msgstr "Le rôle a été créé."
+
+msgid "The role has been deleted."
+msgstr "Le rôle a été supprimé."
+
+msgid "The role has been updated."
+msgstr "Le rôle a été modifié."
+
 msgid "The total of the order is too large."
 msgstr "Le total de la commande est trop élevé."
 
 msgid "The unit price must be greater than 0."
 msgstr "Le prix unitaire doit être supérieur à 0."
+
+msgid "The user has been deleted."
+msgstr "L'utilisateur a été supprimé."
+
+msgid "The user has been updated."
+msgstr "L'utilisateur a été modifié."
+
+msgid "This activation link has expired or was already used."
+msgstr "Ce lien d'activation a expiré ou a déjà été utilisé."
 
 msgid "This category already has a product with that name."
 msgstr "Cette catégorie contient déjà un produit portant ce nom."
@@ -556,6 +750,12 @@ msgstr "Cette commande n'existe plus."
 msgid "This product has been ordered and cannot be deleted. Deactivate it instead."
 msgstr "Ce produit a été commandé et ne peut pas être supprimé. Désactivez-le plutôt."
 
+msgid "This role has no permission."
+msgstr "Ce rôle n’a aucune permission."
+
+msgid "This user has recorded activity and cannot be deleted. Lock the account instead."
+msgstr "Cet utilisateur a une activité enregistrée et ne peut pas être supprimé. Verrouillez plutôt le compte."
+
 msgid "Toggle theme"
 msgstr "Changer de thème"
 
@@ -565,6 +765,9 @@ msgstr "Trop de tentatives. Réessayez dans quelques minutes."
 msgid "Total"
 msgstr "Total"
 
+msgid "Total of confirmed orders"
+msgstr "Total des commandes confirmées"
+
 #, python-format
 msgid "Total: %(total)s"
 msgstr "Total : %(total)s"
@@ -572,11 +775,29 @@ msgstr "Total : %(total)s"
 msgid "Unit price"
 msgstr "Prix unitaire"
 
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+msgid "Unlock selected accounts"
+msgstr "Déverrouiller les comptes sélectionnés"
+
 msgid "Updated"
 msgstr "Modifiée"
 
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
 msgid "Username or email"
 msgstr "Nom d'utilisateur ou e-mail"
+
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgid "View"
+msgstr "Consulter"
+
+msgid "View all"
+msgstr "Tout voir"
 
 msgid "Welcome back."
 msgstr "Heureux de vous revoir."
@@ -593,8 +814,17 @@ msgstr "Mots du nom ou de la description"
 msgid "You can now sign in with your new password."
 msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
 
-msgid "Your account has been created."
-msgstr "Votre compte a été créé."
+msgid "You cannot delete your own account."
+msgstr "Vous ne pouvez pas supprimer votre propre compte."
+
+msgid "You cannot lock your own account."
+msgstr "Vous ne pouvez pas verrouiller votre propre compte."
+
+msgid "You do not have permission to see this page."
+msgstr "Vous n'avez pas le droit de voir cette page."
+
+msgid "Your account is active. You can sign in."
+msgstr "Votre compte est actif. Vous pouvez vous connecter."
 
 #, python-format
 msgid "Your order %(number)s is confirmed"
@@ -603,6 +833,15 @@ msgstr "Votre commande %(number)s est confirmée"
 #, python-format
 msgid "Your order %(number)s is confirmed."
 msgstr "Votre commande %(number)s est confirmée."
+
+msgid "Your password has been changed."
+msgstr "Votre mot de passe a été changé."
+
+msgid "Your password is incorrect."
+msgstr "Votre mot de passe est incorrect."
+
+msgid "Your profile has been updated."
+msgstr "Votre profil a été mis à jour."
 
 msgid "active"
 msgstr "actif"

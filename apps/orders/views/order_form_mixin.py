@@ -1,21 +1,22 @@
 """The order and its lines, saved together by the service.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
 from django.contrib import messages
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.exceptions import ValidationError
 from django.urls import reverse_lazy
 
-from apps.core.mixins import ModalFormMixin, StaffRequiredMixin
-from apps.orders import services
+from apps.core.mixins import ModalFormMixin
+from apps.orders import selectors, services
 from apps.orders.forms import OrderForm, OrderItemFormSet
 from apps.orders.models import Order
 
 
-class OrderFormMixin(StaffRequiredMixin, ModalFormMixin):
+class OrderFormMixin(PermissionRequiredMixin, ModalFormMixin):
     """The order and its lines, saved together by the service."""
 
     model = Order
@@ -23,6 +24,10 @@ class OrderFormMixin(StaffRequiredMixin, ModalFormMixin):
     success_url = reverse_lazy("orders_index")
     fragment_template_name = "orders/order_form_fragment.html"
     page_template_name = "orders/order_form_page.html"
+
+    def get_queryset(self):
+        """Someone else's order does not exist for this user."""
+        return selectors.visible_orders(self.request.user)
 
     def get_formset(self):
         """The lines, bound on POST."""

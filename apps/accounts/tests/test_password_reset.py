@@ -1,7 +1,7 @@
 """Tests of the forgotten password.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -37,7 +37,7 @@ class PasswordResetTests(TestCase):
 
     def emailed_path(self):
         """Path of the link found in the message."""
-        return re.search(r"http://testserver(\S+)", mail.outbox[0].body).group(1)
+        return re.search(r"http://[^/]+(\S+)", mail.outbox[0].body).group(1)
 
     def choose_password(self, path):
         """Follow the link and post the new password."""

@@ -1,7 +1,9 @@
-"""Pages of the orders, reserved to administrators, and the dashboard.
+"""Pages of the orders and the dashboard.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Without `view_order`, a user only reaches the orders they created.
+
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """

@@ -1,7 +1,7 @@
 """Configuration of the accounts application.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -14,4 +14,4 @@ class AccountsConfig(AppConfig):
 
     def ready(self):
         """Connect the signal receivers once the models are loaded."""
-        from apps.accounts import signals  # noqa: F401
+        from apps.accounts import checks, signals  # noqa: F401

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Profile" %}{% endblock %}
+{% block heading %}{% translate "Profile" %}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">{% translate "Account" %}</span>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="{% url 'password_change' %}">{% translate "Change password" %}</a>
+        <a class="btn btn-primary" href="{% url 'profile_edit' %}" data-modal>{% translate "Edit profile" %}</a>
+      </div>
+    </div>
+    <div class="card-body">
+      <dl class="details">
+        <dt>{% translate "First name" %}</dt><dd>{{ user.first_name|default:"-" }}</dd>
+        <dt>{% translate "Last name" %}</dt><dd>{{ user.last_name|default:"-" }}</dd>
+        <dt>{% translate "Username" %}</dt><dd>{{ user.username }}</dd>
+        <dt>{% translate "Email" %}</dt><dd>{{ user.email }}</dd>
+        <dt>{% translate "Status" %}</dt><dd><span class="badge badge-success">{% translate "Active" %}</span></dd>
+        <dt>{% translate "Roles" %}</dt><dd>{% for role in user.groups.all %}{{ role.name }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "No role" %}{% endfor %}</dd>
+        <dt>{% translate "Permissions" %}</dt><dd>{% for permission in permissions %}<code>{{ permission }}</code>{% if not forloop.last %}, {% endif %}{% empty %}{% translate "No permission" %}{% endfor %}</dd>
+      </dl>
+    </div>
+  </div>
+{% endblock %}
