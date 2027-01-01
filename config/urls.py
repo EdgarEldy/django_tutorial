@@ -11,11 +11,11 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 from django.views.decorators.cache import cache_page
 from django.views.i18n import set_language
-from django.views.generic import TemplateView
 
 from apps.catalog.feeds import NewProductsFeed
 from apps.catalog.sitemaps import ProductSitemap
 from apps.core.views import health
+from apps.orders.views import DashboardView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -25,6 +25,7 @@ urlpatterns = [
     path("categories/", include("apps.catalog.urls")),
     path("products/", include("apps.catalog.product_urls")),
     path("customers/", include("apps.customers.urls")),
+    path("orders/", include("apps.orders.urls")),
     # Public documents, cached five minutes: they do not depend on the visitor.
     path("feed/products/", login_not_required(cache_page(300)(NewProductsFeed())), name="products_feed"),
     path(
@@ -33,6 +34,5 @@ urlpatterns = [
         {"sitemaps": {"products": ProductSitemap}},
         name="sitemap",
     ),
-    path("", TemplateView.as_view(template_name="core/dashboard.html"), name="home"),
-    path("", include("app.urls")),
+    path("", DashboardView.as_view(), name="home"),
 ]
