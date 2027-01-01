@@ -366,6 +366,7 @@ templates and static files, function-based view, test runner.
 - `local` is the default of `manage.py`, `production` the default of WSGI and ASGI.
 - `production` has no default for `SECRET_KEY` and `DB_PASSWORD`: a missing value stops the start.
 - `docker-compose.yml` runs only the application; the database and MailHog already run on `dev`.
+- The CI runs when a pull request from `develop` into `master` is opened, and on each new commit of it.
 
 ## feature/auth
 
