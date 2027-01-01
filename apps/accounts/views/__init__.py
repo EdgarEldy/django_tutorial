@@ -10,6 +10,7 @@ from apps.accounts.views.login import LoginView
 from apps.accounts.views.password_reset import PasswordResetView
 from apps.accounts.views.password_reset_confirm import PasswordResetConfirmView
 from apps.accounts.views.role_list import RoleListView
+from apps.accounts.views.role_detail import RoleDetailView
 from apps.accounts.views.role_form_mixin import RoleFormMixin
 from apps.accounts.views.role_create import RoleCreateView
 from apps.accounts.views.role_update import RoleUpdateView
@@ -22,6 +23,7 @@ __all__ = [
     "PasswordResetView",
     "PasswordResetConfirmView",
     "RoleListView",
+    "RoleDetailView",
     "RoleFormMixin",
     "RoleCreateView",
     "RoleUpdateView",
