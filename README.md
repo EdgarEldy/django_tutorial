@@ -649,23 +649,29 @@ HTML email.
 | URL | Content | Access |
 |---|---|---|
 | `/accounts/activate/<uidb64>/<token>/` | Account activation | Public |
+| `/accounts/register/done/` | Asks to open the email | Public |
+| `/products/<id>/datasheet/link/` | Temporary link to a datasheet | `change_product` |
+| `/products/shared-datasheet/<token>/` | Datasheet from a signed link, 24 hours | Public |
 
 ### Tasks
 
-- [ ] Activation token generator (`PasswordResetTokenGenerator` including `is_active`)
-- [ ] Registration creates an inactive account and sends the activation email
-- [ ] Scheduled `clearsessions` to remove expired sessions
-- [ ] Tests with the in-memory email backend: expired, reused and forged tokens
+- [x] Activation token generator (`PasswordResetTokenGenerator` including `is_active`)
+- [x] Registration creates an inactive account and sends the activation email
+- [x] Scheduled `clearsessions` to remove expired sessions
+- [x] Tests with the in-memory email backend: expired, reused and forged tokens
 
 ### Configuration notes
 
 - These tokens need no table: they are signed with `SECRET_KEY` and expire (`PASSWORD_RESET_TIMEOUT`).
+- An expired activation page offers a new link. To block an account, lock it: `is_active` only means activated.
+- The `scheduler` service of `docker-compose.yml` runs `clearsessions` daily.
+- `ADMINS` receives server errors (with `DEBUG` off) and account locks.
 
 ### Django concepts in practice
 
-- [ ] HTML and text email templates, `EmailMultiAlternatives`
-- [ ] Signed, expiring download link with `django.core.signing`
-- [ ] `mail_admins` and error reporting settings
+- [x] HTML and text email templates, `EmailMultiAlternatives`
+- [x] Signed, expiring download link with `django.core.signing`
+- [x] `mail_admins` and error reporting settings
 
 ## feature/user-management
 
