@@ -1,4 +1,4 @@
-"""Pages of the authentication: sign up, sign in and password reset.
+"""Pages of the authentication, the roles and the permissions.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
@@ -9,10 +9,22 @@ from apps.accounts.views.register import RegisterView
 from apps.accounts.views.login import LoginView
 from apps.accounts.views.password_reset import PasswordResetView
 from apps.accounts.views.password_reset_confirm import PasswordResetConfirmView
+from apps.accounts.views.role_list import RoleListView
+from apps.accounts.views.role_form_mixin import RoleFormMixin
+from apps.accounts.views.role_create import RoleCreateView
+from apps.accounts.views.role_update import RoleUpdateView
+from apps.accounts.views.role_delete import RoleDeleteView
+from apps.accounts.views.permission_list import PermissionListView
 
 __all__ = [
     "RegisterView",
     "LoginView",
     "PasswordResetView",
     "PasswordResetConfirmView",
+    "RoleListView",
+    "RoleFormMixin",
+    "RoleCreateView",
+    "RoleUpdateView",
+    "RoleDeleteView",
+    "PermissionListView",
 ]
