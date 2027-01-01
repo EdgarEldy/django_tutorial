@@ -3,6 +3,10 @@ msgid ""
 msgstr "Project-Id-Version: django_tutorial\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #, python-format
+msgid "%(count)d accounts updated."
+msgstr "%(count)d comptes mis à jour."
+
+#, python-format
 msgid "%(count)s orders confirmed."
 msgstr "%(count)s commandes confirmées."
 
@@ -205,6 +209,9 @@ msgstr "Créée le"
 msgid "Created by"
 msgstr "Créée par"
 
+msgid "Current password"
+msgstr "Mot de passe actuel"
+
 msgid "Customer"
 msgstr "Client"
 
@@ -242,6 +249,9 @@ msgstr "Supprimer le produit"
 msgid "Delete role"
 msgstr "Supprimer le rôle"
 
+msgid "Delete user"
+msgstr "Supprimer l'utilisateur"
+
 msgid "Deleting..."
 msgstr "Suppression..."
 
@@ -275,6 +285,9 @@ msgstr "Modifier le produit"
 msgid "Edit role"
 msgstr "Modifier le rôle"
 
+msgid "Edit user"
+msgstr "Modifier l'utilisateur"
+
 msgid "Email"
 msgstr "E-mail"
 
@@ -300,6 +313,9 @@ msgstr "Mot de passe oublié ?"
 msgid "Hello %(name)s,"
 msgstr "Bonjour %(name)s,"
 
+msgid "Help"
+msgstr "Aide"
+
 msgid "History"
 msgstr "Historique"
 
@@ -317,6 +333,12 @@ msgstr "Inactif"
 
 msgid "Invalid link"
 msgstr "Lien non valide"
+
+msgid "Lock selected accounts"
+msgstr "Verrouiller les comptes sélectionnés"
+
+msgid "Locked"
+msgstr "Verrouillé"
 
 msgid "Main"
 msgstr "Principal"
@@ -347,6 +369,9 @@ msgstr "Nom, de A à Z"
 
 msgid "Name, Z to A"
 msgstr "Nom, de Z à A"
+
+msgid "Needed to change the email address."
+msgstr "Nécessaire pour changer l'adresse e-mail."
 
 msgid "New password"
 msgstr "Nouveau mot de passe"
@@ -450,6 +475,9 @@ msgstr "Produits"
 
 msgid "Products by price"
 msgstr "Produits par prix"
+
+msgid "Profile"
+msgstr "Profil"
 
 msgid "Quantity"
 msgstr "Quantité"
@@ -601,6 +629,12 @@ msgstr "Le total de la commande est trop élevé."
 msgid "The unit price must be greater than 0."
 msgstr "Le prix unitaire doit être supérieur à 0."
 
+msgid "The user has been deleted."
+msgstr "L'utilisateur a été supprimé."
+
+msgid "The user has been updated."
+msgstr "L'utilisateur a été modifié."
+
 msgid "This activation link has expired or was already used."
 msgstr "Ce lien d'activation a expiré ou a déjà été utilisé."
 
@@ -631,6 +665,9 @@ msgstr "Ce produit a été commandé et ne peut pas être supprimé. Désactivez
 msgid "This role has no permission."
 msgstr "Ce rôle n’a aucune permission."
 
+msgid "This user has recorded activity and cannot be deleted. Lock the account instead."
+msgstr "Cet utilisateur a une activité enregistrée et ne peut pas être supprimé. Verrouillez plutôt le compte."
+
 msgid "Toggle theme"
 msgstr "Changer de thème"
 
@@ -647,8 +684,14 @@ msgstr "Total : %(total)s"
 msgid "Unit price"
 msgstr "Prix unitaire"
 
+msgid "Unlock selected accounts"
+msgstr "Déverrouiller les comptes sélectionnés"
+
 msgid "Updated"
 msgstr "Modifiée"
+
+msgid "Username"
+msgstr "Nom d'utilisateur"
 
 msgid "Username or email"
 msgstr "Nom d'utilisateur ou e-mail"
@@ -674,6 +717,9 @@ msgstr "Mots du nom ou de la description"
 msgid "You can now sign in with your new password."
 msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
 
+msgid "You cannot delete your own account."
+msgstr "Vous ne pouvez pas supprimer votre propre compte."
+
 msgid "Your account is active. You can sign in."
 msgstr "Votre compte est actif. Vous pouvez vous connecter."
 
@@ -684,6 +730,15 @@ msgstr "Votre commande %(number)s est confirmée"
 #, python-format
 msgid "Your order %(number)s is confirmed."
 msgstr "Votre commande %(number)s est confirmée."
+
+msgid "Your password has been changed."
+msgstr "Votre mot de passe a été changé."
+
+msgid "Your password is incorrect."
+msgstr "Votre mot de passe est incorrect."
+
+msgid "Your profile has been updated."
+msgstr "Votre profil a été mis à jour."
 
 msgid "active"
 msgstr "actif"
