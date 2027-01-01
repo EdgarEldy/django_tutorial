@@ -146,6 +146,32 @@ class OrderPageTests(OrderViewTestCase):
         self.assertContains(response, "No orders found")
 
 
+    def test_10_should_accept_when_two_products_are_swapped(self):
+        """The stored lines do not count as duplicates."""
+        order = services.save_order(customer=self.customer, lines=[(self.novel, 1), (self.atlas, 2)])
+        first, second = order.items.all()
+        data = self.data(
+            (self.atlas, 1), (self.novel, 2), initial=2,
+            **{"items-0-id": first.pk, "items-1-id": second.pk},
+        )
+
+        response = self.client.post(reverse("orders_edit", args=[order.pk]), data)
+
+        self.assertRedirects(response, order.get_absolute_url())
+
+    def test_11_should_accept_when_a_product_is_removed_and_added_again(self):
+        """Same product on a new line."""
+        data = self.data(
+            (self.novel, 1), (self.novel, 4), initial=1,
+            **{"items-0-id": self.order.items.get().pk, "items-0-DELETE": "on"},
+        )
+
+        response = self.client.post(reverse("orders_edit", args=[self.order.pk]), data)
+
+        self.assertRedirects(response, self.order.get_absolute_url())
+        self.assertEqual(self.order.items.get().quantity, 4)
+
+
 class OrderAdminTests(OrderViewTestCase):
     """Back office."""
 
@@ -171,6 +197,34 @@ class OrderAdminTests(OrderViewTestCase):
         response = self.client.post(reverse("admin:orders_order_change", args=[self.order.pk]), {})
 
         self.assertEqual(response.status_code, 403)
+
+    def change(self, quantity):
+        """Post the admin form of the pending order with one line."""
+        item = self.order.items.get()
+        data = self.data(
+            (self.novel, quantity), initial=1,
+            **{"items-MIN_NUM_FORMS": "1", "items-0-id": item.pk, "items-0-order": self.order.pk},
+        )
+        return self.client.post(reverse("admin:orders_order_change", args=[self.order.pk]), data)
+
+    def test_03_should_record_history_when_admin_changes_an_order(self):
+        """The row is locked and the change is kept."""
+        self.assertEqual(self.change(3).status_code, 302)
+
+        self.order.refresh_from_db()
+        self.assertEqual(self.order.total_amount, Decimal("37.50"))
+        self.assertEqual([e.action for e in self.order.history.all()], ["created", "updated"])
+
+    def test_04_should_refuse_when_admin_quantity_is_too_large(self):
+        """The limits of the services apply."""
+        self.assertContains(self.change(20000), "between 1 and 10000")
+
+    def test_05_should_refuse_when_a_line_holds_an_inactive_product(self):
+        """Named in the error."""
+        self.novel.active = False
+        self.novel.save()
+
+        self.assertContains(self.change(3), "cannot be ordered: Novel")
 
 
 class SummaryAndDashboardTests(OrderViewTestCase):
