@@ -10,14 +10,17 @@
       <span class="card-title">{{ product.product_name }}</span>
       <div class="page-actions">
         <a class="btn btn-outline" href="{% url 'products_index' %}">Back to products</a>
-        {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'products_edit' product.pk %}" data-modal>Edit</a>{% endif %}
+        {% if user.is_staff %}
+          <a class="btn btn-primary" href="{% url 'products_edit' product.pk %}" data-modal>Edit</a>
+          <a class="btn btn-danger" href="{% url 'products_delete' product.pk %}" data-modal>Delete</a>
+        {% endif %}
       </div>
     </div>
     <div class="card-body">
       <dl class="details">
         <dt>Category</dt><dd><a href="{{ product.category.get_absolute_url }}">{{ product.category }}</a></dd>
         <dt>Unit price</dt><dd>{{ product.unit_price }}</dd>
-        {% if not product.active %}<dt>Status</dt><dd><span class="badge badge-muted">Inactive</span></dd>{% endif %}
+        <dt>Status</dt><dd><span class="badge {% if product.active %}badge-success{% else %}badge-muted{% endif %}">{% if product.active %}Active{% else %}Inactive{% endif %}</span></dd>
         <dt>Description</dt>
         <dd>{% cache 600 product_description product.pk %}{{ product.description|default:"No description."|linebreaksbr }}{% endcache %}</dd>
         {% if product.datasheet %}<dt>Datasheet</dt><dd><a href="{% url 'products_datasheet' product.pk %}">Download PDF</a></dd>{% endif %}
