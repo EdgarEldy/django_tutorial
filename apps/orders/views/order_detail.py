@@ -7,17 +7,15 @@ Project : django_tutorial
 """
 from django.views.generic import DetailView
 
-from apps.core.mixins import StaffRequiredMixin
-from apps.orders.models import Order
+from apps.orders import selectors
 
 
-class OrderDetailView(StaffRequiredMixin, DetailView):
+class OrderDetailView(DetailView):
     """Lines, actions and history of one order."""
 
     context_object_name = "order"
 
     def get_queryset(self):
         """Load everything the page shows."""
-        return Order.objects.select_related("customer", "created_by").prefetch_related(
-            "items__product", "history__author"
-        )
+        orders = selectors.visible_orders(self.request.user).select_related("customer", "created_by")
+        return orders.prefetch_related("items__product", "history__author")
