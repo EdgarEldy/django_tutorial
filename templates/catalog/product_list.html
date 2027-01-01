@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load catalog_tags %}
+
+{% block title %}Products{% endblock %}
+{% block heading %}Products{% endblock %}
+
+{% block content %}
+  <p class="summary">{{ statistics.total }} active product{{ statistics.total|pluralize }}{% if statistics.average %}, average price {{ statistics.average|floatformat:2 }}{% endif %}</p>
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">Products <span class="page-info">{% result_summary page_obj %}</span></span>
+      {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'products_add' %}" data-modal>Create product</a>{% endif %}
+    </div>
+    <form class="filter-bar" method="get" role="search">
+      {{ filter_form.category }}
+      <input type="search" name="name" value="{{ filter_form.name.value|default:'' }}" placeholder="Name" aria-label="Name">
+      <input type="search" name="q" value="{{ filter_form.q.value|default:'' }}" placeholder="Words in name or description" aria-label="Words in name or description">
+      <input type="number" name="min_price" value="{{ filter_form.min_price.value|default:'' }}" placeholder="Min price" aria-label="Minimum price" min="0" step="0.01">
+      <input type="number" name="max_price" value="{{ filter_form.max_price.value|default:'' }}" placeholder="Max price" aria-label="Maximum price" min="0" step="0.01">
+      {{ filter_form.ordering }}
+      <button class="btn btn-outline" type="submit">Filter</button>
+    </form>
+    {% if filter_form.errors %}
+      <div class="inline-error filter-errors" role="alert">
+        {% for field in filter_form %}{% for error in field.errors %}{{ field.label }}: {{ error }} {% endfor %}{% endfor %}
+      </div>
+    {% endif %}
+    {% if products %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Unit price</th>
+              {% if user.is_staff %}<th>Status</th><th class="cell-actions">Actions</th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+              <tr>
+                <td><a href="{{ product.get_absolute_url }}">{{ product.product_name|highlight:filter_form.name.value }}</a></td>
+                <td><a href="{{ product.category.get_absolute_url }}">{{ product.category }}</a></td>
+                <td>{{ product.unit_price }}</td>
+                {% if user.is_staff %}
+                  <td><span class="badge {% if product.active %}badge-success{% else %}badge-muted{% endif %}">{% if product.active %}Active{% else %}Inactive{% endif %}</span></td>
+                  <td class="cell-actions">{% include "catalog/product_actions.html" %}</td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state"><div class="empty-title">No products found</div></div>
+    {% endif %}
+  </div>
+{% endblock %}

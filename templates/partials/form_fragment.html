@@ -1,0 +1,12 @@
+<form method="post" action="{{ request.get_full_path }}"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %} novalidate>
+  {% csrf_token %}
+  <div class="dialog-header">
+    <h2 class="dialog-title">{{ modal_title }}</h2>
+    <a class="dialog-close" href="{{ cancel_url }}" data-modal-close aria-label="Close">&times;</a>
+  </div>
+  <div class="dialog-body">{% include "partials/form_fields.html" %}</div>
+  <div class="dialog-footer">
+    <a class="btn btn-outline" href="{{ cancel_url }}" data-modal-close>Cancel</a>
+    <button class="btn btn-primary" type="submit" data-busy-label="Saving...">{{ submit_label }}</button>
+  </div>
+</form>

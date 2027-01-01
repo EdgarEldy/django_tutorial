@@ -1,0 +1,15 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+  <h1 class="auth-title">Sign in</h1>
+  <p class="auth-sub">Welcome back.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+  </form>
+  <p class="auth-footer"><a href="{% url 'password_reset' %}">Forgot password?</a></p>
+  <p class="auth-footer">No account? <a href="{% url 'register' %}">Sign up</a></p>
+{% endblock %}
