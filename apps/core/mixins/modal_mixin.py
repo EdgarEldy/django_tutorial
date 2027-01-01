@@ -1,7 +1,7 @@
 """Serve a view either inside the modal or as a full page.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -14,8 +14,8 @@ class ModalMixin:
     A request carrying the `X-Modal` header receives an HTML fragment. After a
     success it receives 204 with `X-Redirect`, and the script loads that page.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
