@@ -8,7 +8,7 @@
   <div class="card card-table">
     <div class="card-header">
       <span class="card-title">{% translate "Customers" %} <span class="page-info">{% result_summary page_obj %}</span></span>
-      <a class="btn btn-primary" href="{% url 'customers_add' %}" data-modal>{% translate "Create customer" %}</a>
+      {% if perms.customers.add_customer %}<a class="btn btn-primary" href="{% url 'customers_add' %}" data-modal>{% translate "Create customer" %}</a>{% endif %}
     </div>
     <form class="filter-bar" method="get" role="search">
       <input type="search" name="search" value="{{ search }}" placeholder="{% translate 'Name or email' %}" aria-label="{% translate 'Name or email' %}">
@@ -37,8 +37,8 @@
                   <details class="kebab-wrap">
                     <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
                     <div class="kebab-menu">
-                      <a class="kebab-action" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>
-                      <a class="kebab-action danger" href="{% url 'customers_delete' customer.pk %}" data-modal>{% translate "Delete" %}</a>
+                      {% if perms.customers.change_customer %}<a class="kebab-action" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+                      {% if perms.customers.delete_customer %}<a class="kebab-action danger" href="{% url 'customers_delete' customer.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
                     </div>
                   </details>
                 </td>
