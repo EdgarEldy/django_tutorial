@@ -1,0 +1,7 @@
+<details class="kebab-wrap">
+  <summary class="kebab-btn" aria-label="Actions">&#8942;</summary>
+  <div class="kebab-menu">
+    <a class="kebab-action" href="{% url 'products_edit' product.pk %}" data-modal>Edit</a>
+    <a class="kebab-action danger" href="{% url 'products_delete' product.pk %}" data-modal>Delete</a>
+  </div>
+</details>
