@@ -22,6 +22,7 @@ urlpatterns = [
     path("accounts/", include("apps.accounts.urls")),
     path("categories/", include("apps.catalog.urls")),
     path("products/", include("apps.catalog.product_urls")),
+    path("customers/", include("apps.customers.urls")),
     # Public documents, cached five minutes: they do not depend on the visitor.
     path("feed/products/", login_not_required(cache_page(300)(NewProductsFeed())), name="products_feed"),
     path(
