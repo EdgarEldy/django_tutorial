@@ -9,6 +9,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.db.models import ProtectedError
 from django.http import HttpResponse, HttpResponseRedirect
+from django.utils.translation import gettext_lazy as _
 
 
 class StaffRequiredMixin(UserPassesTestMixin):
@@ -52,7 +53,7 @@ class ModalFormMixin(ModalMixin):
     """Create or update form shown in the modal."""
 
     modal_title = ""
-    submit_label = "Save"
+    submit_label = _("Save")
 
     def get_context_data(self, **kwargs):
         """Give the fragment its title, button and cancel link."""
@@ -82,8 +83,8 @@ class ModalDeleteMixin(ModalMixin):
 
     fragment_template_name = "partials/confirm_fragment.html"
     page_template_name = "partials/confirm_page.html"
-    modal_title = "Delete"
-    protected_message = "This item is still used and cannot be deleted."
+    modal_title = _("Delete")
+    protected_message = _("This item is still used and cannot be deleted.")
 
     def get_context_data(self, **kwargs):
         """Give the confirmation its title and cancel link."""
