@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Access denied{% endblock %}
+{% block heading %}Access denied{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header"><span class="card-title">403 - Access denied</span></div>
+  <div class="card-body">
+    <p>You do not have permission to see this page.</p>
+    <p><a href="{% url 'home' %}">Back to the dashboard</a></p>
+  </div>
+</div>
+{% endblock %}
