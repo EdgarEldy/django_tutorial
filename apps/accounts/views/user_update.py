@@ -1,4 +1,4 @@
-"""Roles and lock of an account.
+"""Identity, roles and lock of an account.
 
 Created by Edgar Muhamyangabo on 1/1/27
 Author : Edgar Muhamyangabo
@@ -16,7 +16,7 @@ from apps.core.mixins import ModalFormMixin
 
 
 class UserUpdateView(PermissionRequiredMixin, ModalFormMixin, UpdateView):
-    """Roles and lock of an account."""
+    """Identity, roles and lock of an account."""
 
     permission_required = "accounts.change_user"
     form_class = UserForm
