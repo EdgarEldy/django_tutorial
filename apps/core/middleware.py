@@ -14,7 +14,7 @@ logger = logging.getLogger("core.requests")
 class RequestLoggingMiddleware:
     """Log method, path, status and duration of each request.
 
-    Bodies, query strings and headers are left out: they can carry secrets.
+    Bodies, query strings, headers and URL tokens are left out: they can carry secrets.
     """
 
     def __init__(self, get_response):
@@ -26,10 +26,13 @@ class RequestLoggingMiddleware:
         started = time.perf_counter()
         response = self.get_response(request)
         elapsed_ms = (time.perf_counter() - started) * 1000
+        match = request.resolver_match
+        # A token in the URL is a secret: log the route pattern instead of the path.
+        path = f"/{match.route}" if match and "token" in match.kwargs else request.path
         logger.info(
             "%s %s -> %s in %.1f ms",
             request.method,
-            request.path,
+            path,
             response.status_code,
             elapsed_ms,
         )
