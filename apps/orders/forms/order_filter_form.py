@@ -8,6 +8,7 @@ Project : django_tutorial
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from apps.catalog.models import Product
 from apps.customers.models import Customer
 from apps.orders.models import Order
 
@@ -23,6 +24,9 @@ class OrderFilterForm(forms.Form):
 
     customer = forms.ModelChoiceField(
         Customer.objects.all(), required=False, empty_label=_("All customers"), label=_("customer")
+    )
+    product = forms.ModelChoiceField(
+        Product.objects.order_by("product_name"), required=False, empty_label=_("All products"), label=_("product")
     )
     status = forms.ChoiceField(
         required=False, label=_("status"), choices=[("", _("All statuses")), *Order.Status.choices]
