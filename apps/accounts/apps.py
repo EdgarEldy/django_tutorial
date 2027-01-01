@@ -14,4 +14,4 @@ class AccountsConfig(AppConfig):
 
     def ready(self):
         """Connect the signal receivers once the models are loaded."""
-        from apps.accounts import signals  # noqa: F401
+        from apps.accounts import checks, signals  # noqa: F401
