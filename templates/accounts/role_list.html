@@ -20,7 +20,7 @@
           {% for role in roles %}
             <tr>
               <td><a href="{% url 'roles_detail' role.pk %}" data-modal>{{ role.name }}</a></td>
-              <td>{{ role.permission_count }}</td>
+              <td>{% for permission in role.permissions.all|slice:":4" %}<code>{{ permission.codename }}</code>{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}{% with total=role.permissions.all|length %}{% if total > 4 %} +{{ total|add:"-4" }}{% endif %}{% endwith %}</td>
               <td>{{ role.user_count }}</td>
               <td class="cell-actions">
                 <details class="kebab-wrap">
