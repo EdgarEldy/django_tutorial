@@ -20,7 +20,7 @@
         {% if not product.active %}<dt>{% translate "Status" %}</dt><dd><span class="badge badge-muted">{% translate "Inactive" %}</span></dd>{% endif %}
         <dt>{% translate "Description" %}</dt>
         <dd>{% get_current_language as language %}{% translate "No description." as no_description %}{% cache 600 product_description product.pk language %}{{ product.description|default:no_description|linebreaksbr }}{% endcache %}</dd>
-        {% if product.datasheet %}<dt>{% translate "Datasheet" %}</dt><dd><a href="{% url 'products_datasheet' product.pk %}">{% translate "Download PDF" %}</a></dd>{% endif %}
+        {% if product.datasheet %}<dt>{% translate "Datasheet" %}</dt><dd><a href="{% url 'products_datasheet' product.pk %}">{% translate "Download PDF" %}</a>{% if perms.catalog.change_product %} &middot; <a href="{% url 'products_datasheet_link' product.pk %}" data-modal>{% translate "Temporary link" %}</a>{% endif %}</dd>{% endif %}
       </dl>
     </div>
   </div>
