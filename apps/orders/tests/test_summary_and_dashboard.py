@@ -42,4 +42,15 @@ class SummaryAndDashboardTests(OrderViewTestCase):
         """A welcome only."""
         self.client.force_login(User.objects.create_user("bob", "bob@test.local"))
 
-        self.assertNotContains(self.client.get("/"), "Revenue")
+        self.assertNotContains(self.client.get("/"), "Recent orders")
+
+    def test_04_should_link_cards_and_list_recent_orders_when_staff_opens_home(self):
+        """Four cards leading to their list, then the latest orders."""
+        self.client.force_login(self.staff)
+
+        response = self.client.get("/")
+
+        for name in ("categories_index", "products_index", "customers_index", "orders_index"):
+            self.assertContains(response, f'<a class="card stat" href="{reverse(name)}">')
+        self.assertContains(response, self.order.get_absolute_url())
+        self.assertEqual(response.context["recent_value"], self.order.total_amount)

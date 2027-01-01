@@ -36,7 +36,10 @@ class RoleDataTests(TestCase):
         password = "Str0ng-pass-word!"
         self.client.post(
             reverse("register"),
-            {"username": "carol", "email": "carol@test.local", "password1": password, "password2": password},
+            {
+                "first_name": "Carol", "last_name": "Petit", "username": "carol",
+                "email": "carol@test.local", "password1": password, "password2": password,
+            },
         )
 
         self.assertEqual([g.name for g in User.objects.get(username="carol").groups.all()], ["USER"])

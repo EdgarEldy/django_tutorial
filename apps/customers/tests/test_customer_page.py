@@ -55,3 +55,7 @@ class CustomerPageTests(CustomerTestCase):
     def test_05_should_show_customer_when_detail_is_opened(self):
         """Every field."""
         self.assertContains(self.client.get(self.customer.get_absolute_url()), "Bujumbura")
+
+    def test_06_should_show_address_when_customers_are_listed(self):
+        """The list shows where each customer lives."""
+        self.assertContains(self.client.get(self.index), "Bujumbura")
