@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n catalog_tags %}
+
+{% block title %}{% translate "Users" %}{% endblock %}
+{% block heading %}{% translate "Users" %}{% endblock %}
+
+{% block content %}
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Users" %} <span class="page-info">{% result_summary page_obj %}</span></span>
+    </div>
+    <form class="filter-bar" method="get" role="search">
+      <input type="search" name="search" value="{{ search }}" placeholder="{% translate 'Name or email' %}" aria-label="{% translate 'Name or email' %}">
+      <button class="btn btn-outline" type="submit">{% translate "Search" %}</button>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Email" %}</th><th>{% translate "Roles" %}</th><th>{% translate "Status" %}</th><th class="cell-actions">{% translate "Actions" %}</th></tr></thead>
+        <tbody>
+          {% for account in accounts %}
+            <tr>
+              <td>{{ account.username }}</td>
+              <td>{{ account.email }}</td>
+              <td>{% for role in account.groups.all %}{{ role.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+              <td>
+                {% if account.account_locked %}<span class="badge badge-muted">{% translate "Locked" %}</span>
+                {% elif not account.is_active %}<span class="badge badge-muted">{% translate "Inactive" %}</span>
+                {% else %}{% translate "Active" %}{% endif %}
+              </td>
+              <td class="cell-actions">
+                <details class="kebab-wrap">
+                  <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
+                  <div class="kebab-menu">
+                    {% if perms.accounts.change_user %}<a class="kebab-action" href="{% url 'users_edit' account.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+                    {% if perms.accounts.delete_user and account.pk != user.pk %}<a class="kebab-action danger" href="{% url 'users_delete' account.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
+                  </div>
+                </details>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+{% endblock %}
