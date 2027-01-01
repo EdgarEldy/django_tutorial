@@ -1,14 +1,15 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Access denied{% endblock %}
-{% block heading %}Access denied{% endblock %}
+{% block title %}{% translate 'Access denied' %}{% endblock %}
+{% block heading %}{% translate 'Access denied' %}{% endblock %}
 
 {% block content %}
 <div class="card">
-  <div class="card-header"><span class="card-title">403 - Access denied</span></div>
+  <div class="card-header"><span class="card-title">403 - {% translate 'Access denied' %}</span></div>
   <div class="card-body">
-    <p>You do not have permission to see this page.</p>
-    <p><a href="{% url 'home' %}">Back to the dashboard</a></p>
+    <p>{% translate 'You do not have permission to see this page.' %}</p>
+    <p><a href="{% url 'home' %}">{% translate 'Back to the dashboard' %}</a></p>
   </div>
 </div>
 {% endblock %}
