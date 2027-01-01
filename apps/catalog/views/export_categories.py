@@ -1,4 +1,4 @@
-"""Stream every category as CSV, for administrators.
+"""Stream every category as CSV.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
@@ -7,7 +7,7 @@ Project : django_tutorial
 """
 import csv
 
-from django.core.exceptions import PermissionDenied
+from django.contrib.auth.decorators import permission_required
 from django.http import StreamingHttpResponse
 from django.views.decorators.http import require_GET
 
@@ -17,10 +17,9 @@ from apps.catalog.views.safe_cell import _safe_cell
 
 
 @require_GET
+@permission_required("catalog.export_category", raise_exception=True)
 def export_categories(request):
-    """Stream every category as CSV, for administrators."""
-    if not request.user.is_staff:
-        raise PermissionDenied
+    """Stream every category as CSV."""
     writer = csv.writer(Echo())
 
     def rows():
