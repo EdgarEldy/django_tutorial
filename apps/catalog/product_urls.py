@@ -1,0 +1,19 @@
+"""Routes under /products/.
+
+Created edgar.muhamyangabo on 1/1/27
+Author : edgar.muhamyangabo
+Date : 1/1/27
+Project : django_tutorial
+"""
+from django.urls import path
+
+from apps.catalog import views
+
+urlpatterns = [
+    path("", views.ProductListView.as_view(), name="products_index"),
+    path("add/", views.ProductCreateView.as_view(), name="products_add"),
+    path("<int:pk>/", views.ProductDetailView.as_view(), name="products_detail"),
+    path("<int:pk>/datasheet/", views.product_datasheet, name="products_datasheet"),
+    path("<int:pk>/edit/", views.ProductUpdateView.as_view(), name="products_edit"),
+    path("<int:pk>/delete/", views.ProductDeleteView.as_view(), name="products_delete"),
+]
