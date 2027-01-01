@@ -1,0 +1,25 @@
+"""Edit form.
+
+Created edgar.muhamyangabo on 1/1/27
+Author : edgar.muhamyangabo
+Date : 1/1/27
+Project : django_tutorial
+"""
+from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
+from django.views.generic import UpdateView
+
+from apps.core.mixins import ModalFormMixin, StaffRequiredMixin
+from apps.customers.forms import CustomerForm
+from apps.customers.models import Customer
+
+
+class CustomerUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
+    """Edit form."""
+
+    model = Customer
+    form_class = CustomerForm
+    success_url = reverse_lazy("customers_index")
+    modal_title = _("Edit customer")
+    submit_label = _("Save changes")
+    success_message = _("The customer has been updated.")
