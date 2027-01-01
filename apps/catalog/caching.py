@@ -5,6 +5,7 @@ Author : edgar.muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
+from django.conf import settings
 from django.core.cache import cache
 from django.core.cache.utils import make_template_fragment_key
 
@@ -23,6 +24,9 @@ def active_statistics():
 
 def invalidate(product_ids=()):
     """Forget the statistics and the cached description of the given products."""
-    cache.delete_many(
-        [STATISTICS_KEY, *(make_template_fragment_key("product_description", [pk]) for pk in product_ids)]
-    )
+    fragments = [
+        make_template_fragment_key("product_description", [pk, language])
+        for pk in product_ids
+        for language, _name in settings.LANGUAGES
+    ]
+    cache.delete_many([STATISTICS_KEY, *fragments])
