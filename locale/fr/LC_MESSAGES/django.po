@@ -3,6 +3,14 @@ msgid ""
 msgstr "Project-Id-Version: django_tutorial\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #, python-format
+msgid "%(count)s orders confirmed."
+msgstr "%(count)s commandes confirmées."
+
+#, python-format
+msgid "%(count)s orders refused."
+msgstr "%(count)s commandes refusées."
+
+#, python-format
 msgid "%(start)s-%(end)s of %(total)s"
 msgstr "%(start)s-%(end)s sur %(total)s"
 
@@ -24,6 +32,9 @@ msgstr "Un client avec cette adresse e-mail existe déjà."
 msgid "A password reset was requested for your ShopAdmin account."
 msgstr "Une réinitialisation du mot de passe de votre compte ShopAdmin a été demandée."
 
+msgid "A quantity must be between 1 and 10000."
+msgstr "La quantité doit être comprise entre 1 et 10000."
+
 msgid "A user with that email already exists."
 msgstr "Un utilisateur avec cette adresse e-mail existe déjà."
 
@@ -39,6 +50,12 @@ msgstr "Actions"
 msgid "Active"
 msgstr "Actif"
 
+msgid "Active products"
+msgstr "Produits actifs"
+
+msgid "Add a line"
+msgstr "Ajouter une ligne"
+
 msgid "Added"
 msgstr "Ajouté"
 
@@ -48,14 +65,32 @@ msgstr "Adresse"
 msgid "All categories"
 msgstr "Toutes les catégories"
 
+msgid "All customers"
+msgstr "Tous les clients"
+
+msgid "All statuses"
+msgstr "Tous les états"
+
 msgid "Already registered?"
 msgstr "Déjà inscrit ?"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "An inactive product cannot be ordered."
+msgstr "Un produit inactif ne peut pas être commandé."
+
+msgid "An order needs at least one line."
+msgstr "Une commande doit contenir au moins une ligne."
 
 msgid "Back to categories"
 msgstr "Retour aux catégories"
 
 msgid "Back to customers"
 msgstr "Retour aux clients"
+
+msgid "Back to orders"
+msgstr "Retour aux commandes"
 
 msgid "Back to products"
 msgstr "Retour aux produits"
@@ -65,6 +100,12 @@ msgstr "Retour à la connexion"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Cancel the order"
+msgstr "Annuler la commande"
+
+msgid "Cancelled"
+msgstr "Annulée"
 
 msgid "Categories"
 msgstr "Catégories"
@@ -93,6 +134,22 @@ msgstr "Choisissez un nouveau mot de passe ici :"
 msgid "Close"
 msgstr "Fermer"
 
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Confirm the selected orders"
+msgstr "Confirmer les commandes sélectionnées"
+
+msgid "Confirmed"
+msgstr "Confirmée"
+
+msgid "Confirmed orders per month"
+msgstr "Commandes confirmées par mois"
+
+#, python-format
+msgid "Confirmed revenue: %(revenue)s"
+msgstr "Chiffre d'affaires confirmé : %(revenue)s"
+
 msgid "Create"
 msgstr "Créer"
 
@@ -105,6 +162,9 @@ msgstr "Créer une catégorie"
 msgid "Create customer"
 msgstr "Créer un client"
 
+msgid "Create order"
+msgstr "Créer une commande"
+
 msgid "Create product"
 msgstr "Créer un produit"
 
@@ -114,6 +174,12 @@ msgstr "Créez votre compte."
 msgid "Created"
 msgstr "Créée le"
 
+msgid "Created by"
+msgstr "Créée par"
+
+msgid "Customer"
+msgstr "Client"
+
 msgid "Customers"
 msgstr "Clients"
 
@@ -122,6 +188,9 @@ msgstr "Tableau de bord"
 
 msgid "Datasheet"
 msgstr "Fiche technique"
+
+msgid "Date"
+msgstr "Date"
 
 msgid "Delete"
 msgstr "Supprimer"
@@ -136,6 +205,9 @@ msgstr "Supprimer la catégorie"
 msgid "Delete customer"
 msgstr "Supprimer le client"
 
+msgid "Delete order"
+msgstr "Supprimer la commande"
+
 msgid "Delete product"
 msgstr "Supprimer le produit"
 
@@ -145,8 +217,14 @@ msgstr "Suppression..."
 msgid "Description"
 msgstr "Description"
 
+msgid "Details"
+msgstr "Détails"
+
 msgid "Download PDF"
 msgstr "Télécharger le PDF"
+
+msgid "Each product appears once in an order."
+msgstr "Chaque produit n'apparaît qu'une fois dans une commande."
 
 msgid "Edit"
 msgstr "Modifier"
@@ -156,6 +234,9 @@ msgstr "Modifier la catégorie"
 
 msgid "Edit customer"
 msgstr "Modifier le client"
+
+msgid "Edit order"
+msgstr "Modifier la commande"
 
 msgid "Edit product"
 msgstr "Modifier le produit"
@@ -185,6 +266,9 @@ msgstr "Mot de passe oublié ?"
 msgid "Hello %(name)s,"
 msgstr "Bonjour %(name)s,"
 
+msgid "History"
+msgstr "Historique"
+
 msgid "If an account matches this email, a reset link has been sent to it."
 msgstr "Si un compte correspond à cet e-mail, un lien de réinitialisation lui a été envoyé."
 
@@ -208,6 +292,9 @@ msgstr "Prix min"
 
 msgid "Minimum price"
 msgstr "Prix minimum"
+
+msgid "Month"
+msgstr "Mois"
 
 msgid "Name"
 msgstr "Nom"
@@ -233,11 +320,20 @@ msgstr "Pas de compte ?"
 msgid "No categories found"
 msgstr "Aucune catégorie trouvée"
 
+msgid "No confirmed order yet"
+msgstr "Aucune commande confirmée"
+
 msgid "No customers found"
 msgstr "Aucun client trouvé"
 
 msgid "No description."
 msgstr "Aucune description."
+
+msgid "No orders found"
+msgstr "Aucune commande trouvée"
+
+msgid "No orders yet"
+msgstr "Aucune commande"
 
 msgid "No product in this category"
 msgstr "Aucun produit dans cette catégorie"
@@ -248,11 +344,23 @@ msgstr "Aucun produit trouvé"
 msgid "No result"
 msgstr "Aucun résultat"
 
+msgid "Number"
+msgstr "Numéro"
+
+msgid "Only a pending order can be changed or deleted."
+msgstr "Seule une commande en attente peut être modifiée ou supprimée."
+
 msgid "Order"
-msgstr "Tri"
+msgstr "Commande"
+
+msgid "Order lines"
+msgstr "Lignes de commande"
 
 msgid "Orders"
 msgstr "Commandes"
+
+msgid "Orders by status"
+msgstr "Commandes par état"
 
 msgid "PDF, 2 MB at most."
 msgstr "PDF de 2 Mo au plus."
@@ -266,6 +374,12 @@ msgstr "Pages"
 
 msgid "Password changed"
 msgstr "Mot de passe modifié"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Pending orders"
+msgstr "Commandes en attente"
 
 msgid "Previous page"
 msgstr "Page précédente"
@@ -285,6 +399,9 @@ msgstr "Produits"
 msgid "Products by price"
 msgstr "Produits par prix"
 
+msgid "Quantity"
+msgstr "Quantité"
+
 msgid "Raise the price by 10 %%"
 msgstr "Augmenter le prix de 10 %%"
 
@@ -294,6 +411,9 @@ msgstr "Rang"
 msgid "Remember me"
 msgstr "Se souvenir de moi"
 
+msgid "Remove"
+msgstr "Retirer"
+
 msgid "Remove the datasheet"
 msgstr "Retirer la fiche technique"
 
@@ -302,6 +422,12 @@ msgstr "Demander un nouveau lien"
 
 msgid "Reset your ShopAdmin password"
 msgstr "Réinitialisation de votre mot de passe ShopAdmin"
+
+msgid "Revenue"
+msgstr "Chiffre d'affaires"
+
+msgid "Sales summary"
+msgstr "Synthèse des ventes"
 
 msgid "Save"
 msgstr "Enregistrer"
@@ -336,6 +462,9 @@ msgstr "État"
 msgid "Store management, built branch by branch with Django."
 msgstr "Gestion de magasin, construite branche par branche avec Django."
 
+msgid "Subtotal"
+msgstr "Sous-total"
+
 msgid "Telephone"
 msgstr "Téléphone"
 
@@ -366,6 +495,21 @@ msgstr "Le fichier ne doit pas dépasser 2 Mo."
 msgid "The maximum is lower than the minimum."
 msgstr "Le maximum est inférieur au minimum."
 
+msgid "The order has been cancelled."
+msgstr "La commande a été annulée."
+
+msgid "The order has been confirmed."
+msgstr "La commande a été confirmée."
+
+msgid "The order has been created."
+msgstr "La commande a été créée."
+
+msgid "The order has been deleted."
+msgstr "La commande a été supprimée."
+
+msgid "The order has been updated."
+msgstr "La commande a été modifiée."
+
 msgid "The password needs at least one letter, one digit and one symbol."
 msgstr "Le mot de passe doit contenir au moins une lettre, un chiffre et un symbole."
 
@@ -378,6 +522,9 @@ msgstr "Le produit a été supprimé."
 msgid "The product has been updated."
 msgstr "Le produit a été modifié."
 
+msgid "The total of the order is too large."
+msgstr "Le total de la commande est trop élevé."
+
 msgid "The unit price must be greater than 0."
 msgstr "Le prix unitaire doit être supérieur à 0."
 
@@ -386,6 +533,9 @@ msgstr "Cette catégorie contient déjà un produit portant ce nom."
 
 msgid "This category still has products and cannot be deleted."
 msgstr "Cette catégorie contient encore des produits et ne peut pas être supprimée."
+
+msgid "This change of status is not allowed."
+msgstr "Ce changement d'état n'est pas autorisé."
 
 msgid "This customer has orders and cannot be deleted."
 msgstr "Ce client a des commandes et ne peut pas être supprimé."
@@ -405,8 +555,18 @@ msgstr "Changer de thème"
 msgid "Too many attempts. Try again in a few minutes."
 msgstr "Trop de tentatives. Réessayez dans quelques minutes."
 
+msgid "Total"
+msgstr "Total"
+
+#, python-format
+msgid "Total: %(total)s"
+msgstr "Total : %(total)s"
+
 msgid "Unit price"
 msgstr "Prix unitaire"
+
+msgid "Updated"
+msgstr "Modifiée"
 
 msgid "Username or email"
 msgstr "Nom d'utilisateur ou e-mail"
@@ -428,6 +588,14 @@ msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
 
 msgid "Your account has been created."
 msgstr "Votre compte a été créé."
+
+#, python-format
+msgid "Your order %(number)s is confirmed"
+msgstr "Votre commande %(number)s est confirmée"
+
+#, python-format
+msgid "Your order %(number)s is confirmed."
+msgstr "Votre commande %(number)s est confirmée."
 
 msgid "active"
 msgstr "actif"
@@ -465,6 +633,27 @@ msgstr "prénom"
 msgid "last name"
 msgstr "nom de famille"
 
+msgid "order"
+msgstr "commande"
+
+msgid "order line"
+msgstr "ligne de commande"
+
+msgid "order lines"
+msgstr "lignes de commande"
+
+msgid "order number"
+msgstr "numéro de commande"
+
+msgid "orders"
+msgstr "commandes"
+
+msgid "pending order"
+msgstr "commande en attente"
+
+msgid "pending orders"
+msgstr "commandes en attente"
+
 msgid "product"
 msgstr "produit"
 
@@ -474,8 +663,17 @@ msgstr "nom du produit"
 msgid "products"
 msgstr "produits"
 
+msgid "quantity"
+msgstr "quantité"
+
+msgid "status"
+msgstr "état"
+
 msgid "telephone"
 msgstr "téléphone"
+
+msgid "total"
+msgstr "total"
 
 msgid "unit price"
 msgstr "prix unitaire"
