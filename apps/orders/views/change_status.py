@@ -6,17 +6,15 @@ Date : 1/1/27
 Project : django_tutorial
 """
 from django.contrib import messages
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect
 
-from apps.orders.models import Order
+from apps.orders import selectors
 
 
 def _change_status(request, pk, service, success):
     """Common part of the confirm and cancel actions."""
-    if not request.user.is_staff:
-        raise PermissionDenied
-    order = get_object_or_404(Order, pk=pk)
+    order = get_object_or_404(selectors.visible_orders(request.user), pk=pk)
     try:
         service(order.pk, request.user)
     except ValidationError as error:
