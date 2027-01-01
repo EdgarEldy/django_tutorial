@@ -519,6 +519,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 - [x] Create the `apps/customers` app, `Customer` model, migration
 - [x] Telephone format validator, case-insensitive unique email
 - [x] Form, views, search on names and email
+- [x] List showing the name, email, telephone and address of each customer
 - [x] Admin registration
 - [x] Tests: validation, duplicate email, search, access rules
 
