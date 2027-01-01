@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ customer }}{% endblock %}
+{% block heading %}{{ customer }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">{{ customer }}</span>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="{% url 'customers_index' %}">{% translate "Back to customers" %}</a>
+        <a class="btn btn-primary" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>
+      </div>
+    </div>
+    <div class="card-body">
+      <dl class="details">
+        <dt>{% translate "Email" %}</dt><dd>{{ customer.email }}</dd>
+        <dt>{% translate "Telephone" %}</dt><dd>{{ customer.telephone }}</dd>
+        <dt>{% translate "Address" %}</dt><dd>{{ customer.address }}</dd>
+        <dt>{% translate "Added" %}</dt><dd>{{ customer.created_at|date:"DATETIME_FORMAT" }}</dd>
+      </dl>
+    </div>
+  </div>
+{% endblock %}
