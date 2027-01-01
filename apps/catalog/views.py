@@ -43,7 +43,8 @@ class CategoryListView(ListView):
     def get_queryset(self):
         """Apply the search term and count the products of each row."""
         queryset = super().get_queryset().search(self.request.GET.get("search", ""))
-        return queryset.with_product_count().order_by("category_name")
+        only_active = not self.request.user.is_staff
+        return queryset.with_product_count(only_active).order_by("category_name")
 
     def get_context_data(self, **kwargs):
         """Keep the term in the search field."""
@@ -143,7 +144,10 @@ def export_categories(request):
 class CategoryDetailView(DetailView):
     """A category, its figures and its products ranked by price.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     context_object_name = "category"
@@ -152,7 +156,7 @@ class CategoryDetailView(DetailView):
         """Fetch the products in one extra query."""
         products = Product.objects.visible_to(self.request.user).with_price_rank().order_by("price_rank", "pk")
         return (
-            Category.objects.with_product_count()
+            Category.objects.with_product_count(only_active=not self.request.user.is_staff)
             .with_top_product()
             .prefetch_related(Prefetch("products", queryset=products, to_attr="ranked_products"))
         )
@@ -162,7 +166,10 @@ class CategoryDetailView(DetailView):
 class ProductListView(ListView):
     """Public list with filters, ordering and pagination.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     paginate_by = 10
@@ -210,18 +217,26 @@ def _product_etag(request, pk):
     return '"' + hashlib.sha256("|".join(parts).encode()).hexdigest() + '"'
 
 
+def _product_last_modified(request, pk):
+    """Like the tag, withheld while a message is waiting to be shown."""
+    return None if len(get_messages(request)) else _product_modified(request, pk)
+
+
 @method_decorator(
     [
         login_not_required,
         cache_control(private=True, no_cache=True),
-        condition(etag_func=_product_etag, last_modified_func=_product_modified),
+        condition(etag_func=_product_etag, last_modified_func=_product_last_modified),
     ],
     name="dispatch",
 )
 class ProductDetailView(DetailView):
     """Public page of a product, answering 304 when nothing changed.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     template_name = "catalog/product_detail.html"
@@ -249,7 +264,10 @@ def product_datasheet(request, pk):
 class ProductCreateView(StaffRequiredMixin, ModalFormMixin, CreateView):
     """Creation form.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     model = Product
@@ -263,7 +281,10 @@ class ProductCreateView(StaffRequiredMixin, ModalFormMixin, CreateView):
 class ProductUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
     """Edit form.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     model = Product
@@ -277,7 +298,10 @@ class ProductUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
 class ProductDeleteView(StaffRequiredMixin, ModalDeleteMixin, DeleteView):
     """Confirmation, then deletion by POST.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     model = Product
