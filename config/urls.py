@@ -14,6 +14,7 @@ from apps.core.views import health
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("health/", health, name="health"),
+    path("accounts/", include("apps.accounts.urls")),
     path("", TemplateView.as_view(template_name="core/dashboard.html"), name="home"),
     path("", include("app.urls")),
 ]
