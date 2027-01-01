@@ -1,9 +1,10 @@
+{% load i18n %}
 {% if is_paginated %}
-  <nav class="pagination" aria-label="Pages">
-    <span class="page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  <nav class="pagination" aria-label="{% translate 'Pages' %}">
+    <span class="page-info">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
     <div class="page-btns">
-      {% if page_obj.has_previous %}<a class="page-btn" href="{% querystring page=page_obj.previous_page_number %}" aria-label="Previous page">&lsaquo;</a>{% endif %}
-      {% if page_obj.has_next %}<a class="page-btn" href="{% querystring page=page_obj.next_page_number %}" aria-label="Next page">&rsaquo;</a>{% endif %}
+      {% if page_obj.has_previous %}<a class="page-btn" href="{% querystring page=page_obj.previous_page_number %}" aria-label="{% translate 'Previous page' %}">&lsaquo;</a>{% endif %}
+      {% if page_obj.has_next %}<a class="page-btn" href="{% querystring page=page_obj.next_page_number %}" aria-label="{% translate 'Next page' %}">&rsaquo;</a>{% endif %}
     </div>
   </nav>
 {% endif %}
