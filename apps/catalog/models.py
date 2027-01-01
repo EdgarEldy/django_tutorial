@@ -52,7 +52,10 @@ class Category(TimeStampedModel):
 class Product(TimeStampedModel):
     """An article of one category, withdrawn with `active` rather than deleted.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
