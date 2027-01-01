@@ -624,6 +624,8 @@ Protected by the `auth.group` permissions, held by `ADMIN`.
 - [x] `PermissionRequiredMixin` on model permissions, replacing the `is_staff` checks
 - [x] Reading customers requires the `view_customer` permission
 - [x] Role form and views
+- [x] Administration section in the menu, role of the user in the toolbar
+- [x] Permissions of each role in the list; resource and action in the permission list
 - [x] Give the `USER` role at registration
 - [x] Hide the actions a user may not perform
 - [x] Tests: each role on each page
