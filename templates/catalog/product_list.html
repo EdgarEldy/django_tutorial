@@ -10,7 +10,7 @@
   <div class="card card-table">
     <div class="card-header">
       <span class="card-title">{% translate "Products" %} <span class="page-info">{% result_summary page_obj %}</span></span>
-      {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'products_add' %}" data-modal>{% translate "Create product" %}</a>{% endif %}
+      {% if perms.catalog.add_product %}<a class="btn btn-primary" href="{% url 'products_add' %}" data-modal>{% translate "Create product" %}</a>{% endif %}
     </div>
     <form class="filter-bar" method="get" role="search">
       {{ filter_form.category }}
@@ -34,7 +34,7 @@
               <th>{% translate "Product" %}</th>
               <th>{% translate "Category" %}</th>
               <th>{% translate "Unit price" %}</th>
-              {% if user.is_staff %}<th>{% translate "Status" %}</th><th class="cell-actions">{% translate "Actions" %}</th>{% endif %}
+              {% if perms.catalog.change_product %}<th>{% translate "Status" %}</th><th class="cell-actions">{% translate "Actions" %}</th>{% endif %}
             </tr>
           </thead>
           <tbody>
@@ -43,7 +43,7 @@
                 <td><a href="{{ product.get_absolute_url }}">{{ product.product_name|highlight:filter_form.name.value }}</a></td>
                 <td><a href="{{ product.category.get_absolute_url }}">{{ product.category }}</a></td>
                 <td>{{ product.unit_price }}</td>
-                {% if user.is_staff %}
+                {% if perms.catalog.change_product %}
                   <td><span class="badge {% if product.active %}badge-success{% else %}badge-muted{% endif %}">{% if product.active %}{% translate "Active" %}{% else %}{% translate "Inactive" %}{% endif %}</span></td>
                   <td class="cell-actions">{% include "catalog/product_actions.html" %}</td>
                 {% endif %}
