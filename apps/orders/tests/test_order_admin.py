@@ -1,7 +1,7 @@
 """Back office.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -17,8 +17,8 @@ from apps.orders.tests.order_view_test_case import OrderViewTestCase
 class OrderAdminTests(OrderViewTestCase):
     """Back office.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """

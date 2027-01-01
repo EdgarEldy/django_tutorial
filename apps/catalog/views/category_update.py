@@ -1,7 +1,7 @@
 """Edit form.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -18,8 +18,8 @@ from apps.core.mixins import ModalFormMixin
 class CategoryUpdateView(PermissionRequiredMixin, ModalFormMixin, UpdateView):
     """Edit form.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """

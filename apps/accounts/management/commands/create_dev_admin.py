@@ -1,7 +1,7 @@
 """`create_dev_admin`: the administrator of a development database.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -19,8 +19,8 @@ from config.env import env
 class Command(BaseCommand):
     """Create or reset the administrator described by ADMIN_EMAIL and ADMIN_PASSWORD.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
