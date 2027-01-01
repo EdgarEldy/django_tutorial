@@ -1,7 +1,7 @@
 """Reserve a view to administrators: others get a 403.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -11,8 +11,8 @@ from django.contrib.auth.mixins import UserPassesTestMixin
 class StaffRequiredMixin(UserPassesTestMixin):
     """Reserve a view to administrators: others get a 403.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
