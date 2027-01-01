@@ -9,7 +9,7 @@ from decimal import Decimal
 
 from django.contrib.postgres.search import SearchQuery
 from django.db import models
-from django.db.models.functions import Coalesce, Rank, Round
+from django.db.models.functions import Coalesce, Now, Rank, Round
 
 
 class CategoryQuerySet(models.QuerySet):
@@ -23,15 +23,20 @@ class CategoryQuerySet(models.QuerySet):
 
     def search(self, term):
         """Categories whose name contains the term; all of them when it is empty."""
-        term = term.strip()
+        term = term.replace("\x00", "").strip()
         return self.filter(category_name__icontains=term) if term else self
 
-    def with_product_count(self):
-        """Add to each category the number and total price of its products."""
+    def with_product_count(self, only_active=False):
+        """Add to each category the number and total price of its products.
+
+        Visitors get `only_active`: figures must not reveal a withdrawn product.
+        """
+        counted = models.Q(products__active=True) if only_active else None
         money = models.DecimalField(max_digits=14, decimal_places=2)
+        total = models.Sum("products__unit_price", filter=counted)
         return self.annotate(
-            product_count=models.Count("products"),
-            product_value=Coalesce(models.Sum("products__unit_price"), Decimal("0"), output_field=money),
+            product_count=models.Count("products", filter=counted),
+            product_value=Coalesce(total, Decimal("0"), output_field=money),
         )
 
     def with_top_product(self):
@@ -94,4 +99,5 @@ class ProductQuerySet(models.QuerySet):
     def raise_prices(self, percent):
         """Change every price in one UPDATE, computed by the database."""
         factor = 1 + Decimal(percent) / 100
-        return self.update(unit_price=Round(models.F("unit_price") * factor, 2))
+        # `update` skips `auto_now`: set the date the conditional requests rely on.
+        return self.update(unit_price=Round(models.F("unit_price") * factor, 2), updated_at=Now())
