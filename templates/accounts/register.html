@@ -1,14 +1,15 @@
 {% extends "auth_base.html" %}
+{% load i18n %}
 
-{% block title %}Sign up{% endblock %}
+{% block title %}{% translate "Sign up" %}{% endblock %}
 
 {% block content %}
-  <h1 class="auth-title">Sign up</h1>
-  <p class="auth-sub">Create your account.</p>
+  <h1 class="auth-title">{% translate "Sign up" %}</h1>
+  <p class="auth-sub">{% translate "Create your account." %}</p>
   <form method="post" novalidate>
     {% csrf_token %}
     {% include "partials/form_fields.html" %}
-    <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    <button class="btn btn-primary btn-block" type="submit">{% translate "Create account" %}</button>
   </form>
-  <p class="auth-footer">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+  <p class="auth-footer">{% translate "Already registered?" %} <a href="{% url 'login' %}">{% translate "Sign in" %}</a></p>
 {% endblock %}
