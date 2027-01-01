@@ -1,0 +1,33 @@
+# Only the application: PostgreSQL and MailHog are the containers that already
+# run on the shared "dev" network.
+name: django-tutorial
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      DB_HOST: ${DOCKER_DB_HOST:-postgres}
+      MAIL_HOST: ${DOCKER_MAIL_HOST:-mailhog}
+      MAIL_USE_TLS: "false"
+      SECURE_SSL_REDIRECT: "false"
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+    command: sh -c "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    volumes:
+      - media:/app/media
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    networks:
+      - dev
+
+volumes:
+  media:
+
+networks:
+  dev:
+    name: ${DOCKER_NETWORK:-dev_default}
+    external: true
