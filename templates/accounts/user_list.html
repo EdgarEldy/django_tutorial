@@ -32,6 +32,12 @@
                   <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
                   <div class="kebab-menu">
                     {% if perms.accounts.change_user %}<a class="kebab-action" href="{% url 'users_edit' account.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+                    {% if perms.accounts.change_user and account.pk != user.pk %}
+                      <form method="post" action="{% if account.account_locked %}{% url 'users_unlock' account.pk %}{% else %}{% url 'users_lock' account.pk %}{% endif %}">
+                        {% csrf_token %}
+                        <button class="kebab-action" type="submit">{% if account.account_locked %}{% translate "Unlock" %}{% else %}{% translate "Lock" %}{% endif %}</button>
+                      </form>
+                    {% endif %}
                     {% if perms.accounts.delete_user and account.pk != user.pk %}<a class="kebab-action danger" href="{% url 'users_delete' account.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
                   </div>
                 </details>
