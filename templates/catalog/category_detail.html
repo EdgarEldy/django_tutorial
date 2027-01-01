@@ -4,7 +4,7 @@
 {% block heading %}{{ category.category_name }}{% endblock %}
 
 {% block content %}
-  <p class="summary">{{ category.product_count }} product{{ category.product_count|pluralize }}, total price {{ category.product_value|floatformat:2 }}{% if category.top_product %}, most expensive: {{ category.top_product }}{% endif %}</p>
+  <p class="summary">{{ category.product_count }} product{{ category.product_count|pluralize }}, total price {{ category.product_value|floatformat:2 }}{% if category.top_product %}, most expensive: {{ category.top_product }}{% endif %}, created {{ category.created_at|date:"M j, Y" }}</p>
   <div class="card card-table">
     <div class="card-header">
       <span class="card-title">Products by price</span>
@@ -13,13 +13,15 @@
     {% if category.ranked_products %}
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Rank</th><th>Product</th><th>Unit price</th></tr></thead>
+          <thead><tr><th>Rank</th><th>Product</th><th>Unit price</th><th>Status</th><th>Description</th></tr></thead>
           <tbody>
             {% for product in category.ranked_products %}
               <tr>
                 <td>{{ product.price_rank }}</td>
                 <td><a href="{{ product.get_absolute_url }}">{{ product.product_name }}</a></td>
                 <td>{{ product.unit_price }}</td>
+                <td><span class="badge {% if product.active %}badge-success{% else %}badge-muted{% endif %}">{% if product.active %}Active{% else %}Inactive{% endif %}</span></td>
+                <td>{{ product.description|default:"No description"|truncatechars:80 }}</td>
               </tr>
             {% endfor %}
           </tbody>
