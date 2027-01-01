@@ -20,6 +20,8 @@
       {% if perms.customers.view_customer %}{% url "customers_index" as url %}{% include "partials/nav_item.html" with label=_("Customers") %}{% endif %}
       {% if user.is_authenticated %}{% url "orders_index" as url %}{% include "partials/nav_item.html" with label=_("Orders") %}{% endif %}
       {% if perms.auth.view_group %}{% url "roles_index" as url %}{% include "partials/nav_item.html" with label=_("Roles") %}{% endif %}
+      {% if perms.accounts.view_user %}{% url "users_index" as url %}{% include "partials/nav_item.html" with label=_("Users") %}{% endif %}
+      {% url "help_page" "getting-started" as url %}{% include "partials/nav_item.html" with label=_("Help") %}
     </div>
   </nav>
   <div class="main">
@@ -33,6 +35,8 @@
           <summary class="user-trigger"><span class="avatar">{{ account_initial }}</span><span class="user-trigger-name">{{ account_name }}</span></summary>
           <div class="user-dropdown">
             <div class="user-dropdown-header">{{ user.email }}</div>
+            <a class="user-dropdown-item" href="{% url 'profile' %}">{% translate "Profile" %}</a>
+            <a class="user-dropdown-item" href="{% url 'password_change' %}">{% translate "Change password" %}</a>
             <form method="post" action="{% url 'logout' %}">
               {% csrf_token %}
               <button class="user-dropdown-item" type="submit">{% translate "Sign out" %}</button>
