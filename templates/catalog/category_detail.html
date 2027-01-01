@@ -1,19 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ category.category_name }}{% endblock %}
 {% block heading %}{{ category.category_name }}{% endblock %}
 
 {% block content %}
-  <p class="summary">{{ category.product_count }} product{{ category.product_count|pluralize }}, total price {{ category.product_value|floatformat:2 }}{% if category.top_product %}, most expensive: {{ category.top_product }}{% endif %}</p>
+  <p class="summary">{% blocktranslate count total=category.product_count %}{{ total }} product{% plural %}{{ total }} products{% endblocktranslate %}{% blocktranslate with value=category.product_value|floatformat:2 %}, total price {{ value }}{% endblocktranslate %}{% if category.top_product %}{% blocktranslate with name=category.top_product %}, most expensive: {{ name }}{% endblocktranslate %}{% endif %}</p>
   <div class="card card-table">
     <div class="card-header">
-      <span class="card-title">Products by price</span>
-      <a class="btn btn-outline" href="{% url 'categories_index' %}">Back to categories</a>
+      <span class="card-title">{% translate "Products by price" %}</span>
+      <a class="btn btn-outline" href="{% url 'categories_index' %}">{% translate "Back to categories" %}</a>
     </div>
     {% if category.ranked_products %}
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Rank</th><th>Product</th><th>Unit price</th></tr></thead>
+          <thead><tr><th>{% translate "Rank" %}</th><th>{% translate "Product" %}</th><th>{% translate "Unit price" %}</th></tr></thead>
           <tbody>
             {% for product in category.ranked_products %}
               <tr>
@@ -26,7 +27,7 @@
         </table>
       </div>
     {% else %}
-      <div class="empty-state"><div class="empty-title">No product in this category</div></div>
+      <div class="empty-state"><div class="empty-title">{% translate "No product in this category" %}</div></div>
     {% endif %}
   </div>
 {% endblock %}
