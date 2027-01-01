@@ -22,4 +22,26 @@
       </dl>
     </div>
   </div>
+  <div class="card card-table card-spaced">
+    <div class="card-header"><span class="card-title">{% translate "Orders" %}</span></div>
+    {% if customer.orders.all %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{% translate "Order" %}</th><th>{% translate "Total" %}</th><th>{% translate "Status" %}</th><th>{% translate "Date" %}</th></tr></thead>
+          <tbody>
+            {% for order in customer.orders.all %}
+              <tr>
+                <td><a href="{{ order.get_absolute_url }}">{{ order }}</a></td>
+                <td>{{ order.total_amount }}</td>
+                <td>{% include "orders/status_badge.html" %}</td>
+                <td>{{ order.created_at|date:"SHORT_DATE_FORMAT" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">{% translate "No orders yet" %}</div>
+    {% endif %}
+  </div>
 {% endblock %}
