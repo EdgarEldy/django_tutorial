@@ -12,3 +12,7 @@ class CatalogConfig(AppConfig):
     """Registers the application under the `catalog` label."""
 
     name = "apps.catalog"
+
+    def ready(self):
+        """Connect the signal receivers once the models are loaded."""
+        from apps.catalog import signals  # noqa: F401
