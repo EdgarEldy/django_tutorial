@@ -19,10 +19,11 @@ class RegistrationForm(UserCreationForm):
         fields = ["first_name", "last_name", "username", "email"]
 
     def __init__(self, *args, **kwargs):
-        """Both names are asked for, although the model leaves them optional."""
+        """Ask for both names, and do not offer the @ the username refuses."""
         super().__init__(*args, **kwargs)
         for name in ("first_name", "last_name"):
             self.fields[name].required = True
+        self.fields["username"].help_text = _("Required. 150 characters or fewer. Letters, digits and ./+/-/_ only.")
 
     def clean_username(self):
         """Keep usernames distinct from emails, which also identify an account."""
