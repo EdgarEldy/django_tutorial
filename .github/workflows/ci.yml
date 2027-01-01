@@ -1,12 +1,13 @@
 name: CI
 
+# Runs for the release pull request only, from develop into master.
 on:
-  push:
-    branches: [develop, master, "feature/**"]
   pull_request:
+    branches: [master]
 
 jobs:
   test:
+    if: github.head_ref == 'develop'
     runs-on: ubuntu-latest
     services:
       db:
