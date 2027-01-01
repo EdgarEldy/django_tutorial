@@ -683,21 +683,48 @@ HTML email.
 |---|---|---|
 | `/users/`, `/users/<id>/edit/`, `/users/<id>/delete/` | Users, roles, lock | Administrator |
 | `/accounts/profile/`, `/accounts/password-change/` | Own account | Authenticated |
+| `/help/<page>/` | Help pages, edited in the admin as flatpages | Public |
 
 ### Tasks
 
-- [ ] Role assignment, lock and unlock, deletion
-- [ ] An administrator cannot delete or lock their own account
-- [ ] Profile update and password change
-- [ ] Admin actions to lock and unlock
-- [ ] Tests: access rules and self-protection
+- [x] Role assignment, lock and unlock, deletion
+- [x] An administrator cannot delete or lock their own account
+- [x] Profile update and password change
+- [x] Admin actions to lock and unlock
+- [x] Tests: access rules and self-protection
 
 ### Django concepts in practice
 
-- [ ] Admin customisation: `list_filter`, `search_fields`, actions, `LogEntry` history
-- [ ] Static help pages with `django.contrib.flatpages` and `redirects`
-- [ ] Deployment checklist: `check --deploy`, `collectstatic`, WSGI and ASGI servers
+- [x] Admin customisation: `list_filter`, `search_fields`, actions, `LogEntry` history
+- [x] Static help pages with `django.contrib.flatpages` and `redirects`
+- [x] Deployment checklist: `check --deploy`, `collectstatic`, WSGI and ASGI servers
 - [ ] Test coverage report and `--parallel` test run
+
+### Configuration notes
+
+- Only superusers manage superuser accounts. Nobody locks, deletes or changes the roles of their own account.
+- A role gives access to the pages; `/admin/` also needs `is_staff`, set in the admin.
+- `SITE_DOMAIN` names the site written into password reset links; change it in the admin afterwards.
+
+### Deployment checklist
+
+```
+python manage.py check --deploy --settings=config.settings.production
+python manage.py collectstatic --noinput --settings=config.settings.production
+gunicorn config.wsgi:application          # WSGI, as docker-compose.yml does
+uvicorn config.asgi:application           # ASGI alternative, uvicorn to be installed
+```
+
+`check --deploy` reports two HSTS warnings (subdomains and preload): enable them only when every
+subdomain is served over HTTPS.
+
+### Tests
+
+```
+python manage.py test --settings=config.settings.test --parallel 4
+coverage run manage.py test --settings=config.settings.test
+coverage report
+```
 
 ## Code conventions
 
