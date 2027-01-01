@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
 COPY . .
 # collectstatic only needs the settings to load: these values are not kept.
 RUN SECRET_KEY=build-only DB_PASSWORD=build-only python manage.py collectstatic --noinput --settings=config.settings.production
-RUN useradd --create-home app
+RUN useradd --create-home app && mkdir media && chown app media
 USER app
 EXPOSE 8000
 CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000"]
