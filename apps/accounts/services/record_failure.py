@@ -6,6 +6,7 @@ Date : 1/1/27
 Project : django_tutorial
 """
 from django.core.cache import cache
+from django.core.mail import mail_admins
 
 from apps.accounts.services.client_address import client_address
 from apps.accounts.services.constants import ATTEMPT_WINDOW
@@ -41,3 +42,8 @@ def record_failure(request, identifier):
         user.save(update_fields=["account_locked"])
         # Start from zero once an administrator unlocks the account.
         cache.delete_many([counter, seen])
+        mail_admins(
+            "Account locked",
+            f"The account {user.get_username()} was locked after repeated failed sign-ins.",
+            fail_silently=True,
+        )
