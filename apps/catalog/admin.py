@@ -21,10 +21,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    """Filter, search and reprice products.
-
-    @@
-    """
+    """Filter, search and reprice products."""
 
     list_display = ["product_name", "category", "unit_price", "active"]
     list_filter = ["active", "category"]
@@ -32,7 +29,7 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ["product_name", "description"]
     actions = ["raise_prices_by_ten_percent"]
 
-    @admin.action(description="Raise the price by 10 %%")
+    @admin.action(description="Raise the price by 10 %%", permissions=["change"])
     def raise_prices_by_ten_percent(self, request, queryset):
         """A bulk update sends no signal: invalidate the cache here."""
         ids = list(queryset.values_list("pk", flat=True))
