@@ -4,12 +4,37 @@
 {% block content %}
   {% if figures %}
     <div class="stats">
-      <div class="card stat"><span class="stat-label">{% translate "Customers" %}</span><span class="stat-value">{{ figures.customers }}</span></div>
-      <div class="card stat"><span class="stat-label">{% translate "Active products" %}</span><span class="stat-value">{{ figures.products }}</span></div>
-      <div class="card stat"><span class="stat-label">{% translate "Pending orders" %}</span><span class="stat-value">{{ figures.pending }}</span></div>
-      <div class="card stat"><span class="stat-label">{% translate "Revenue" %}</span><span class="stat-value">{{ figures.revenue|floatformat:2 }}</span></div>
+      <a class="card stat" href="{% url 'categories_index' %}"><span class="stat-label">{% translate "Categories" %}</span><span class="stat-value">{{ figures.categories }}</span></a>
+      <a class="card stat" href="{% url 'products_index' %}"><span class="stat-label">{% translate "Active products" %}</span><span class="stat-value">{{ figures.products }}</span></a>
+      <a class="card stat" href="{% url 'customers_index' %}"><span class="stat-label">{% translate "Customers" %}</span><span class="stat-value">{{ figures.customers }}</span></a>
+      <a class="card stat" href="{% url 'orders_index' %}"><span class="stat-label">{% translate "Recent order value" %}</span><span class="stat-value">{{ recent_value|floatformat:2 }}</span></a>
     </div>
     <div class="card card-table">
+      <div class="card-header">
+        <span class="card-title">{% translate "Recent orders" %}</span>
+        <a class="btn btn-outline" href="{% url 'orders_index' %}">{% translate "View all" %}</a>
+      </div>
+      {% if recent_orders %}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>{% translate "Order" %}</th><th>{% translate "Customer" %}</th><th>{% translate "Status" %}</th><th>{% translate "Total" %}</th></tr></thead>
+            <tbody>
+              {% for order in recent_orders %}
+                <tr>
+                  <td><a href="{{ order.get_absolute_url }}">{{ order }}</a></td>
+                  <td>{{ order.customer }}</td>
+                  <td>{% include "orders/status_badge.html" %}</td>
+                  <td>{{ order.total_amount }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">{% translate "No orders yet" %}</div>
+      {% endif %}
+    </div>
+    <div class="card card-table card-spaced">
       <div class="card-header"><span class="card-title">{% translate "Confirmed orders per month" %}</span></div>
       {% if figures.monthly %}
         <div class="table-wrap">
