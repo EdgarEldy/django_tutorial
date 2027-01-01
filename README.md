@@ -609,7 +609,7 @@ Protected by the `auth.group` permissions, held by `ADMIN`.
 
 | URL | Content |
 |---|---|
-| `/roles/`, `/roles/add/`, `/roles/<id>/edit/`, `/roles/<id>/delete/` | Roles and their permissions |
+| `/roles/`, `/roles/<id>/`, `/roles/add/`, `/roles/<id>/edit/`, `/roles/<id>/delete/` | Roles and their permissions |
 | `/permissions/` | Available permissions |
 
 ### Tasks
