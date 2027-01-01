@@ -5,11 +5,46 @@ Author : edgar.muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
+from django import forms
 from django.contrib import admin, messages
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
+from apps.catalog.models import Product
+from apps.core.history import record
+from apps.core.models import HistoryEntry
 from apps.orders import services
 from apps.orders.models import Order, OrderItem, PendingOrder
+
+
+class OrderItemInlineFormSet(forms.BaseInlineFormSet):
+    """The limits of the services, applied to the admin lines.
+
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
+    """
+
+    def clean(self):
+        """Check quantities, inactive products and the total."""
+        super().clean()
+        total = 0
+        for form in self.forms:
+            data = getattr(form, "cleaned_data", {})
+            product, quantity = data.get("product"), data.get("quantity")
+            if data.get("DELETE") or product is None or quantity is None:
+                continue
+            if quantity > services.MAX_QUANTITY:
+                raise forms.ValidationError(_("A quantity must be between 1 and 10000."))
+            if not product.active:
+                raise forms.ValidationError(
+                    _("An inactive product cannot be ordered: %(names)s."), params={"names": product.product_name}
+                )
+            kept = form.instance.pk and "product" not in form.changed_data
+            total += quantity * (form.instance.unit_price if kept else product.unit_price)
+        if total > services.MAX_TOTAL:
+            raise forms.ValidationError(_("The total of the order is too large."))
 
 
 class OrderItemInline(admin.TabularInline):
@@ -22,21 +57,21 @@ class OrderItemInline(admin.TabularInline):
     """
 
     model = OrderItem
+    formset = OrderItemInlineFormSet
     extra = 0
     min_num = 1
     fields = ["product", "quantity", "unit_price"]
     readonly_fields = ["unit_price"]
 
     def get_formset(self, request, obj=None, **kwargs):
-        """An order cannot be saved without a line."""
-        return super().get_formset(request, obj, validate_min=True, **kwargs)
-
-    def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        """Only active products can be added."""
-        field = super().formfield_for_foreignkey(db_field, request, **kwargs)
-        if db_field.name == "product":
-            field.queryset = field.queryset.filter(active=True)
-        return field
+        """At least one line; active products, and those already on the order."""
+        formset = super().get_formset(request, obj, validate_min=True, **kwargs)
+        available = Q(active=True)
+        if obj is not None:
+            available |= Q(order_items__order=obj)
+        product = formset.form.base_fields["product"]
+        product.queryset = Product.objects.filter(available).distinct().order_by("product_name")
+        return formset
 
 
 class ReadOnlyWhenClosed:
@@ -75,6 +110,16 @@ class OrderAdmin(ReadOnlyWhenClosed, admin.ModelAdmin):
     inlines = [OrderItemInline]
     actions = ["confirm_selected"]
 
+    def get_object(self, request, object_id, from_field=None):
+        """Lock the order while it is saved or deleted.
+
+        The change and delete views run in a transaction: a concurrent
+        confirmation waits, and cannot be overwritten by an older status.
+        """
+        if request.method == "POST" and str(object_id).isdigit():
+            Order.objects.select_for_update().filter(pk=object_id).first()
+        return super().get_object(request, object_id, from_field)
+
     def get_actions(self, request):
         """The bulk deletion would ignore the pending rule."""
         actions = super().get_actions(request)
@@ -98,6 +143,8 @@ class OrderAdmin(ReadOnlyWhenClosed, admin.ModelAdmin):
         order = form.instance
         order.total_amount = sum(item.subtotal for item in order.items.all())
         order.save(update_fields=["total_amount", "updated_at"])
+        if change:
+            record(order, HistoryEntry.Action.UPDATED, request.user)
 
     @admin.action(description=_("Confirm the selected orders"), permissions=["change"])
     def confirm_selected(self, request, queryset):
