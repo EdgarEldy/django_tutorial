@@ -1,0 +1,35 @@
+"""Confirmation, then deletion of a pending order.
+
+Created edgar.muhamyangabo on 1/1/27
+Author : edgar.muhamyangabo
+Date : 1/1/27
+Project : django_tutorial
+"""
+from django.contrib import messages
+from django.core.exceptions import ValidationError
+from django.urls import reverse_lazy
+from django.utils.translation import gettext_lazy as _
+from django.views.generic import DeleteView
+
+from apps.core.mixins import ModalDeleteMixin, StaffRequiredMixin
+from apps.orders import services
+from apps.orders.models import Order
+
+
+class OrderDeleteView(StaffRequiredMixin, ModalDeleteMixin, DeleteView):
+    """Confirmation, then deletion of a pending order."""
+
+    model = Order
+    success_url = reverse_lazy("orders_index")
+    modal_title = _("Delete order")
+    success_message = _("The order has been deleted.")
+
+    def form_valid(self, form):
+        """The service enforces the pending rule."""
+        try:
+            services.delete_order(self.object.pk)
+        except ValidationError as error:
+            messages.error(self.request, " ".join(error.messages))
+        else:
+            messages.success(self.request, self.success_message)
+        return self.done(self.get_success_url())
