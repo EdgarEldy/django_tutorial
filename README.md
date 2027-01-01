@@ -487,6 +487,8 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 - [x] Category detail page with its products (`prefetch_related`), `Category.objects.with_product_count()`
 - [x] Deleting a category that has products is refused with a message
 - [x] Admin with list filters and search
+- [x] Product page with its status and, for administrators, edit and delete buttons
+- [x] Category page with its creation date and the status and description of each product
 - [x] Tests: constraints, filters, ordering, number of queries (`assertNumQueries`), access rules
 
 ### Django concepts in practice
