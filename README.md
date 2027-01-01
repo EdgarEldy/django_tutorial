@@ -368,11 +368,12 @@ templates and static files, function-based view, test runner.
 - [x] `TimeStampedModel` abstract model
 - [x] Health check view at `/health/`
 - [x] ShopAdmin layout and basic dashboard, light and dark themes
+- [x] 403, 404 and 500 pages
 - [x] Production security settings (HTTPS redirect, secure cookies, HSTS)
 - [x] Static files served in production by WhiteNoise
 - [x] Project layout: `config/`, `apps/`, `templates/`, `static/`, `requirements/`, `docker/`
 - [x] Dockerfile, docker compose, `.env.example`, GitHub Actions
-- [x] Tests: health, dashboard, user model
+- [x] Tests: health, dashboard, user model, error pages
 
 ### Configuration notes
 
@@ -391,7 +392,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 | URL | Content | Access |
 |---|---|---|
-| `/accounts/register/` | Sign up | Public |
+| `/accounts/register/` | Sign up: first and last name, username, email, password | Public |
 | `/accounts/login/` | Sign in | Public |
 | `/accounts/logout/` | Sign out (POST) | Authenticated |
 | `/accounts/password-reset/`, `/accounts/password-reset/done/` | Forgotten password | Public |
@@ -399,14 +400,15 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 ### Tasks
 
-- [x] Registration form running the password validators
+- [x] Registration form asking for both names and running the password validators
 - [x] Sign-in, sign-up and sign-out screens on an authentication layout
+- [x] Button showing or hiding each password field
 - [x] A locked or inactive account is refused
 - [x] Forgotten and reset password with Django's `PasswordReset*` views, "Forgot password?" link on the sign-in screen
 - [x] Reset email templates, received in MailHog during development
 - [x] The forgotten password answer does not reveal whether the email exists
 - [x] `LoginRequiredMiddleware`: every page is protected unless marked `login_not_required`, as the public pages and `/health/` are
-- [x] User menu in the toolbar; `LOGIN_URL` set to the sign-in page
+- [x] User menu in the toolbar with the full name and initials; `LOGIN_URL` set to the sign-in page
 - [x] Limit repeated sign-in attempts with the cache
 - [x] Tests: success, bad credentials, locked account, attempt limit, access rules, reset email, expired, reused and forged links
 
@@ -485,6 +487,8 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 - [x] Category detail page with its products (`prefetch_related`), `Category.objects.with_product_count()`
 - [x] Deleting a category that has products is refused with a message
 - [x] Admin with list filters and search
+- [x] Product page with its status and, for administrators, edit and delete buttons
+- [x] Category page with its creation date and the status and description of each product
 - [x] Tests: constraints, filters, ordering, number of queries (`assertNumQueries`), access rules
 
 ### Django concepts in practice
@@ -515,6 +519,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 - [x] Create the `apps/customers` app, `Customer` model, migration
 - [x] Telephone format validator, case-insensitive unique email
 - [x] Form, views, search on names and email
+- [x] List showing the name, email, telephone and address of each customer
 - [x] Admin registration
 - [x] Tests: validation, duplicate email, search, access rules
 
@@ -543,7 +548,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 | URL | Content | Access |
 |---|---|---|
-| `/orders/` (`?customer=&status=`) | List with filters | Administrator |
+| `/orders/` (`?customer=&product=&status=`) | List with filters | Administrator |
 | `/orders/add/`, `/orders/<id>/edit/` | Form with order lines | Administrator |
 | `/orders/<id>/` | Detail and status actions | Administrator |
 | `/orders/summary/` | Sales per status, asynchronous view | Administrator |
@@ -574,7 +579,7 @@ Any other change is refused.
 - [x] Order form with an inline formset; total, price, status and author never taken from the form
 - [x] Confirm and cancel actions with the transition rules
 - [x] Refuse to change or delete an order that is not pending
-- [x] Orders of a customer on the customer detail page
+- [x] Orders of a customer on the customer detail page, with the confirmed total and the ordered products
 - [x] Deleting a product or a customer used by an order is refused with a message
 - [x] Admin with `TabularInline`
 - [x] Tests: totals, price snapshot, rollback on error, transitions, access rules
@@ -588,6 +593,7 @@ Any other change is refused.
 - [x] Generic relation (`contenttypes`) for the history of changes
 - [x] Async view and async ORM for the sales summary, tested through the ASGI handler (`config/asgi.py`)
 - [x] Dashboard figures with `aggregate`, `TruncMonth` and caching
+- [x] Dashboard cards leading to their list and the five latest orders
 
 ### Configuration notes
 
@@ -618,6 +624,8 @@ Protected by the `auth.group` permissions, held by `ADMIN`.
 - [x] `PermissionRequiredMixin` on model permissions, replacing the `is_staff` checks
 - [x] Reading customers requires the `view_customer` permission
 - [x] Role form and views
+- [x] Administration section in the menu, role of the user in the toolbar
+- [x] Permissions of each role in the list; resource and action in the permission list
 - [x] Give the `USER` role at registration
 - [x] Hide the actions a user may not perform
 - [x] Tests: each role on each page

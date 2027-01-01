@@ -21,3 +21,10 @@ class PermissionListView(PermissionRequiredMixin, ListView):
     def get_queryset(self):
         """Only the managed models."""
         return roles.managed_permissions()
+
+    def get_context_data(self, **kwargs):
+        """Name the action of each permission: the first word of its codename."""
+        context = super().get_context_data(**kwargs)
+        for permission in context["permissions"]:
+            permission.action = permission.codename.split("_", 1)[0]
+        return context

@@ -15,6 +15,7 @@
     </div>
     <form class="filter-bar" method="get" role="search">
       {{ filter_form.customer }}
+      {{ filter_form.product }}
       {{ filter_form.status }}
       <button class="btn btn-outline" type="submit">{% translate "Filter" %}</button>
     </form>
@@ -25,6 +26,8 @@
             <tr>
               <th>{% translate "Order" %}</th>
               <th>{% translate "Customer" %}</th>
+              <th>{% translate "Product" %}</th>
+              <th>{% translate "Quantity" %}</th>
               <th>{% translate "Total" %}</th>
               <th>{% translate "Status" %}</th>
               <th>{% translate "Date" %}</th>
@@ -36,6 +39,8 @@
               <tr>
                 <td><a href="{{ order.get_absolute_url }}">{{ order }}</a></td>
                 <td>{% if perms.customers.view_customer %}<a href="{{ order.customer.get_absolute_url }}">{{ order.customer }}</a>{% else %}{{ order.customer }}{% endif %}</td>
+                <td>{% with lines=order.items.all %}{{ lines.0.product }}{% if lines|length > 1 %} +{{ lines|length|add:"-1" }}{% endif %}{% endwith %}</td>
+                <td>{{ order.total_quantity }}</td>
                 <td>{{ order.total_amount }}</td>
                 <td>{% include "orders/status_badge.html" %}</td>
                 <td>{{ order.created_at|date:"SHORT_DATE_FORMAT" }}</td>

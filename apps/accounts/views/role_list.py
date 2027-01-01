@@ -1,4 +1,4 @@
-"""Roles with their number of permissions and of members.
+"""Roles with their permissions and number of members.
 
 Created by Edgar Muhamyangabo on 1/1/27
 Author : Edgar Muhamyangabo
@@ -14,7 +14,7 @@ from apps.accounts import roles
 
 
 class RoleListView(PermissionRequiredMixin, ListView):
-    """Roles with their number of permissions and of members."""
+    """Roles with their permissions and number of members."""
 
     permission_required = "auth.view_group"
     context_object_name = "roles"
@@ -22,10 +22,8 @@ class RoleListView(PermissionRequiredMixin, ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        """Count in one query."""
-        return Group.objects.annotate(
-            permission_count=Count("permissions", distinct=True), user_count=Count("user", distinct=True)
-        ).order_by("name")
+        """Count the members in the same query and fetch the permissions in one more."""
+        return Group.objects.annotate(user_count=Count("user")).prefetch_related("permissions").order_by("name")
 
     def get_context_data(self, **kwargs):
         """The built-in roles cannot be deleted."""

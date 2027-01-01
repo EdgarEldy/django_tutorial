@@ -18,6 +18,9 @@
             <button class="btn btn-primary" type="submit">{% translate "Confirm" %}</button>
           </form>
           {% endif %}
+        {% if order.is_pending and perms.orders.delete_order %}
+          <a class="btn btn-danger" href="{% url 'orders_delete' order.pk %}" data-modal>{% translate "Delete" %}</a>
+        {% endif %}
         {% endif %}
         {% if order.can_be_cancelled and perms.orders.cancel_order %}
           <form method="post" action="{% url 'orders_cancel' order.pk %}">

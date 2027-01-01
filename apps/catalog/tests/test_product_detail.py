@@ -5,6 +5,8 @@ Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
+from django.urls import reverse
+
 from apps.catalog.models import Product
 from apps.catalog.tests.product_page_test_case import ProductPageTestCase
 
@@ -62,3 +64,23 @@ class ProductDetailTests(ProductPageTestCase):
         Product.objects.filter(pk=self.novel.pk).raise_prices(10)
 
         self.assertContains(self.client.get(url, HTTP_IF_NONE_MATCH=etag), "13.20")
+
+    def test_07_should_offer_deletion_when_staff_opens_a_product(self):
+        """The page of a product leads to its deletion, for administrators only."""
+        url = self.novel.get_absolute_url()
+        delete_url = reverse("products_delete", args=[self.novel.pk])
+        self.assertNotContains(self.client.get(url), delete_url)
+
+        self.client.force_login(self.staff)
+
+        self.assertContains(self.client.get(url), delete_url)
+
+    def test_08_should_describe_products_when_category_is_opened(self):
+        """Status and description of each product, and the date of the category."""
+        Product.objects.filter(pk=self.novel.pk).update(description="A long story")
+
+        response = self.client.get(self.books.get_absolute_url())
+
+        self.assertContains(response, "A long story")
+        self.assertContains(response, "Active")
+        self.assertContains(response, "created ")
