@@ -23,7 +23,10 @@ class RegistrationTests(AuthTestCase):
 
     def register(self, **changes):
         """Post the registration form with one account."""
-        data = {"username": "bob", "email": "Bob@Example.com", "password1": PASSWORD, "password2": PASSWORD}
+        data = {
+            "first_name": "Bob", "last_name": "Martin", "username": "bob",
+            "email": "Bob@Example.com", "password1": PASSWORD, "password2": PASSWORD,
+        }
         return self.client.post(reverse("register"), {**data, **changes})
 
     def test_01_should_create_inactive_account_when_data_is_valid(self):
@@ -48,3 +51,22 @@ class RegistrationTests(AuthTestCase):
     def test_04_should_refuse_when_username_holds_an_at_sign(self):
         """A username cannot impersonate an email."""
         self.assertContains(self.register(username="alice@example.com"), "cannot contain")
+
+    def test_05_should_refuse_when_a_name_is_missing(self):
+        """The first and last names are required."""
+        response = self.register(first_name="", last_name="")
+
+        self.assertEqual(set(response.context["form"].errors), {"first_name", "last_name"})
+        self.assertFalse(User.objects.filter(username="bob").exists())
+
+    def test_06_should_show_full_name_and_initials_when_registered(self):
+        """The user menu names the new account."""
+        self.register()
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "Bob Martin")
+        self.assertContains(response, '<span class="avatar">BM</span>')
+
+    def test_07_should_load_password_toggle_when_form_is_shown(self):
+        """The authentication pages load the script showing passwords."""
+        self.assertContains(self.client.get(reverse("register")), "js/shopadmin.js")
