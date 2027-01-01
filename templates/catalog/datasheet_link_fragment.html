@@ -1,0 +1,12 @@
+{% load i18n %}
+<div class="dialog-header">
+  <h2 class="dialog-title">{{ modal_title }}</h2>
+  <a class="dialog-close" href="{{ cancel_url }}" data-modal-close aria-label="{% translate 'Close' %}">&times;</a>
+</div>
+<div class="dialog-body">
+  <p>{% translate "Anyone with this link can download the datasheet for 24 hours." %}</p>
+  <p><a href="{{ link }}">{{ link }}</a></p>
+</div>
+<div class="dialog-footer">
+  <a class="btn btn-outline" href="{{ cancel_url }}" data-modal-close>{% translate "Close" %}</a>
+</div>
