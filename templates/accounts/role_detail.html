@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ role.name }}{% endblock %}
+{% block heading %}{{ role.name }}{% endblock %}
+
+{% block content %}
+  <div class="card dialog-page">{% include "accounts/role_detail_fragment.html" %}</div>
+{% endblock %}
