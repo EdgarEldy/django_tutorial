@@ -45,7 +45,7 @@ class CustomerDetailView(StaffRequiredMixin, DetailView):
     Project : django_tutorial
     """
 
-    model = Customer
+    queryset = Customer.objects.prefetch_related("orders")
     context_object_name = "customer"
 
 
