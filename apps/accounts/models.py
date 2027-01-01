@@ -9,6 +9,7 @@ from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models.functions import Lower
+from django.utils.translation import gettext_lazy as _
 
 
 class User(AbstractUser):
@@ -28,12 +29,12 @@ class User(AbstractUser):
             models.UniqueConstraint(
                 Lower("username"),
                 name="accounts_user_username_ci",
-                violation_error_message="A user with that username already exists.",
+                violation_error_message=_("A user with that username already exists."),
             ),
             models.UniqueConstraint(
                 Lower("email"),
                 name="accounts_user_email_ci",
-                violation_error_message="A user with that email already exists.",
+                violation_error_message=_("A user with that email already exists."),
             ),
         ]
 
@@ -41,4 +42,4 @@ class User(AbstractUser):
         """A username with an @ could be mistaken for an email."""
         super().clean()
         if "@" in self.username:
-            raise ValidationError({"username": "A username cannot contain the @ character."})
+            raise ValidationError({"username": _("A username cannot contain the @ character.")})
