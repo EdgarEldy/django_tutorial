@@ -26,6 +26,9 @@ msgstr ", le plus cher : %(name)s"
 msgid ", total price %(value)s"
 msgstr ", prix total %(value)s"
 
+msgid "A built-in role cannot be deleted."
+msgstr "Un rôle prédéfini ne peut pas être supprimé."
+
 msgid "A customer with that email already exists."
 msgstr "Un client avec cette adresse e-mail existe déjà."
 
@@ -87,6 +90,9 @@ msgstr "Un produit inactif ne peut pas être commandé : %(names)s."
 msgid "An order needs at least one line."
 msgstr "Une commande doit contenir au moins une ligne."
 
+msgid "Available permissions"
+msgstr "Permissions disponibles"
+
 msgid "Back to categories"
 msgstr "Retour aux catégories"
 
@@ -98,6 +104,9 @@ msgstr "Retour aux commandes"
 
 msgid "Back to products"
 msgstr "Retour aux produits"
+
+msgid "Back to roles"
+msgstr "Retour aux rôles"
 
 msgid "Back to sign in"
 msgstr "Retour à la connexion"
@@ -138,6 +147,9 @@ msgstr "Choisissez un nouveau mot de passe ici :"
 msgid "Close"
 msgstr "Fermer"
 
+msgid "Code"
+msgstr "Code"
+
 msgid "Confirm"
 msgstr "Confirmer"
 
@@ -171,6 +183,9 @@ msgstr "Créer une commande"
 
 msgid "Create product"
 msgstr "Créer un produit"
+
+msgid "Create role"
+msgstr "Créer un rôle"
 
 msgid "Create your account."
 msgstr "Créez votre compte."
@@ -215,6 +230,9 @@ msgstr "Supprimer la commande"
 msgid "Delete product"
 msgstr "Supprimer le produit"
 
+msgid "Delete role"
+msgstr "Supprimer le rôle"
+
 msgid "Deleting..."
 msgstr "Suppression..."
 
@@ -244,6 +262,9 @@ msgstr "Modifier la commande"
 
 msgid "Edit product"
 msgstr "Modifier le produit"
+
+msgid "Edit role"
+msgstr "Modifier le rôle"
 
 msgid "Email"
 msgstr "E-mail"
@@ -385,6 +406,12 @@ msgstr "En attente"
 msgid "Pending orders"
 msgstr "Commandes en attente"
 
+msgid "Permission"
+msgstr "Permission"
+
+msgid "Permissions"
+msgstr "Permissions"
+
 msgid "Previous page"
 msgstr "Page précédente"
 
@@ -429,6 +456,9 @@ msgstr "Réinitialisation de votre mot de passe ShopAdmin"
 
 msgid "Revenue"
 msgstr "Chiffre d'affaires"
+
+msgid "Roles"
+msgstr "Rôles"
 
 msgid "Sales summary"
 msgstr "Synthèse des ventes"
@@ -526,6 +556,15 @@ msgstr "Le produit a été supprimé."
 msgid "The product has been updated."
 msgstr "Le produit a été modifié."
 
+msgid "The role has been created."
+msgstr "Le rôle a été créé."
+
+msgid "The role has been deleted."
+msgstr "Le rôle a été supprimé."
+
+msgid "The role has been updated."
+msgstr "Le rôle a été modifié."
+
 msgid "The total of the order is too large."
 msgstr "Le total de la commande est trop élevé."
 
@@ -577,6 +616,9 @@ msgstr "Modifiée"
 
 msgid "Username or email"
 msgstr "Nom d'utilisateur ou e-mail"
+
+msgid "Users"
+msgstr "Utilisateurs"
 
 msgid "Welcome back."
 msgstr "Heureux de vous revoir."
