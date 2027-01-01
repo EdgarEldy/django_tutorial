@@ -1,0 +1,11 @@
+.git
+.github
+.vscode
+.idea
+.env
+venv
+.venv
+staticfiles
+**/__pycache__
+media
+docs

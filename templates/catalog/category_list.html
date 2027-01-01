@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load catalog_tags %}
+
+{% block title %}Categories{% endblock %}
+{% block heading %}Categories{% endblock %}
+
+{% block content %}
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">Categories <span class="page-info">{% result_summary page_obj %}</span></span>
+      {% if user.is_staff %}
+        <div class="page-actions">
+          <a class="btn btn-outline" href="{% url 'categories_export' %}">Export CSV</a>
+          <a class="btn btn-primary" href="{% url 'categories_add' %}" data-modal>Create category</a>
+        </div>
+      {% endif %}
+    </div>
+    <form class="filter-bar" method="get" role="search">
+      <input type="search" name="search" value="{{ search }}" placeholder="Search by name" aria-label="Search by name">
+      <button class="btn btn-outline" type="submit">Search</button>
+    </form>
+    {% if categories %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category name</th>
+              <th>Products</th>
+              <th>Created</th>
+              {% if user.is_staff %}<th class="cell-actions">Actions</th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for category in categories %}
+              <tr>
+                <td><a href="{{ category.get_absolute_url }}">{{ category.category_name|highlight:search }}</a></td>
+                <td>{{ category.product_count }}</td>
+                <td>{{ category.created_at|date:"M j, Y" }}</td>
+                {% if user.is_staff %}
+                  <td class="cell-actions">
+                    <details class="kebab-wrap">
+                      <summary class="kebab-btn" aria-label="Actions">&#8942;</summary>
+                      <div class="kebab-menu">
+                        <a class="kebab-action" href="{% url 'categories_edit' category.pk %}" data-modal>Edit</a>
+                        <a class="kebab-action danger" href="{% url 'categories_delete' category.pk %}" data-modal>Delete</a>
+                      </div>
+                    </details>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-title">No categories found</div>
+        {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'categories_add' %}" data-modal>Create category</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
