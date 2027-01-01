@@ -1,0 +1,8 @@
+{% load i18n %}
+<div class="order-line" data-formset-row>
+  {% for field in line.hidden_fields %}{{ field }}{% endfor %}
+  <div class="order-line-product">{{ line.product }}{% for error in line.product.errors %}<div class="error-hint">{{ error }}</div>{% endfor %}</div>
+  <div class="order-line-quantity">{{ line.quantity }}{% for error in line.quantity.errors %}<div class="error-hint">{{ error }}</div>{% endfor %}</div>
+  {% if line.DELETE %}<label class="order-line-remove">{{ line.DELETE }} {% translate "Remove" %}</label>{% endif %}
+  {% for error in line.non_field_errors %}<div class="error-hint order-line-error">{{ error }}</div>{% endfor %}
+</div>

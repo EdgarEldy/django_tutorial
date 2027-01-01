@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+  {% if figures %}
+    <div class="stats">
+      <div class="card stat"><span class="stat-label">{% translate "Customers" %}</span><span class="stat-value">{{ figures.customers }}</span></div>
+      <div class="card stat"><span class="stat-label">{% translate "Active products" %}</span><span class="stat-value">{{ figures.products }}</span></div>
+      <div class="card stat"><span class="stat-label">{% translate "Pending orders" %}</span><span class="stat-value">{{ figures.pending }}</span></div>
+      <div class="card stat"><span class="stat-label">{% translate "Revenue" %}</span><span class="stat-value">{{ figures.revenue|floatformat:2 }}</span></div>
+    </div>
+    <div class="card card-table">
+      <div class="card-header"><span class="card-title">{% translate "Confirmed orders per month" %}</span></div>
+      {% if figures.monthly %}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>{% translate "Month" %}</th><th>{% translate "Orders" %}</th><th>{% translate "Amount" %}</th></tr></thead>
+            <tbody>
+              {% for row in figures.monthly %}<tr><td>{{ row.month|date:"F Y" }}</td><td>{{ row.orders }}</td><td>{{ row.revenue }}</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">{% translate "No confirmed order yet" %}</div>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="card">
+      <div class="card-header"><span class="card-title">{% translate "Welcome to ShopAdmin" %}</span></div>
+      <div class="card-body">
+        <p>{% translate "Store management, built branch by branch with Django." %}</p>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

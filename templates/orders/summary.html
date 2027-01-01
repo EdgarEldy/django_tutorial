@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Sales summary" %}{% endblock %}
+{% block heading %}{% translate "Sales summary" %}{% endblock %}
+
+{% block content %}
+  <p class="summary">{% blocktranslate %}Confirmed revenue: {{ revenue }}{% endblocktranslate %}</p>
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Orders by status" %}</span>
+      <a class="btn btn-outline" href="{% url 'orders_index' %}">{% translate "Back to orders" %}</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{% translate "Status" %}</th><th>{% translate "Orders" %}</th><th>{% translate "Amount" %}</th></tr></thead>
+        <tbody>
+          {% for row in by_status %}<tr><td>{{ row.label }}</td><td>{{ row.orders }}</td><td>{{ row.amount }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
