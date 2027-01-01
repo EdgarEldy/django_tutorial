@@ -85,3 +85,51 @@ input[type=text]:focus,input[type=email]:focus,input[type=password]:focus{border
 .user-dropdown-header{padding:12px 14px;font-size:12px;color:var(--text-muted);border-bottom:1px solid var(--border);overflow-wrap:anywhere}
 .user-dropdown-item{display:block;width:100%;padding:10px 14px;background:transparent;border:none;cursor:pointer;color:var(--danger);font-family:inherit;font-size:13px;font-weight:500;text-align:left}
 .user-dropdown-item:hover{background:var(--accent-light)}
+
+/* Page header, filters and tables */
+.page-actions{display:flex;gap:10px;flex-wrap:wrap}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)}
+.filter-bar input{flex:1;min-width:180px;width:auto}
+input[type=search],input[type=number],select,textarea{padding:10px 13px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);font-family:inherit;font-size:14px;outline:none}
+input[type=search]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+.form-group input:not([type=checkbox]),.form-group select,.form-group textarea{width:100%}
+.card-table{overflow:visible}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:11px 16px;font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;background:var(--bg);border-bottom:1px solid var(--border)}
+td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13.5px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:var(--accent-light)}
+.cell-actions{width:1%;text-align:right}
+mark{background:var(--accent-light);color:inherit;border-radius:3px}
+.empty-state{padding:48px 20px;text-align:center;color:var(--text-muted)}
+.empty-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:12px}
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--border)}
+.page-info{font-size:12.5px;color:var(--text-muted)}
+.page-btns{display:flex;gap:4px}
+.page-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--text-muted)}
+.page-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Row menu */
+.kebab-wrap{position:relative;display:inline-block}
+.kebab-btn{width:30px;height:30px;border-radius:6px;border:1px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);list-style:none;font-size:18px}
+.kebab-btn::-webkit-details-marker{display:none}
+.kebab-btn:hover{background:var(--accent-light);color:var(--accent);border-color:var(--accent)}
+.kebab-menu{position:fixed;min-width:160px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:40;overflow:hidden;text-align:left}
+.kebab-action{display:block;padding:9px 14px;color:var(--text);font-size:13px;font-weight:500}
+.kebab-action:hover{background:var(--accent-light);color:var(--accent)}
+.kebab-action.danger{color:var(--danger)}
+
+/* Modal */
+.btn-danger{background:var(--danger);color:#fff}.btn-danger:hover{opacity:.88}
+.btn:disabled{opacity:.6;cursor:wait}
+.modal{margin:auto;padding:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);color:var(--text);width:calc(100% - 32px);max-width:480px;max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.modal::backdrop{background:rgba(0,0,0,.45)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-page{max-width:480px}
+.dialog-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog-title{font-size:16px;font-weight:700}
+.dialog-body{padding:20px 24px}
+.dialog-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+.dialog-close{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:18px}
+.dialog-close:hover{background:var(--accent-light);color:var(--accent)}
