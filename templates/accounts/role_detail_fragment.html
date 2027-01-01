@@ -1,0 +1,20 @@
+{% load i18n %}
+<div class="dialog-header">
+  <h2 class="dialog-title">{{ modal_title }}: {{ role.name }}</h2>
+  <a class="dialog-close" href="{{ cancel_url }}" data-modal-close aria-label="{% translate 'Close' %}">&times;</a>
+</div>
+<div class="dialog-body">
+  <dl class="details">
+    {% regroup permissions by content_type as groups %}
+    {% for group in groups %}
+      <dt>{{ group.grouper.name|capfirst }}</dt>
+      <dd>{% for permission in group.list %}{{ permission.name }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd>
+    {% empty %}
+      <dt>{% translate "Permissions" %}</dt><dd>{% translate "This role has no permission." %}</dd>
+    {% endfor %}
+  </dl>
+</div>
+<div class="dialog-footer">
+  <a class="btn btn-outline" href="{{ cancel_url }}" data-modal-close>{% translate "Close" %}</a>
+  {% if perms.auth.change_group %}<a class="btn btn-primary" href="{% url 'roles_edit' role.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+</div>
