@@ -6,7 +6,9 @@ Date : 1/1/27
 Project : django_tutorial
 """
 from apps.core.views.health import health
+from apps.core.views.help_page import help_page
 
 __all__ = [
     "health",
+    "help_page",
 ]
