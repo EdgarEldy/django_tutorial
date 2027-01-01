@@ -1,8 +1,9 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   {% include "partials/head.html" %}
-  <title>{% block title %}Dashboard{% endblock %} - ShopAdmin</title>
+  <title>{% block title %}{% translate "Dashboard" %}{% endblock %} - ShopAdmin</title>
 </head>
 <body>
   <nav class="sidebar">
@@ -11,20 +12,21 @@
       <div><div class="brand-name">ShopAdmin</div><div class="brand-sub">Django Tutorial</div></div>
     </div>
     <div class="sidebar-nav">
-      <div class="nav-section-title">Main</div>
-      {% url "home" as url %}{% include "partials/nav_item.html" with label="Dashboard" %}
+      <div class="nav-section-title">{% translate "Main" %}</div>
+      {% url "home" as url %}{% include "partials/nav_item.html" with label=_("Dashboard") %}
       {# A link appears once the branch that brings the page is merged. #}
-      {% url "categories_index" as url %}{% include "partials/nav_item.html" with label="Categories" %}
-      {% url "products_index" as url %}{% include "partials/nav_item.html" with label="Products" %}
-      {% url "customers_index" as url %}{% include "partials/nav_item.html" with label="Customers" %}
-      {% url "orders_index" as url %}{% include "partials/nav_item.html" with label="Orders" %}
+      {% url "categories_index" as url %}{% include "partials/nav_item.html" with label=_("Categories") %}
+      {% url "products_index" as url %}{% include "partials/nav_item.html" with label=_("Products") %}
+      {% url "customers_index" as url %}{% include "partials/nav_item.html" with label=_("Customers") %}
+      {% url "orders_index" as url %}{% include "partials/nav_item.html" with label=_("Orders") %}
     </div>
   </nav>
   <div class="main">
     <header class="toolbar">
-      <span class="toolbar-title">{% block heading %}Dashboard{% endblock %}</span>
-      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme">&#9680;</button>
-      {% if not user.is_authenticated %}<a class="btn btn-outline" href="{% url 'login' %}">Sign in</a>{% endif %}
+      <span class="toolbar-title">{% block heading %}{% translate "Dashboard" %}{% endblock %}</span>
+      {% include "partials/language_switch.html" %}
+      <button class="icon-btn" id="theme-toggle" type="button" title="{% translate 'Toggle theme' %}">&#9680;</button>
+      {% if not user.is_authenticated %}<a class="btn btn-outline" href="{% url 'login' %}">{% translate "Sign in" %}</a>{% endif %}
       {% if user.is_authenticated %}
         <details class="user-menu-wrap">
           <summary class="user-trigger"><span class="avatar">{{ account_initial }}</span><span class="user-trigger-name">{{ account_name }}</span></summary>
@@ -32,7 +34,7 @@
             <div class="user-dropdown-header">{{ user.email }}</div>
             <form method="post" action="{% url 'logout' %}">
               {% csrf_token %}
-              <button class="user-dropdown-item" type="submit">Sign out</button>
+              <button class="user-dropdown-item" type="submit">{% translate "Sign out" %}</button>
             </form>
           </div>
         </details>
