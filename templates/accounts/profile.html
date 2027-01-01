@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ modal_title }}{% endblock %}
+{% block heading %}{{ modal_title }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <dl class="details">
+        <dt>{% translate "Username" %}</dt><dd>{{ user.username }}</dd>
+        <dt>{% translate "Roles" %}</dt><dd>{% for role in user.groups.all %}{{ role.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+      </dl>
+      <p><a href="{% url 'password_change' %}">{% translate "Change password" %}</a></p>
+    </div>
+  </div>
+  <div class="card dialog-page">{% include "partials/form_fragment.html" %}</div>
+{% endblock %}
