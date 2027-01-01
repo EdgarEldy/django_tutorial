@@ -7,7 +7,8 @@ Project : django_tutorial
 """
 from django.contrib import admin
 
-from apps.catalog.models import Category
+from apps.catalog import caching
+from apps.catalog.models import Category, Product
 
 
 @admin.register(Category)
@@ -16,3 +17,25 @@ class CategoryAdmin(admin.ModelAdmin):
 
     list_display = ["category_name", "created_at", "updated_at"]
     search_fields = ["category_name"]
+
+
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    """Filter, search and reprice products.
+
+    @@
+    """
+
+    list_display = ["product_name", "category", "unit_price", "active"]
+    list_filter = ["active", "category"]
+    list_select_related = ["category"]
+    search_fields = ["product_name", "description"]
+    actions = ["raise_prices_by_ten_percent"]
+
+    @admin.action(description="Raise the price by 10 %%")
+    def raise_prices_by_ten_percent(self, request, queryset):
+        """A bulk update sends no signal: invalidate the cache here."""
+        ids = list(queryset.values_list("pk", flat=True))
+        count = queryset.raise_prices(10)
+        caching.invalidate(ids)
+        self.message_user(request, f"{count} prices raised.")
