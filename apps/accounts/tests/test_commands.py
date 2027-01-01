@@ -1,7 +1,7 @@
 """Tests of the development administrator command.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -20,8 +20,8 @@ ENVIRONMENT = {"ADMIN_EMAIL": "root@example.com", "ADMIN_PASSWORD": "Str0ng-pass
 class CreateDevAdminTests(TestCase):
     """`create_dev_admin`.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
