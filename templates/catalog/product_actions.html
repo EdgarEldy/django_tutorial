@@ -2,7 +2,7 @@
 <details class="kebab-wrap">
   <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
   <div class="kebab-menu">
-    <a class="kebab-action" href="{% url 'products_edit' product.pk %}" data-modal>{% translate "Edit" %}</a>
-    <a class="kebab-action danger" href="{% url 'products_delete' product.pk %}" data-modal>{% translate "Delete" %}</a>
+    {% if perms.catalog.change_product %}<a class="kebab-action" href="{% url 'products_edit' product.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+    {% if perms.catalog.delete_product %}<a class="kebab-action danger" href="{% url 'products_delete' product.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
   </div>
 </details>
