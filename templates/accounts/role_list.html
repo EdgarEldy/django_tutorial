@@ -19,13 +19,14 @@
         <tbody>
           {% for role in roles %}
             <tr>
-              <td>{{ role.name }}</td>
+              <td><a href="{% url 'roles_detail' role.pk %}" data-modal>{{ role.name }}</a></td>
               <td>{{ role.permission_count }}</td>
               <td>{{ role.user_count }}</td>
               <td class="cell-actions">
                 <details class="kebab-wrap">
                   <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
                   <div class="kebab-menu">
+                    <a class="kebab-action" href="{% url 'roles_detail' role.pk %}" data-modal>{% translate "View" %}</a>
                     {% if perms.auth.change_group %}<a class="kebab-action" href="{% url 'roles_edit' role.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
                     {% if perms.auth.delete_group and role.name not in system_roles %}<a class="kebab-action danger" href="{% url 'roles_delete' role.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
                   </div>
