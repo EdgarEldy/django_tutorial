@@ -1,4 +1,4 @@
-"""Home page: store figures for administrators, a welcome for the others.
+"""Home page: store figures for those who may read them, else a welcome.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
@@ -11,7 +11,7 @@ from apps.orders import selectors
 
 
 class DashboardView(TemplateView):
-    """Home page: store figures for administrators, a welcome for the others.
+    """Home page: store figures for those who may read them, else a welcome.
 
     Created edgar.muhamyangabo on 1/1/27
     Author : edgar.muhamyangabo
@@ -22,8 +22,8 @@ class DashboardView(TemplateView):
     template_name = "core/dashboard.html"
 
     def get_context_data(self, **kwargs):
-        """Figures are only computed for administrators."""
+        """Figures need the right to read orders and customers."""
         context = super().get_context_data(**kwargs)
-        if self.request.user.is_staff:
+        if self.request.user.has_perms(["orders.view_order", "customers.view_customer"]):
             context["figures"] = selectors.dashboard_figures()
         return context
