@@ -19,7 +19,7 @@ class User(AbstractUser):
     Django's own groups and permissions.
     """
 
-    email = models.EmailField("email address", unique=True)
+    email = models.EmailField(_("email address"), unique=True)
     account_locked = models.BooleanField(default=False)
 
     REQUIRED_FIELDS = ["email"]
