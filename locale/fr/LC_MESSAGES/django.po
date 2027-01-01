@@ -61,6 +61,9 @@ msgstr "Un nom d'utilisateur ne peut pas contenir le caractère @."
 msgid "Access denied"
 msgstr "Accès refusé"
 
+msgid "Account"
+msgstr "Compte"
+
 msgid "Action"
 msgstr "Action"
 
@@ -301,6 +304,9 @@ msgstr "Modifier la commande"
 msgid "Edit product"
 msgstr "Modifier le produit"
 
+msgid "Edit profile"
+msgstr "Modifier le profil"
+
 msgid "Edit role"
 msgstr "Modifier le rôle"
 
@@ -321,6 +327,9 @@ msgstr "Exporter en CSV"
 
 msgid "Filter"
 msgstr "Filtrer"
+
+msgid "First name"
+msgstr "Prénom"
 
 msgid "Forgot password"
 msgstr "Mot de passe oublié"
@@ -356,8 +365,14 @@ msgstr "Inactif"
 msgid "Invalid link"
 msgstr "Lien non valide"
 
+msgid "Last name"
+msgstr "Nom"
+
 msgid "Line total"
 msgstr "Total de la ligne"
+
+msgid "Lock"
+msgstr "Verrouiller"
 
 msgid "Lock selected accounts"
 msgstr "Verrouiller les comptes sélectionnés"
@@ -431,6 +446,9 @@ msgstr "Aucune commande trouvée"
 msgid "No orders yet"
 msgstr "Aucune commande"
 
+msgid "No permission"
+msgstr "Aucune permission"
+
 msgid "No product in this category"
 msgstr "Aucun produit dans cette catégorie"
 
@@ -439,6 +457,9 @@ msgstr "Aucun produit trouvé"
 
 msgid "No result"
 msgstr "Aucun résultat"
+
+msgid "No role"
+msgstr "Aucun rôle"
 
 msgid "Number"
 msgstr "Numéro"
@@ -615,6 +636,12 @@ msgstr "Téléphone"
 msgid "Temporary link"
 msgstr "Lien temporaire"
 
+msgid "The account has been locked."
+msgstr "Le compte a été verrouillé."
+
+msgid "The account has been unlocked."
+msgstr "Le compte a été déverrouillé."
+
 msgid "The category has been created."
 msgstr "La catégorie a été créée."
 
@@ -745,6 +772,9 @@ msgstr "Total : %(total)s"
 msgid "Unit price"
 msgstr "Prix unitaire"
 
+msgid "Unlock"
+msgstr "Déverrouiller"
+
 msgid "Unlock selected accounts"
 msgstr "Déverrouiller les comptes sélectionnés"
 
@@ -783,6 +813,9 @@ msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
 
 msgid "You cannot delete your own account."
 msgstr "Vous ne pouvez pas supprimer votre propre compte."
+
+msgid "You cannot lock your own account."
+msgstr "Vous ne pouvez pas verrouiller votre propre compte."
 
 msgid "You do not have permission to see this page."
 msgstr "Vous n'avez pas le droit de voir cette page."
