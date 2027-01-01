@@ -10,6 +10,7 @@ from django.contrib.auth.decorators import login_not_required
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 from django.views.decorators.cache import cache_page
+from django.views.i18n import set_language
 from django.views.generic import TemplateView
 
 from apps.catalog.feeds import NewProductsFeed
@@ -19,6 +20,7 @@ from apps.core.views import health
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("health/", health, name="health"),
+    path("i18n/setlang/", login_not_required(set_language), name="set_language"),
     path("accounts/", include("apps.accounts.urls")),
     path("categories/", include("apps.catalog.urls")),
     path("products/", include("apps.catalog.product_urls")),
