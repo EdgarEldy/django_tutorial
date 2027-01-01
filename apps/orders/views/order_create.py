@@ -1,4 +1,4 @@
-"""New order.
+"""New order. Choosing the customer reads the customer list.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
@@ -12,7 +12,7 @@ from apps.orders.views.order_form_mixin import OrderFormMixin
 
 
 class OrderCreateView(OrderFormMixin, CreateView):
-    """New order.
+    """New order. Choosing the customer reads the customer list.
 
     Created edgar.muhamyangabo on 1/1/27
     Author : edgar.muhamyangabo
@@ -20,6 +20,7 @@ class OrderCreateView(OrderFormMixin, CreateView):
     Project : django_tutorial
     """
 
+    permission_required = ["orders.add_order", "customers.view_customer"]
     modal_title = _("Create order")
     submit_label = _("Create")
     success_message = _("The order has been created.")
