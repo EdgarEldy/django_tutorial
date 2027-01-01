@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load cache i18n %}
+
+{% block title %}{{ product.product_name }}{% endblock %}
+{% block heading %}{{ product.product_name }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">{{ product.product_name }}</span>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="{% url 'products_index' %}">{% translate "Back to products" %}</a>
+        {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'products_edit' product.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+      </div>
+    </div>
+    <div class="card-body">
+      <dl class="details">
+        <dt>{% translate "Category" %}</dt><dd><a href="{{ product.category.get_absolute_url }}">{{ product.category }}</a></dd>
+        <dt>{% translate "Unit price" %}</dt><dd>{{ product.unit_price }}</dd>
+        {% if not product.active %}<dt>{% translate "Status" %}</dt><dd><span class="badge badge-muted">{% translate "Inactive" %}</span></dd>{% endif %}
+        <dt>{% translate "Description" %}</dt>
+        <dd>{% get_current_language as language %}{% translate "No description." as no_description %}{% cache 600 product_description product.pk language %}{{ product.description|default:no_description|linebreaksbr }}{% endcache %}</dd>
+        {% if product.datasheet %}<dt>{% translate "Datasheet" %}</dt><dd><a href="{% url 'products_datasheet' product.pk %}">{% translate "Download PDF" %}</a></dd>{% endif %}
+      </dl>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n humanize catalog_tags %}
+
+{% block title %}{% translate "Customers" %}{% endblock %}
+{% block heading %}{% translate "Customers" %}{% endblock %}
+
+{% block content %}
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Customers" %} <span class="page-info">{% result_summary page_obj %}</span></span>
+      <a class="btn btn-primary" href="{% url 'customers_add' %}" data-modal>{% translate "Create customer" %}</a>
+    </div>
+    <form class="filter-bar" method="get" role="search">
+      <input type="search" name="search" value="{{ search }}" placeholder="{% translate 'Name or email' %}" aria-label="{% translate 'Name or email' %}">
+      <button class="btn btn-outline" type="submit">{% translate "Search" %}</button>
+    </form>
+    {% if customers %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{% translate "Name" %}</th>
+              <th>{% translate "Email" %}</th>
+              <th>{% translate "Telephone" %}</th>
+              <th>{% translate "Added" %}</th>
+              <th class="cell-actions">{% translate "Actions" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for customer in customers %}
+              <tr>
+                <td><a href="{{ customer.get_absolute_url }}">{{ customer|highlight:search }}</a></td>
+                <td>{{ customer.email|highlight:search }}</td>
+                <td>{{ customer.telephone }}</td>
+                <td>{{ customer.created_at|naturaltime }}</td>
+                <td class="cell-actions">
+                  <details class="kebab-wrap">
+                    <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
+                    <div class="kebab-menu">
+                      <a class="kebab-action" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>
+                      <a class="kebab-action danger" href="{% url 'customers_delete' customer.pk %}" data-modal>{% translate "Delete" %}</a>
+                    </div>
+                  </details>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state"><div class="empty-title">{% translate "No customers found" %}</div></div>
+    {% endif %}
+  </div>
+{% endblock %}
