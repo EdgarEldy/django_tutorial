@@ -62,6 +62,11 @@ class Order(TimeStampedModel):
         """Only a pending order can be changed or deleted."""
         return self.status == self.Status.PENDING
 
+    @property
+    def total_quantity(self):
+        """Number of articles of all the lines."""
+        return sum(item.quantity for item in self.items.all())
+
     def can_become(self, status):
         """Tell whether the transition is allowed."""
         return status in self.TRANSITIONS[self.Status(self.status)]
