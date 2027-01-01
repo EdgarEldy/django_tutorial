@@ -6,7 +6,9 @@ Date : 1/1/27
 Project : django_tutorial
 """
 from django.contrib.auth.models import AbstractUser
+from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models.functions import Lower
 
 
 class User(AbstractUser):
@@ -20,3 +22,23 @@ class User(AbstractUser):
     account_locked = models.BooleanField(default=False)
 
     REQUIRED_FIELDS = ["email"]
+
+    class Meta(AbstractUser.Meta):
+        constraints = [
+            models.UniqueConstraint(
+                Lower("username"),
+                name="accounts_user_username_ci",
+                violation_error_message="A user with that username already exists.",
+            ),
+            models.UniqueConstraint(
+                Lower("email"),
+                name="accounts_user_email_ci",
+                violation_error_message="A user with that email already exists.",
+            ),
+        ]
+
+    def clean(self):
+        """A username with an @ could be mistaken for an email."""
+        super().clean()
+        if "@" in self.username:
+            raise ValidationError({"username": "A username cannot contain the @ character."})
