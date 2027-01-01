@@ -15,6 +15,7 @@ from apps.orders.views.order_form_mixin import OrderFormMixin
 class OrderUpdateView(OrderFormMixin, UpdateView):
     """Change of a pending order."""
 
+    permission_required = ["orders.change_order", "customers.view_customer"]
     modal_title = _("Edit order")
     submit_label = _("Save changes")
     success_message = _("The order has been updated.")
