@@ -24,6 +24,7 @@
     <header class="toolbar">
       <span class="toolbar-title">{% block heading %}Dashboard{% endblock %}</span>
       <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme">&#9680;</button>
+      {% if not user.is_authenticated %}<a class="btn btn-outline" href="{% url 'login' %}">Sign in</a>{% endif %}
       {% if user.is_authenticated %}
         <details class="user-menu-wrap">
           <summary class="user-trigger"><span class="avatar">{{ account_initial }}</span><span class="user-trigger-name">{{ account_name }}</span></summary>
@@ -42,6 +43,8 @@
   <div class="toast-stack">
     {% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}
   </div>
+  {% include "partials/modal.html" %}
   <script src="{% static 'js/shopadmin.js' %}"></script>
+  <script src="{% static 'js/modal.js' %}"></script>
 </body>
 </html>
