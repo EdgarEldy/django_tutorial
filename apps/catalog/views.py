@@ -19,6 +19,8 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import condition, require_GET
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
 
 from apps.catalog import caching
 from apps.catalog.forms import CategoryForm, ProductFilterForm, ProductForm
@@ -51,9 +53,9 @@ class CategoryCreateView(StaffRequiredMixin, ModalFormMixin, CreateView):
     model = Category
     form_class = CategoryForm
     success_url = reverse_lazy("categories_index")
-    modal_title = "Create category"
-    submit_label = "Create"
-    success_message = "The category has been created."
+    modal_title = _("Create category")
+    submit_label = _("Create")
+    success_message = _("The category has been created.")
 
 
 class CategoryUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
@@ -62,9 +64,9 @@ class CategoryUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
     model = Category
     form_class = CategoryForm
     success_url = reverse_lazy("categories_index")
-    modal_title = "Edit category"
-    submit_label = "Save changes"
-    success_message = "The category has been updated."
+    modal_title = _("Edit category")
+    submit_label = _("Save changes")
+    success_message = _("The category has been updated.")
 
 
 class CategoryDeleteView(StaffRequiredMixin, ModalDeleteMixin, DeleteView):
@@ -72,9 +74,9 @@ class CategoryDeleteView(StaffRequiredMixin, ModalDeleteMixin, DeleteView):
 
     model = Category
     success_url = reverse_lazy("categories_index")
-    modal_title = "Delete category"
-    success_message = "The category has been deleted."
-    protected_message = "This category still has products and cannot be deleted."
+    modal_title = _("Delete category")
+    success_message = _("The category has been deleted.")
+    protected_message = _("This category still has products and cannot be deleted.")
 
 
 class Echo:
@@ -170,6 +172,7 @@ def _product_etag(request, pk):
         str(pk),
         _product_modified(request, pk).isoformat(),
         str(request.user.pk),
+        get_language(),
         request.COOKIES.get("csrftoken", ""),
     ]
     return '"' + hashlib.sha256("|".join(parts).encode()).hexdigest() + '"'
@@ -219,9 +222,9 @@ class ProductCreateView(StaffRequiredMixin, ModalFormMixin, CreateView):
     model = Product
     form_class = ProductForm
     success_url = reverse_lazy("products_index")
-    modal_title = "Create product"
-    submit_label = "Create"
-    success_message = "The product has been created."
+    modal_title = _("Create product")
+    submit_label = _("Create")
+    success_message = _("The product has been created.")
 
 
 class ProductUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
@@ -230,9 +233,9 @@ class ProductUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
     model = Product
     form_class = ProductForm
     success_url = reverse_lazy("products_index")
-    modal_title = "Edit product"
-    submit_label = "Save changes"
-    success_message = "The product has been updated."
+    modal_title = _("Edit product")
+    submit_label = _("Save changes")
+    success_message = _("The product has been updated.")
 
 
 class ProductDeleteView(StaffRequiredMixin, ModalDeleteMixin, DeleteView):
@@ -240,6 +243,6 @@ class ProductDeleteView(StaffRequiredMixin, ModalDeleteMixin, DeleteView):
 
     model = Product
     success_url = reverse_lazy("products_index")
-    modal_title = "Delete product"
-    success_message = "The product has been deleted."
-    protected_message = "This product has been ordered and cannot be deleted. Deactivate it instead."
+    modal_title = _("Delete product")
+    success_message = _("The product has been deleted.")
+    protected_message = _("This product has been ordered and cannot be deleted. Deactivate it instead.")
