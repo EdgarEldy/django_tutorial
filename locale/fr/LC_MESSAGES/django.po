@@ -32,6 +32,9 @@ msgstr "Un client avec cette adresse e-mail existe déjà."
 msgid "A password reset was requested for your ShopAdmin account."
 msgstr "Une réinitialisation du mot de passe de votre compte ShopAdmin a été demandée."
 
+msgid "A product of the order no longer exists."
+msgstr "Un produit de la commande n'existe plus."
+
 msgid "A quantity must be between 1 and 10000."
 msgstr "La quantité doit être comprise entre 1 et 10000."
 
@@ -77,8 +80,9 @@ msgstr "Déjà inscrit ?"
 msgid "Amount"
 msgstr "Montant"
 
-msgid "An inactive product cannot be ordered."
-msgstr "Un produit inactif ne peut pas être commandé."
+#, python-format
+msgid "An inactive product cannot be ordered: %(names)s."
+msgstr "Un produit inactif ne peut pas être commandé : %(names)s."
 
 msgid "An order needs at least one line."
 msgstr "Une commande doit contenir au moins une ligne."
@@ -545,6 +549,9 @@ msgstr "Cet élément est encore utilisé et ne peut pas être supprimé."
 
 msgid "This link is invalid or has expired."
 msgstr "Ce lien est invalide ou a expiré."
+
+msgid "This order no longer exists."
+msgstr "Cette commande n'existe plus."
 
 msgid "This product has been ordered and cannot be deleted. Deactivate it instead."
 msgstr "Ce produit a été commandé et ne peut pas être supprimé. Désactivez-le plutôt."
