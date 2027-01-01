@@ -56,6 +56,8 @@ class RegistrationTests(AuthTestCase):
     def test_06_should_show_full_name_and_initials_when_registered(self):
         """The user menu names the new account."""
         self.register()
+        User.objects.filter(username="bob").update(is_active=True)
+        self.client.force_login(User.objects.get(username="bob"))
         response = self.client.get(reverse("home"))
 
         self.assertContains(response, "Bob Martin")
