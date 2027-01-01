@@ -85,3 +85,6 @@ input[type=text]:focus,input[type=email]:focus,input[type=password]:focus{border
 .user-dropdown-header{padding:12px 14px;font-size:12px;color:var(--text-muted);border-bottom:1px solid var(--border);overflow-wrap:anywhere}
 .user-dropdown-item{display:block;width:100%;padding:10px 14px;background:transparent;border:none;cursor:pointer;color:var(--danger);font-family:inherit;font-size:13px;font-weight:500;text-align:left}
 .user-dropdown-item:hover{background:var(--accent-light)}
+.password-field{position:relative}
+.password-field input{padding-right:64px!important}
+.password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--text-muted);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 6px}
