@@ -22,6 +22,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",
     "django.contrib.humanize",
+    "django.contrib.sites",
+    "django.contrib.flatpages",
+    "django.contrib.redirects",
     "django.contrib.sitemaps",
     "apps.core",
     "apps.accounts",
@@ -44,7 +47,12 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.LoginRequiredMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Turns a 404 into the redirect recorded for that path, if any.
+    "django.contrib.redirects.middleware.RedirectFallbackMiddleware",
 ]
+
+# Flatpages and redirects belong to a site; its domain also goes into emailed links.
+SITE_ID = 1
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
