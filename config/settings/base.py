@@ -27,13 +27,9 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.catalog",
     "apps.customers",
-    "app",
-    "crispy_forms",
-    "crispy_bootstrap3",
+    "apps.orders",
 ]
 
-CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap3"
-CRISPY_TEMPLATE_PACK = "bootstrap3"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
