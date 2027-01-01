@@ -6,6 +6,7 @@ Date : 1/1/27
 Project : django_tutorial
 """
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 
 from apps.catalog import caching
 from apps.catalog.models import Category, Product
@@ -29,7 +30,7 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ["product_name", "description"]
     actions = ["raise_prices_by_ten_percent"]
 
-    @admin.action(description="Raise the price by 10 %%", permissions=["change"])
+    @admin.action(description=_("Raise the price by 10 %%"), permissions=["change"])
     def raise_prices_by_ten_percent(self, request, queryset):
         """A bulk update sends no signal: invalidate the cache here."""
         ids = list(queryset.values_list("pk", flat=True))
