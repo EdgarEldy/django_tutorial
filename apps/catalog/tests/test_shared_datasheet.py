@@ -1,7 +1,7 @@
 """Signed, expiring links to a datasheet.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -24,8 +24,8 @@ MEDIA = tempfile.mkdtemp()
 class SharedDatasheetTests(TestCase):
     """A withdrawn product shared by a link.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
