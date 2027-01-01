@@ -421,19 +421,20 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 |---|---|---|
 | `/categories/` (`?search=&page=`) | List, search, pagination | Public |
 | `/categories/add/` | Creation form, in the modal | Administrator |
+| `/categories/export/` | CSV download | Administrator |
 | `/categories/<id>/edit/` | Edit form, in the modal | Administrator |
 | `/categories/<id>/delete/` | Confirmation in the modal, then POST | Administrator |
 
 ### Tasks
 
-- [ ] Create the `apps/catalog` app and register it
-- [ ] `Category(TimeStampedModel)` with `__str__` and default ordering; migration
-- [ ] Register `Category` in the admin
-- [ ] `CategoryForm`, `ListView`, `CreateView`, `UpdateView`, `DeleteView` with `UserPassesTestMixin`
-- [ ] Templates extending `templates/base.html`, table and form styles
-- [ ] Reusable form modal and confirmation modal, used again by the next branches
-- [ ] A mixin in `apps/core` answering modal requests (fragment, errors, redirect URL)
-- [ ] Tests: CRUD, validation, 404, anonymous and non-staff refused, no deletion by GET
+- [x] Create the `apps/catalog` app and register it
+- [x] `Category(TimeStampedModel)` with `__str__` and default ordering; migration
+- [x] Register `Category` in the admin
+- [x] `CategoryForm`, `ListView`, `CreateView`, `UpdateView`, `DeleteView` with `UserPassesTestMixin`
+- [x] Templates extending `templates/base.html`, table and form styles
+- [x] Reusable form modal and confirmation modal, used again by the next branches
+- [x] A mixin in `apps/core` answering modal requests (fragment, errors, redirect URL)
+- [x] Tests: CRUD, validation, 404, anonymous and non-staff refused, no deletion by GET
 
 ### Configuration notes
 
@@ -441,11 +442,11 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 ### Django concepts in practice
 
-- [ ] Custom `Manager` and `QuerySet` (`Category.objects.with_product_count()`)
-- [ ] Fixtures with sample data (`loaddata`) and a `seed` management command with `--count`
-- [ ] Function-based view for the CSV export, as a `StreamingHttpResponse`
-- [ ] Custom template tag and filter, `include` for the pagination block
-- [ ] Tests with `Client`, `RequestFactory`, `call_command` and fixtures
+- [x] Custom `Manager` and `QuerySet` (`Category.objects.search()`)
+- [x] Fixtures with sample data (`loaddata`) and a `seed` management command with `--count`
+- [x] Function-based view for the CSV export, as a `StreamingHttpResponse`
+- [x] Custom template tag and filter, `include` for the pagination block
+- [x] Tests with `Client`, `RequestFactory`, `call_command` and fixtures
 
 ## feature/products
 
@@ -466,7 +467,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 - [ ] `Product` model with `PROTECT` and a positive price constraint; migration
 - [ ] `ProductForm`, with `active` editable so that a product can be withdrawn without deleting it
 - [ ] List with `select_related("category")`, filters validated by a `GET` form, ordering by name and price
-- [ ] Category detail page with its products (`prefetch_related`)
+- [ ] Category detail page with its products (`prefetch_related`), `Category.objects.with_product_count()`
 - [ ] Deleting a category that has products is refused with a message
 - [ ] Admin with list filters and search
 - [ ] Tests: constraints, filters, ordering, number of queries (`assertNumQueries`), access rules
