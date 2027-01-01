@@ -1,0 +1,47 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include "partials/head.html" %}
+  <title>{% block title %}Dashboard{% endblock %} - ShopAdmin</title>
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">&#128722;</div>
+      <div><div class="brand-name">ShopAdmin</div><div class="brand-sub">Django Tutorial</div></div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      {% url "home" as url %}{% include "partials/nav_item.html" with label="Dashboard" %}
+      {# A link appears once the branch that brings the page is merged. #}
+      {% url "categories_index" as url %}{% include "partials/nav_item.html" with label="Categories" %}
+      {% url "products_index" as url %}{% include "partials/nav_item.html" with label="Products" %}
+      {% url "customers_index" as url %}{% include "partials/nav_item.html" with label="Customers" %}
+      {% url "orders_index" as url %}{% include "partials/nav_item.html" with label="Orders" %}
+    </div>
+  </nav>
+  <div class="main">
+    <header class="toolbar">
+      <span class="toolbar-title">{% block heading %}Dashboard{% endblock %}</span>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle theme">&#9680;</button>
+      {% if user.is_authenticated %}
+        <details class="user-menu-wrap">
+          <summary class="user-trigger"><span class="avatar">{{ account_initial }}</span><span class="user-trigger-name">{{ account_name }}</span></summary>
+          <div class="user-dropdown">
+            <div class="user-dropdown-header">{{ user.email }}</div>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="user-dropdown-item" type="submit">Sign out</button>
+            </form>
+          </div>
+        </details>
+      {% endif %}
+    </header>
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+  <div class="toast-stack">
+    {% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}
+  </div>
+  <script src="{% static 'js/shopadmin.js' %}"></script>
+</body>
+</html>
