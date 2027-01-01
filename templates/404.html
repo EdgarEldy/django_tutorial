@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Page not found' %}{% endblock %}
+{% block heading %}{% translate 'Page not found' %}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header"><span class="card-title">404 - {% translate 'Page not found' %}</span></div>
+  <div class="card-body">
+    <p>{% translate 'The page you asked for does not exist or has been removed.' %}</p>
+    <p><a href="{% url 'home' %}">{% translate 'Back to the dashboard' %}</a></p>
+  </div>
+</div>
+{% endblock %}
