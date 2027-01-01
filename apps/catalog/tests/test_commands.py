@@ -12,7 +12,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from apps.accounts.models import User
-from apps.catalog.models import Category
+from apps.catalog.models import Category, Product
 
 
 class SeedTests(TestCase):
@@ -20,10 +20,11 @@ class SeedTests(TestCase):
 
     def test_01_should_create_once_when_run_twice(self):
         """It can be replayed."""
-        call_command("seed", count=3, stdout=StringIO())
-        call_command("seed", count=3, stdout=StringIO())
+        call_command("seed", count=3, products=2, stdout=StringIO())
+        call_command("seed", count=3, products=2, stdout=StringIO())
 
         self.assertEqual(Category.objects.count(), 3)
+        self.assertEqual(Product.objects.count(), 6)
 
     def test_02_should_refuse_when_count_is_out_of_range(self):
         """At least one."""
@@ -34,12 +35,13 @@ class SeedTests(TestCase):
 class FixtureTests(TestCase):
     """The sample fixture."""
 
-    fixtures = ["categories"]
+    fixtures = ["categories", "products"]
 
     def test_01_should_load_categories_when_fixture_is_used(self):
         """Ordered by name."""
         self.assertEqual(str(Category.objects.first()), "Books")
         self.assertEqual(Category.objects.count(), 5)
+        self.assertEqual(Product.objects.count(), 5)
 
 
 class ExportTests(TestCase):
