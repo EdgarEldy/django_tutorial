@@ -18,6 +18,11 @@ from apps.accounts.views.role_create import RoleCreateView
 from apps.accounts.views.role_update import RoleUpdateView
 from apps.accounts.views.role_delete import RoleDeleteView
 from apps.accounts.views.permission_list import PermissionListView
+from apps.accounts.views.user_list import UserListView
+from apps.accounts.views.user_update import UserUpdateView
+from apps.accounts.views.user_delete import UserDeleteView
+from apps.accounts.views.profile import ProfileView
+from apps.accounts.views.password_change import PasswordChangeView
 
 __all__ = [
     "RegisterView",
@@ -33,4 +38,9 @@ __all__ = [
     "RoleUpdateView",
     "RoleDeleteView",
     "PermissionListView",
+    "UserListView",
+    "UserUpdateView",
+    "UserDeleteView",
+    "ProfileView",
+    "PasswordChangeView",
 ]
