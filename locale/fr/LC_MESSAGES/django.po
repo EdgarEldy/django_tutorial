@@ -494,6 +494,9 @@ msgstr "Retirer la fiche technique"
 msgid "Request a new link"
 msgstr "Demander un nouveau lien"
 
+msgid "Required. 150 characters or fewer. Letters, digits and ./+/-/_ only."
+msgstr "Requis. 150 caractères maximum. Uniquement des lettres, des chiffres et les caractères . + - _"
+
 msgid "Reset your ShopAdmin password"
 msgstr "Réinitialisation de votre mot de passe ShopAdmin"
 
