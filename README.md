@@ -689,13 +689,15 @@ HTML email.
 
 | URL | Content | Access |
 |---|---|---|
-| `/users/`, `/users/<id>/edit/`, `/users/<id>/delete/` | Users, roles, lock | Administrator |
-| `/accounts/profile/`, `/accounts/password-change/` | Own account | Authenticated |
+| `/users/`, `/users/<id>/edit/`, `/users/<id>/delete/` | Users: username, email, roles, lock | Administrator |
+| `/users/<id>/lock/`, `/users/<id>/unlock/` | POST actions of the row menu | Administrator |
+| `/accounts/profile/` | Own account with its roles and permissions | Authenticated |
+| `/accounts/profile/edit/`, `/accounts/password-change/` | Own name, email and password | Authenticated |
 | `/help/<page>/` | Help pages, edited in the admin as flatpages | Public |
 
 ### Tasks
 
-- [x] Role assignment, lock and unlock, deletion
+- [x] Username, email and role assignment, lock and unlock from the list, deletion
 - [x] An administrator cannot delete or lock their own account
 - [x] Profile update and password change
 - [x] Admin actions to lock and unlock
@@ -711,6 +713,7 @@ HTML email.
 ### Configuration notes
 
 - Only superusers manage superuser accounts. Nobody locks, deletes or changes the roles of their own account.
+- The username and email of an account holding a role one cannot give are read-only.
 - A role gives access to the pages; `/admin/` also needs `is_staff`, set in the admin.
 - `SITE_DOMAIN` names the site written into password reset links; change it in the admin afterwards.
 
