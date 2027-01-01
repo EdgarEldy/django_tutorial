@@ -11,3 +11,9 @@
     localStorage.setItem("theme", root.dataset.theme);
   });
 })();
+
+// Tell the server the time zone, so that dates are shown in local time.
+(function () {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (zone) document.cookie = `timezone=${encodeURIComponent(zone)}; path=/; max-age=31536000; SameSite=Lax`;
+})();
