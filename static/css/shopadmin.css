@@ -177,3 +177,5 @@ a.stat{color:var(--text);text-decoration:none}
 a.stat:hover{border-color:var(--accent)}
 .user-trigger-text{display:grid;line-height:1.25}
 .user-trigger-role{font-size:11px;color:var(--text-muted)}
+button.kebab-action{width:100%;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer}
+button.kebab-action:hover{background:var(--accent-light)}
