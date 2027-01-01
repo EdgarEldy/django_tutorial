@@ -53,6 +53,12 @@ msgstr "Un nom d'utilisateur ne peut pas contenir le caractère @."
 msgid "Actions"
 msgstr "Actions"
 
+msgid "Activate your ShopAdmin account"
+msgstr "Activez votre compte ShopAdmin"
+
+msgid "Activate your account"
+msgstr "Activer votre compte"
+
 msgid "Active"
 msgstr "Actif"
 
@@ -89,6 +95,9 @@ msgstr "Un produit inactif ne peut pas être commandé : %(names)s."
 
 msgid "An order needs at least one line."
 msgstr "Une commande doit contenir au moins une ligne."
+
+msgid "Anyone with this link can download the datasheet for 24 hours."
+msgstr "Toute personne ayant ce lien peut télécharger la fiche pendant 24 heures."
 
 msgid "Available permissions"
 msgstr "Permissions disponibles"
@@ -297,11 +306,17 @@ msgstr "Historique"
 msgid "If an account matches this email, a reset link has been sent to it."
 msgstr "Si un compte correspond à cet e-mail, un lien de réinitialisation lui a été envoyé."
 
+msgid "Ignore this message if you did not create it."
+msgstr "Ignorez ce message si vous n'avez pas créé ce compte."
+
 msgid "Ignore this message if you did not request it."
 msgstr "Ignorez ce message si vous n'êtes pas à l'origine de la demande."
 
 msgid "Inactive"
 msgstr "Inactif"
+
+msgid "Invalid link"
+msgstr "Lien non valide"
 
 msgid "Main"
 msgstr "Principal"
@@ -374,6 +389,12 @@ msgstr "Numéro"
 
 msgid "Only a pending order can be changed or deleted."
 msgstr "Seule une commande en attente peut être modifiée ou supprimée."
+
+msgid "Open the link we sent you to activate your account."
+msgstr "Ouvrez le lien que nous vous avons envoyé pour activer votre compte."
+
+msgid "Open this link to activate your ShopAdmin account:"
+msgstr "Ouvrez ce lien pour activer votre compte ShopAdmin :"
 
 msgid "Order"
 msgstr "Commande"
@@ -481,6 +502,9 @@ msgstr "Rechercher"
 msgid "Search by name"
 msgstr "Rechercher par nom"
 
+msgid "Send a new link"
+msgstr "Envoyer un nouveau lien"
+
 msgid "Send link"
 msgstr "Envoyer le lien"
 
@@ -504,6 +528,9 @@ msgstr "Sous-total"
 
 msgid "Telephone"
 msgstr "Téléphone"
+
+msgid "Temporary link"
+msgstr "Lien temporaire"
 
 msgid "The category has been created."
 msgstr "La catégorie a été créée."
@@ -573,6 +600,9 @@ msgstr "Le total de la commande est trop élevé."
 
 msgid "The unit price must be greater than 0."
 msgstr "Le prix unitaire doit être supérieur à 0."
+
+msgid "This activation link has expired or was already used."
+msgstr "Ce lien d'activation a expiré ou a déjà été utilisé."
 
 msgid "This category already has a product with that name."
 msgstr "Cette catégorie contient déjà un produit portant ce nom."
@@ -644,8 +674,8 @@ msgstr "Mots du nom ou de la description"
 msgid "You can now sign in with your new password."
 msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
 
-msgid "Your account has been created."
-msgstr "Votre compte a été créé."
+msgid "Your account is active. You can sign in."
+msgstr "Votre compte est actif. Vous pouvez vous connecter."
 
 #, python-format
 msgid "Your order %(number)s is confirmed"
