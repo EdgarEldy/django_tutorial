@@ -66,3 +66,11 @@ class RegistrationTests(AuthTestCase):
     def test_07_should_load_password_toggle_when_form_is_shown(self):
         """The authentication pages load the script showing passwords."""
         self.assertContains(self.client.get(reverse("register")), "js/shopadmin.js")
+
+    def test_08_should_mark_name_fields_when_form_is_shown(self):
+        """The style sheet places the two names side by side."""
+        response = self.client.get(reverse("register"))
+
+        self.assertContains(response, 'class="register-form"')
+        self.assertContains(response, "field-first_name")
+        self.assertContains(response, "field-last_name")
