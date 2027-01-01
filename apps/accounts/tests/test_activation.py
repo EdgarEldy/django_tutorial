@@ -24,7 +24,7 @@ class ActivationTests(AuthTestCase):
         data = {"username": "carol", "email": "carol@example.com", "password1": PASSWORD, "password2": PASSWORD}
         with self.captureOnCommitCallbacks(execute=True):
             self.client.post(reverse("register"), data)
-        return re.search(r"http://testserver(\S+)", mail.outbox[-1].body).group(1)
+        return re.search(r"http://[^/]+(\S+)", mail.outbox[-1].body).group(1)
 
     def account(self):
         """Carol as stored."""
