@@ -29,7 +29,7 @@ class CategoryListView(ListView):
     def get_queryset(self):
         """Apply the search term and count the products of each row."""
         queryset = super().get_queryset().search(self.request.GET.get("search", ""))
-        only_active = not self.request.user.is_staff
+        only_active = not self.request.user.has_perm("catalog.change_product")
         return queryset.with_product_count(only_active).order_by("category_name")
 
     def get_context_data(self, **kwargs):
