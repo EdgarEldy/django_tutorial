@@ -44,10 +44,7 @@ class Category(TimeStampedModel):
 
 
 class Product(TimeStampedModel):
-    """An article of one category, withdrawn with `active` rather than deleted.
-
-    @@
-    """
+    """An article of one category, withdrawn with `active` rather than deleted."""
 
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
     product_name = models.CharField("product name", max_length=255)
