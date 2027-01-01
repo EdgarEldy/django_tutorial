@@ -21,7 +21,10 @@ class ActivationTests(AuthTestCase):
 
     def register(self):
         """Sign carol up and return the path of the emailed link."""
-        data = {"username": "carol", "email": "carol@example.com", "password1": PASSWORD, "password2": PASSWORD}
+        data = {
+            "first_name": "Carol", "last_name": "Petit", "username": "carol",
+            "email": "carol@example.com", "password1": PASSWORD, "password2": PASSWORD,
+        }
         with self.captureOnCommitCallbacks(execute=True):
             self.client.post(reverse("register"), data)
         return re.search(r"http://testserver(\S+)", mail.outbox[-1].body).group(1)
