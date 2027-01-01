@@ -21,6 +21,7 @@ def _product_etag(request, pk):
         str(pk),
         _product_modified(request, pk).isoformat(),
         str(request.user.pk),
+        str(request.user.has_perm("catalog.change_product")),
         get_language(),
         request.COOKIES.get("csrftoken", ""),
     ]
