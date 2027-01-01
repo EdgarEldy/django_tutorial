@@ -24,6 +24,7 @@ from apps.accounts.services.send_activation_email import send_activation_email
 from apps.accounts.services.register_account import register_account
 from apps.accounts.services.find_pending_account import find_pending_account
 from apps.accounts.services.activate_account import activate_account
+from apps.accounts.services.set_account_lock import set_account_lock
 
 __all__ = [
     "MAX_ATTEMPTS_PER_SOURCE",
@@ -42,4 +43,5 @@ __all__ = [
     "register_account",
     "find_pending_account",
     "activate_account",
+    "set_account_lock",
 ]
