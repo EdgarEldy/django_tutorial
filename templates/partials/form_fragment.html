@@ -1,4 +1,4 @@
-<form method="post" action="{{ request.get_full_path }}" novalidate>
+<form method="post" action="{{ request.get_full_path }}"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %} novalidate>
   {% csrf_token %}
   <div class="dialog-header">
     <h2 class="dialog-title">{{ modal_title }}</h2>
