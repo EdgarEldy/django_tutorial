@@ -19,6 +19,10 @@ msgid ", average price %(average)s"
 msgstr ", prix moyen %(average)s"
 
 #, python-format
+msgid ", created %(value)s"
+msgstr ", créée le %(value)s"
+
+#, python-format
 msgid ", most expensive: %(name)s"
 msgstr ", le plus cher : %(name)s"
 
@@ -46,6 +50,9 @@ msgstr "Un utilisateur avec ce nom existe déjà."
 
 msgid "A username cannot contain the @ character."
 msgstr "Un nom d'utilisateur ne peut pas contenir le caractère @."
+
+msgid "Access denied"
+msgstr "Accès refusé"
 
 msgid "Actions"
 msgstr "Actions"
@@ -101,6 +108,9 @@ msgstr "Retour aux produits"
 
 msgid "Back to sign in"
 msgstr "Retour à la connexion"
+
+msgid "Back to the dashboard"
+msgstr "Retour au tableau de bord"
 
 msgid "Cancel"
 msgstr "Annuler"
@@ -270,6 +280,9 @@ msgstr "Mot de passe oublié ?"
 msgid "Hello %(name)s,"
 msgstr "Bonjour %(name)s,"
 
+msgid "Hide"
+msgstr "Masquer"
+
 msgid "History"
 msgstr "Historique"
 
@@ -330,6 +343,9 @@ msgstr "Aucune commande confirmée"
 msgid "No customers found"
 msgstr "Aucun client trouvé"
 
+msgid "No description"
+msgstr "Aucune description"
+
 msgid "No description."
 msgstr "Aucune description."
 
@@ -372,6 +388,9 @@ msgstr "PDF de 2 Mo au plus."
 #, python-format
 msgid "Page %(number)s of %(total)s"
 msgstr "Page %(number)s sur %(total)s"
+
+msgid "Page not found"
+msgstr "Page introuvable"
 
 msgid "Pages"
 msgstr "Pages"
@@ -451,6 +470,12 @@ msgstr "Rechercher par nom"
 msgid "Send link"
 msgstr "Envoyer le lien"
 
+msgid "Server error"
+msgstr "Erreur du serveur"
+
+msgid "Show"
+msgstr "Afficher"
+
 msgid "Sign in"
 msgstr "Se connecter"
 
@@ -459,6 +484,9 @@ msgstr "Se déconnecter"
 
 msgid "Sign up"
 msgstr "S'inscrire"
+
+msgid "Something went wrong on our side. Please try again later."
+msgstr "Une erreur s'est produite de notre côté. Réessayez plus tard."
 
 msgid "Status"
 msgstr "État"
@@ -513,6 +541,9 @@ msgstr "La commande a été supprimée."
 
 msgid "The order has been updated."
 msgstr "La commande a été modifiée."
+
+msgid "The page you asked for does not exist or has been removed."
+msgstr "La page demandée n'existe pas ou a été supprimée."
 
 msgid "The password needs at least one letter, one digit and one symbol."
 msgstr "Le mot de passe doit contenir au moins une lettre, un chiffre et un symbole."
@@ -592,6 +623,9 @@ msgstr "Mots du nom ou de la description"
 
 msgid "You can now sign in with your new password."
 msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
+
+msgid "You do not have permission to see this page."
+msgstr "Vous n'avez pas le droit de voir cette page."
 
 msgid "Your account has been created."
 msgstr "Votre compte a été créé."
