@@ -147,3 +147,6 @@ body:has(dialog[open]){overflow:hidden}
 .password-field{position:relative}
 .password-field input{padding-right:64px!important}
 .password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--text-muted);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 6px}
+.register-form{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
+.register-form>*{grid-column:1/-1}
+@media(min-width:481px){.register-form>.field-first_name,.register-form>.field-last_name{grid-column:auto}}
