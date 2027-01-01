@@ -21,6 +21,7 @@ class OrderUpdateView(OrderFormMixin, UpdateView):
     Project : django_tutorial
     """
 
+    permission_required = ["orders.change_order", "customers.view_customer"]
     modal_title = _("Edit order")
     submit_label = _("Save changes")
     success_message = _("The order has been updated.")
