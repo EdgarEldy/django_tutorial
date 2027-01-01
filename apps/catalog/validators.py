@@ -1,0 +1,25 @@
+"""Checks on the uploaded product datasheet.
+
+Created edgar.muhamyangabo on 1/1/27
+Author : edgar.muhamyangabo
+Date : 1/1/27
+Project : django_tutorial
+"""
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
+
+MAX_DATASHEET_SIZE = 2 * 1024 * 1024
+
+validate_pdf_extension = FileExtensionValidator(["pdf"])
+
+
+def validate_datasheet(file):
+    """Refuse a file that is too large or does not start like a PDF."""
+    if file.size > MAX_DATASHEET_SIZE:
+        raise ValidationError("The file must not exceed 2 MB.", code="file_too_large")
+    position = file.tell()
+    file.seek(0)
+    header = file.read(5)
+    file.seek(position)
+    if header != b"%PDF-":
+        raise ValidationError("The file is not a PDF document.", code="not_a_pdf")
