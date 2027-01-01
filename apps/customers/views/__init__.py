@@ -1,4 +1,4 @@
-"""Pages of the customers, all reserved to administrators.
+"""Pages of the customers, each protected by a permission on `Customer`.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
