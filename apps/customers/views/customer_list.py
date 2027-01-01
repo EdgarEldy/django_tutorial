@@ -5,13 +5,13 @@ Author : edgar.muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.views.generic import ListView
 
-from apps.core.mixins import StaffRequiredMixin
 from apps.customers.models import Customer
 
 
-class CustomerListView(StaffRequiredMixin, ListView):
+class CustomerListView(PermissionRequiredMixin, ListView):
     """List with search and pagination.
 
     Created edgar.muhamyangabo on 1/1/27
@@ -20,6 +20,7 @@ class CustomerListView(StaffRequiredMixin, ListView):
     Project : django_tutorial
     """
 
+    permission_required = "customers.view_customer"
     model = Customer
     paginate_by = 10
     context_object_name = "customers"
