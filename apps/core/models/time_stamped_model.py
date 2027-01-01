@@ -1,4 +1,4 @@
-"""Abstract models shared by the applications.
+"""Abstract base adding audit columns to any model.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
