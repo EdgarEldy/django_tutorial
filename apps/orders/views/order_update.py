@@ -1,7 +1,7 @@
 """Change of a pending order.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -15,8 +15,8 @@ from apps.orders.views.order_form_mixin import OrderFormMixin
 class OrderUpdateView(OrderFormMixin, UpdateView):
     """Change of a pending order.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """

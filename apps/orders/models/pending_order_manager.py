@@ -1,7 +1,7 @@
 """Only the orders still open.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -13,8 +13,8 @@ from apps.orders.models.order import Order
 class PendingOrderManager(models.Manager):
     """Only the orders still open.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
