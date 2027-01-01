@@ -28,8 +28,13 @@ class CategoryForm(forms.ModelForm):
 class ProductForm(forms.ModelForm):
     """Create and edit a product.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
+
+    remove_datasheet = forms.BooleanField(required=False, label="Remove the datasheet")
 
     class Meta:
         model = Product
@@ -41,11 +46,26 @@ class ProductForm(forms.ModelForm):
             "datasheet": forms.FileInput(attrs={"accept": "application/pdf"}),
         }
 
+    def __init__(self, *args, **kwargs):
+        """Offer the removal only when there is a file."""
+        super().__init__(*args, **kwargs)
+        if not self.instance.datasheet:
+            del self.fields["remove_datasheet"]
+
+    def save(self, commit=True):
+        """Drop the file when asked, unless a new one replaces it."""
+        if self.cleaned_data.get("remove_datasheet") and not self.files.get("datasheet"):
+            self.instance.datasheet = ""
+        return super().save(commit)
+
 
 class ProductFilterForm(forms.Form):
     """Criteria of the product list, read from the query string.
 
-    @@
+    Created edgar.muhamyangabo on 1/1/27
+    Author : edgar.muhamyangabo
+    Date : 1/1/27
+    Project : django_tutorial
     """
 
     category = forms.ModelChoiceField(Category.objects.all(), required=False, empty_label="All categories")
