@@ -26,13 +26,27 @@ MAX_TOTAL = Decimal("9999999999.99")
 
 def _lock(order_id):
     """Read an order again, locked until the end of the transaction."""
-    return Order.objects.select_for_update().get(pk=order_id)
+    try:
+        return Order.objects.select_for_update().get(pk=order_id)
+    except Order.DoesNotExist as error:
+        raise ValidationError(_("This order no longer exists."), code="not_found") from error
 
 
 def _require_pending(order):
     """A confirmed order is cancelled, never changed or erased."""
     if not order.is_pending:
         raise ValidationError(_("Only a pending order can be changed or deleted."), code="not_pending")
+
+
+def _refuse_inactive(products):
+    """Name the inactive products, so that the user knows which lines to remove."""
+    names = ", ".join(sorted(product.product_name for product in products if not product.active))
+    if names:
+        raise ValidationError(
+            _("An inactive product cannot be ordered: %(names)s."),
+            code="inactive_product",
+            params={"names": names},
+        )
 
 
 def _locked_products(lines):
@@ -46,8 +60,9 @@ def _locked_products(lines):
         raise ValidationError(_("Each product appears once in an order."), code="duplicate_product")
     products = Product.objects.select_for_update().filter(pk__in=ids).order_by("pk")
     found = {product.pk: product for product in products}
-    if len(found) != len(ids) or not all(product.active for product in found.values()):
-        raise ValidationError(_("An inactive product cannot be ordered."), code="inactive_product")
+    if len(found) != len(ids):
+        raise ValidationError(_("A product of the order no longer exists."), code="missing_product")
+    _refuse_inactive(found.values())
     return found
 
 
@@ -103,8 +118,10 @@ def _transition(order_id, target, action, author):
 @transaction.atomic
 def confirm_order(order_id, author=None):
     """Confirm a pending order; receivers of `order_confirmed` are told."""
-    if OrderItem.objects.filter(order_id=order_id, product__active=False).exists():
-        raise ValidationError(_("An inactive product cannot be ordered."), code="inactive_product")
+    # Lock the order, then its products, before checking: neither can change meanwhile.
+    _lock(order_id)
+    ids = OrderItem.objects.filter(order_id=order_id).values("product_id")
+    _refuse_inactive(Product.objects.select_for_update().filter(pk__in=ids).order_by("pk"))
     order = _transition(order_id, Order.Status.CONFIRMED, HistoryEntry.Action.CONFIRMED, author)
     order_confirmed.send(sender=Order, order=order)
     return order
