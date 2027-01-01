@@ -1,4 +1,4 @@
-"""Views that belong to no business domain.
+"""Answer only when the application and its database work.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo

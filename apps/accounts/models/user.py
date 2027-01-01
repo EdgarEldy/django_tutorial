@@ -1,4 +1,4 @@
-"""The custom user model.
+"""Django's user, with a unique email and an administrative lock.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
