@@ -1,0 +1,51 @@
+/* ShopAdmin theme, taken from the shared ShopAdmin mockup. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sidebar-bg:#1e1e3f;--sidebar-active:#4f46e5;--sidebar-text:#a5b4fc;--sidebar-hover:rgba(79,70,229,.18);
+  --accent:#4f46e5;--accent-hover:#4338ca;--accent-light:rgba(79,70,229,.1);
+  --bg:#eef2ff;--surface:#fff;--border:#e5e7f0;--text:#1a1a2e;--text-muted:#6b7280;
+  --danger:#ef4444;--success:#10b981;--warning:#f59e0b;--info:#3b82f6;
+  --r:8px;--r-lg:12px;--sidebar-w:248px;--toolbar-h:64px;color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d0d1f;--surface:#16163a;--border:#2a2a4a;--text:#e0e0f8;--text-muted:#8888b8;
+  --sidebar-bg:#0f0f28;--accent-light:rgba(79,70,229,.18);color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d0d1f;--surface:#16163a;--border:#2a2a4a;--text:#e0e0f8;--text-muted:#8888b8;
+  --sidebar-bg:#0f0f28;--accent-light:rgba(79,70,229,.18);color-scheme:dark;
+}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+
+/* Layout */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--sidebar-bg);display:flex;flex-direction:column;z-index:30}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand-icon{width:34px;height:34px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:17px}
+.brand-name{color:#fff;font-weight:700;font-size:15px;line-height:1.2}
+.brand-sub{color:var(--sidebar-text);font-size:11px}
+.sidebar-nav{flex:1;padding:12px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:1px}
+.nav-section-title{color:rgba(165,180,252,.45);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;color:var(--sidebar-text);font-size:13.5px;font-weight:500}
+.nav-item:hover{background:var(--sidebar-hover);color:#c4b5fd}
+.nav-item.active{background:var(--sidebar-active);color:#fff}
+.main{margin-left:var(--sidebar-w);display:flex;flex-direction:column;min-height:100vh}
+.toolbar{position:sticky;top:0;height:var(--toolbar-h);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;z-index:20}
+.toolbar-title{font-size:16px;font-weight:700;flex:1}
+.icon-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer}
+.icon-btn:hover{background:var(--accent-light);color:var(--accent)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.content{padding:24px;flex:1}
+
+/* Cards and tables */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.card-title{font-weight:700;font-size:14px}
+.card-body{padding:20px}
+
+/* Messages */
+.toast-stack{position:fixed;bottom:20px;right:20px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:330px}
+.toast{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--info);border-radius:var(--r);padding:12px 14px;box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.toast.success{border-left-color:var(--success)}.toast.error{border-left-color:var(--danger)}.toast.warning{border-left-color:var(--warning)}
+
+@media(max-width:768px){:root{--sidebar-w:0px}.sidebar{display:none}.content{padding:16px}}
