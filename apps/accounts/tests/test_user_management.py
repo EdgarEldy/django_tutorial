@@ -113,3 +113,9 @@ class UserManagementTests(TestCase):
         self.assertFalse(self.admin.account_locked)
 
         self.assertEqual(self.client.get(reverse("users_lock", args=[self.account.pk])).status_code, 405)
+
+    def test_11_should_not_offer_at_sign_when_user_is_edited(self):
+        """The help text matches what the username accepts."""
+        response = self.client.get(self.edit)
+
+        self.assertContains(response, "Letters, digits and ./+/-/_ only.")
