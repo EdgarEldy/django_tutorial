@@ -6,6 +6,7 @@ Date : 1/1/27
 Project : django_tutorial
 """
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.catalog.models import Category, Product
 
@@ -22,7 +23,7 @@ class CategoryForm(forms.ModelForm):
 class ProductForm(forms.ModelForm):
     """Create and edit a product."""
 
-    remove_datasheet = forms.BooleanField(required=False, label="Remove the datasheet")
+    remove_datasheet = forms.BooleanField(required=False, label=_("Remove the datasheet"))
 
     class Meta:
         model = Product
@@ -50,18 +51,19 @@ class ProductForm(forms.ModelForm):
 class ProductFilterForm(forms.Form):
     """Criteria of the product list, read from the query string."""
 
-    category = forms.ModelChoiceField(Category.objects.all(), required=False, empty_label="All categories")
-    name = forms.CharField(required=False, max_length=255)
-    q = forms.CharField(required=False, max_length=255, label="Words")
-    min_price = forms.DecimalField(required=False, min_value=0, max_digits=12, decimal_places=2)
-    max_price = forms.DecimalField(required=False, min_value=0, max_digits=12, decimal_places=2)
+    category = forms.ModelChoiceField(Category.objects.all(), required=False, empty_label=_("All categories"), label=_("Category"))
+    name = forms.CharField(required=False, max_length=255, label=_("Name"))
+    q = forms.CharField(required=False, max_length=255, label=_("Words"))
+    min_price = forms.DecimalField(label=_("Minimum price"), required=False, min_value=0, max_digits=12, decimal_places=2)
+    max_price = forms.DecimalField(label=_("Maximum price"), required=False, min_value=0, max_digits=12, decimal_places=2)
     ordering = forms.ChoiceField(
+        label=_("Order"),
         required=False,
         choices=[
-            ("name", "Name, A to Z"),
-            ("-name", "Name, Z to A"),
-            ("price", "Price, low to high"),
-            ("-price", "Price, high to low"),
+            ("name", _("Name, A to Z")),
+            ("-name", _("Name, Z to A")),
+            ("price", _("Price, low to high")),
+            ("-price", _("Price, high to low")),
         ],
     )
 
@@ -70,5 +72,5 @@ class ProductFilterForm(forms.Form):
         data = super().clean()
         low, high = data.get("min_price"), data.get("max_price")
         if low is not None and high is not None and low > high:
-            self.add_error("max_price", "The maximum is lower than the minimum.")
+            self.add_error("max_price", _("The maximum is lower than the minimum."))
         return data
