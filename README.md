@@ -88,7 +88,7 @@ pip install -r requirements/local.txt
 cp .env.example .env             # then set DB_PASSWORD
 docker exec postgres psql -U postgres -c "CREATE DATABASE django_tutorial"
 python manage.py migrate
-python manage.py createsuperuser
+python manage.py create_dev_admin      # account of ADMIN_EMAIL and ADMIN_PASSWORD in .env
 python manage.py runserver
 ```
 
@@ -97,6 +97,7 @@ python manage.py runserver
 | http://localhost:8000/ | ShopAdmin |
 | http://localhost:8000/health/ | Health check |
 | http://localhost:8000/admin/ | Django admin |
+| http://localhost:8025/ | MailHog, the emails sent in development |
 
 Run the tests with `python manage.py test --settings=config.settings.test`.
 To run the application in a container, set `SECRET_KEY` in `.env`, then `docker compose up --build`.
@@ -109,6 +110,7 @@ To run the application in a container, set `SECRET_KEY` in `.env`, then `docker 
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_FROM` | Email | `localhost`, `1025`, `noreply@django-tutorial.local` |
 | `SECRET_KEY`, `ALLOWED_HOSTS` | Signing key and accepted hosts | development values |
 | `LOG_LEVEL` | Log verbosity | `INFO` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Development administrator, never used in production | see `.env.example` |
 
 In production, `SECRET_KEY` and `DB_PASSWORD` are required, and these variables are also read:
 
@@ -116,6 +118,7 @@ In production, `SECRET_KEY` and `DB_PASSWORD` are required, and these variables 
 |---|---|---|
 | `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_USE_TLS` | SMTP account | empty, empty, `true` |
 | `SECURE_SSL_REDIRECT` | Redirect HTTP to HTTPS | `true` (`false` in docker compose) |
+| `TRUSTED_PROXY_COUNT` | Reverse proxies whose `X-Forwarded-For` gives the client address | `0` |
 | `DOCKER_NETWORK`, `APP_PORT` | Network and published port of docker compose | `dev_default`, `8000` |
 | `DOCKER_DB_HOST`, `DOCKER_MAIL_HOST` | Services reached from the container | `postgres`, `mailhog` |
 
@@ -384,16 +387,16 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 ### Tasks
 
-- [ ] Registration form running the password validators
-- [ ] Sign-in, sign-up and sign-out screens on an authentication layout
-- [ ] A locked or inactive account is refused
-- [ ] Forgotten and reset password with Django's `PasswordReset*` views, "Forgot password?" link on the sign-in screen
-- [ ] Reset email templates, received in MailHog during development
-- [ ] The forgotten password answer does not reveal whether the email exists
-- [ ] `LoginRequiredMiddleware`: every page is protected unless marked `login_not_required`, as the public pages and `/health/` are
-- [ ] User menu in the toolbar; `LOGIN_URL` set to the sign-in page
-- [ ] Limit repeated sign-in attempts with the cache
-- [ ] Tests: success, bad credentials, locked account, attempt limit, access rules, reset email, expired, reused and forged links
+- [x] Registration form running the password validators
+- [x] Sign-in, sign-up and sign-out screens on an authentication layout
+- [x] A locked or inactive account is refused
+- [x] Forgotten and reset password with Django's `PasswordReset*` views, "Forgot password?" link on the sign-in screen
+- [x] Reset email templates, received in MailHog during development
+- [x] The forgotten password answer does not reveal whether the email exists
+- [x] `LoginRequiredMiddleware`: every page is protected unless marked `login_not_required`, as the public pages and `/health/` are
+- [x] User menu in the toolbar; `LOGIN_URL` set to the sign-in page
+- [x] Limit repeated sign-in attempts with the cache
+- [x] Tests: success, bad credentials, locked account, attempt limit, access rules, reset email, expired, reused and forged links
 
 ### Configuration notes
 
@@ -401,11 +404,11 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 ### Django concepts in practice
 
-- [ ] Custom authentication backend (sign in by email)
-- [ ] Custom password validator
-- [ ] Sessions and cookies (remember me)
-- [ ] `user_login_failed` signal locking an account after repeated failures, context processor for the menu
-- [ ] Security review: CSRF, XSS escaping, clickjacking, SQL injection, host validation
+- [x] Custom authentication backend (sign in by email)
+- [x] Custom password validator
+- [x] Sessions and cookies (remember me)
+- [x] `user_login_failed` signal locking an account after repeated failures, context processor for the menu
+- [x] Security review: CSRF, XSS escaping, clickjacking, SQL injection, host validation
 
 ## feature/categories
 
