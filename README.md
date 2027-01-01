@@ -535,6 +535,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 | `/orders/` (`?customer=&status=`) | List with filters | Administrator |
 | `/orders/add/`, `/orders/<id>/edit/` | Form with order lines | Administrator |
 | `/orders/<id>/` | Detail and status actions | Administrator |
+| `/orders/summary/` | Sales per status, asynchronous view | Administrator |
 | `/orders/<id>/confirm/`, `/orders/<id>/cancel/`, `/orders/<id>/delete/` | POST actions | Administrator |
 
 An order holds customer data, so it is no more public than the customer.
@@ -555,27 +556,34 @@ Any other change is refused.
 
 ### Tasks
 
-- [ ] Create the `apps/orders` app, `Order` and `OrderItem` models, migration
-- [ ] `services.py`: create and update an order in one transaction
-- [ ] Price copied from the product, total computed with `Decimal`, order number generated
-- [ ] Refuse an empty order, an inactive product, a quantity below 1
-- [ ] Order form with an inline formset; total, price, status and author never taken from the form
-- [ ] Confirm and cancel actions with the transition rules
-- [ ] Refuse to change or delete an order that is not pending
-- [ ] Orders of a customer on the customer detail page
-- [ ] Deleting a product or a customer used by an order is refused with a message
-- [ ] Admin with `TabularInline`
-- [ ] Tests: totals, price snapshot, rollback on error, transitions, access rules
+- [x] Create the `apps/orders` app, `Order` and `OrderItem` models, migration
+- [x] `services.py`: create and update an order in one transaction
+- [x] Price copied from the product, total computed with `Decimal`, order number generated
+- [x] Refuse an empty order, an inactive product, a quantity below 1
+- [x] Order form with an inline formset; total, price, status and author never taken from the form
+- [x] Confirm and cancel actions with the transition rules
+- [x] Refuse to change or delete an order that is not pending
+- [x] Orders of a customer on the customer detail page
+- [x] Deleting a product or a customer used by an order is refused with a message
+- [x] Admin with `TabularInline`
+- [x] Tests: totals, price snapshot, rollback on error, transitions, access rules
 
 ### Django concepts in practice
 
-- [ ] Signals: `post_save` and a custom `order_confirmed` signal
-- [ ] `transaction.on_commit` to send the confirmation email only after the commit
-- [ ] Concurrency: `select_for_update`, savepoints, isolation
-- [ ] Proxy model for pending orders, with its own admin
-- [ ] Generic relation (`contenttypes`) for the history of changes
-- [ ] Async view and async ORM for the sales summary, served through ASGI
-- [ ] Dashboard figures with `aggregate`, `TruncMonth` and caching
+- [x] Signals: `post_save` and a custom `order_confirmed` signal
+- [x] `transaction.on_commit` to send the confirmation email only after the commit
+- [x] Concurrency: `select_for_update`, savepoints, isolation
+- [x] Proxy model for pending orders, with its own admin
+- [x] Generic relation (`contenttypes`) for the history of changes
+- [x] Async view and async ORM for the sales summary, tested through the ASGI handler (`config/asgi.py`)
+- [x] Dashboard figures with `aggregate`, `TruncMonth` and caching
+
+### Configuration notes
+
+- PostgreSQL runs in `READ COMMITTED`: status changes and order writes lock their rows with
+  `select_for_update`.
+- The confirmation email leaves after the commit; a mail failure is logged and the order stays confirmed.
+- Any ASGI server can serve `config.asgi:application`; the Docker image uses gunicorn with WSGI.
 
 ## feature/roles-permissions
 
