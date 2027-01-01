@@ -605,7 +605,7 @@ A role is a `Group`. Permissions are created by Django from the models, so they 
 
 ### Pages
 
-All reserved to administrators.
+Protected by the `auth.group` permissions, held by `ADMIN`.
 
 | URL | Content |
 |---|---|
@@ -614,19 +614,30 @@ All reserved to administrators.
 
 ### Tasks
 
-- [ ] Data migration creating the `ADMIN` and `USER` roles with their permissions
-- [ ] `PermissionRequiredMixin` on model permissions, replacing the `is_staff` checks
-- [ ] Reading customers requires the `view_customer` permission
-- [ ] Role form and views
-- [ ] Give the `USER` role at registration
-- [ ] Hide the actions a user may not perform
-- [ ] Tests: each role on each page
+- [x] Data migration creating the `ADMIN` and `USER` roles with their permissions
+- [x] `PermissionRequiredMixin` on model permissions, replacing the `is_staff` checks
+- [x] Reading customers requires the `view_customer` permission
+- [x] Role form and views
+- [x] Give the `USER` role at registration
+- [x] Hide the actions a user may not perform
+- [x] Tests: each role on each page
 
 ### Django concepts in practice
 
-- [ ] Custom model permissions in `Meta.permissions`
-- [ ] Object-level permission: without `view_order`, a user sees only the orders they created
-- [ ] Custom system check (`checks` framework) verifying the required groups
+- [x] Custom model permissions in `Meta.permissions`
+- [x] Object-level permission: without `view_order`, a user sees only the orders they created
+- [x] Custom system check (`checks` framework) verifying the required groups
+
+### Configuration notes
+
+| Role | Permissions |
+|---|---|
+| `ADMIN` | Everything on categories, products, customers, orders, roles and users |
+| `USER` (given at registration) | Read the catalogue |
+
+- Creating an order needs `add_order` and `view_customer`, as the form lists the customers.
+- Nobody can grant a permission they do not hold; `ADMIN` and `USER` cannot be renamed or deleted.
+- `python manage.py check --database default` warns when a built-in role is missing.
 
 ## feature/token-management
 
