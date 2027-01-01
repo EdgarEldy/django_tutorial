@@ -391,7 +391,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 | URL | Content | Access |
 |---|---|---|
-| `/accounts/register/` | Sign up | Public |
+| `/accounts/register/` | Sign up: first and last name, username, email, password | Public |
 | `/accounts/login/` | Sign in | Public |
 | `/accounts/logout/` | Sign out (POST) | Authenticated |
 | `/accounts/password-reset/`, `/accounts/password-reset/done/` | Forgotten password | Public |
@@ -399,14 +399,15 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 ### Tasks
 
-- [x] Registration form running the password validators
+- [x] Registration form asking for both names and running the password validators
 - [x] Sign-in, sign-up and sign-out screens on an authentication layout
+- [x] Button showing or hiding each password field
 - [x] A locked or inactive account is refused
 - [x] Forgotten and reset password with Django's `PasswordReset*` views, "Forgot password?" link on the sign-in screen
 - [x] Reset email templates, received in MailHog during development
 - [x] The forgotten password answer does not reveal whether the email exists
 - [x] `LoginRequiredMiddleware`: every page is protected unless marked `login_not_required`, as the public pages and `/health/` are
-- [x] User menu in the toolbar; `LOGIN_URL` set to the sign-in page
+- [x] User menu in the toolbar with the full name and initials; `LOGIN_URL` set to the sign-in page
 - [x] Limit repeated sign-in attempts with the cache
 - [x] Tests: success, bad credentials, locked account, attempt limit, access rules, reset email, expired, reused and forged links
 
