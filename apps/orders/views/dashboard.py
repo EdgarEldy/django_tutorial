@@ -8,6 +8,7 @@ Project : django_tutorial
 from django.views.generic import TemplateView
 
 from apps.orders import selectors
+from apps.orders.models import Order
 
 
 class DashboardView(TemplateView):
@@ -26,4 +27,7 @@ class DashboardView(TemplateView):
         context = super().get_context_data(**kwargs)
         if self.request.user.is_staff:
             context["figures"] = selectors.dashboard_figures()
+            recent = list(Order.objects.select_related("customer")[:5])
+            context["recent_orders"] = recent
+            context["recent_value"] = sum(order.total_amount for order in recent)
         return context
