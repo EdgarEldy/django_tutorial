@@ -18,3 +18,7 @@ class CatalogConfig(AppConfig):
     """
 
     name = "apps.catalog"
+
+    def ready(self):
+        """Connect the signal receivers once the models are loaded."""
+        from apps.catalog import signals  # noqa: F401
