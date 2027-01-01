@@ -3,8 +3,8 @@
 A role is a Django group. Registration is public, so `USER` only reads the
 catalogue: customer data needs a permission an administrator grants.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
