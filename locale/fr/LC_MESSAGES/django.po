@@ -78,6 +78,9 @@ msgstr "Toutes les catégories"
 msgid "All customers"
 msgstr "Tous les clients"
 
+msgid "All products"
+msgstr "Tous les produits"
+
 msgid "All statuses"
 msgstr "Tous les états"
 
@@ -295,6 +298,9 @@ msgstr "Ignorez ce message si vous n'êtes pas à l'origine de la demande."
 msgid "Inactive"
 msgstr "Inactif"
 
+msgid "Line total"
+msgstr "Total de la ligne"
+
 msgid "Main"
 msgstr "Principal"
 
@@ -349,6 +355,9 @@ msgstr "Aucune description"
 msgid "No description."
 msgstr "Aucune description."
 
+msgid "No ordered product yet"
+msgstr "Aucun produit commandé"
+
 msgid "No orders found"
 msgstr "Aucune commande trouvée"
 
@@ -375,6 +384,9 @@ msgstr "Commande"
 
 msgid "Order lines"
 msgstr "Lignes de commande"
+
+msgid "Ordered products"
+msgstr "Produits commandés"
 
 msgid "Orders"
 msgstr "Commandes"
@@ -430,6 +442,12 @@ msgstr "Augmenter le prix de 10 %%"
 
 msgid "Rank"
 msgstr "Rang"
+
+msgid "Recent order value"
+msgstr "Valeur des commandes récentes"
+
+msgid "Recent orders"
+msgstr "Commandes récentes"
 
 msgid "Remember me"
 msgstr "Se souvenir de moi"
@@ -596,6 +614,9 @@ msgstr "Trop de tentatives. Réessayez dans quelques minutes."
 msgid "Total"
 msgstr "Total"
 
+msgid "Total of confirmed orders"
+msgstr "Total des commandes confirmées"
+
 #, python-format
 msgid "Total: %(total)s"
 msgstr "Total : %(total)s"
@@ -608,6 +629,9 @@ msgstr "Modifiée"
 
 msgid "Username or email"
 msgstr "Nom d'utilisateur ou e-mail"
+
+msgid "View all"
+msgstr "Tout voir"
 
 msgid "Welcome back."
 msgstr "Heureux de vous revoir."
