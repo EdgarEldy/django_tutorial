@@ -22,6 +22,7 @@
               <th>{% translate "Name" %}</th>
               <th>{% translate "Email" %}</th>
               <th>{% translate "Telephone" %}</th>
+              <th>{% translate "Address" %}</th>
               <th>{% translate "Added" %}</th>
               <th class="cell-actions">{% translate "Actions" %}</th>
             </tr>
@@ -32,6 +33,7 @@
                 <td><a href="{{ customer.get_absolute_url }}">{{ customer|highlight:search }}</a></td>
                 <td>{{ customer.email|highlight:search }}</td>
                 <td>{{ customer.telephone }}</td>
+                <td>{{ customer.address|truncatechars:40 }}</td>
                 <td>{{ customer.created_at|naturaltime }}</td>
                 <td class="cell-actions">
                   <details class="kebab-wrap">
