@@ -26,12 +26,13 @@ class RegistrationTests(AuthTestCase):
         data = {"username": "bob", "email": "Bob@Example.com", "password1": PASSWORD, "password2": PASSWORD}
         return self.client.post(reverse("register"), {**data, **changes})
 
-    def test_01_should_create_and_sign_in_when_data_is_valid(self):
-        """The account exists, in lower case, and is signed in."""
-        self.assertRedirects(self.register(), reverse("home"))
+    def test_01_should_create_inactive_account_when_data_is_valid(self):
+        """The account exists, in lower case, and waits for its activation."""
+        self.assertRedirects(self.register(), reverse("register_done"))
 
-        self.assertEqual(User.objects.get(username="bob").email, "bob@example.com")
-        self.assertTrue(self.is_signed_in())
+        user = User.objects.get(username="bob")
+        self.assertEqual((user.email, user.is_active), ("bob@example.com", False))
+        self.assertFalse(self.is_signed_in())
 
     def test_02_should_refuse_when_password_is_too_simple(self):
         """The validators run on sign-up."""
