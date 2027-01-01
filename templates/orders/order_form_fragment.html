@@ -1,0 +1,23 @@
+{% load i18n %}
+<form method="post" action="{{ request.get_full_path }}" novalidate>
+  {% csrf_token %}
+  <div class="dialog-header">
+    <h2 class="dialog-title">{{ modal_title }}</h2>
+    <a class="dialog-close" href="{{ cancel_url }}" data-modal-close aria-label="{% translate 'Close' %}">&times;</a>
+  </div>
+  <div class="dialog-body" data-formset>
+    {% include "partials/form_fields.html" %}
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}<div class="inline-error" role="alert">{% for error in formset.non_form_errors %}{{ error }} {% endfor %}</div>{% endif %}
+    <div class="order-lines-title">{% translate "Order lines" %}</div>
+    <div data-formset-rows>
+      {% for line in formset %}{% include "orders/order_line.html" %}{% endfor %}
+    </div>
+    <template data-formset-empty>{% with line=formset.empty_form %}{% include "orders/order_line.html" %}{% endwith %}</template>
+    <button class="btn btn-outline" type="button" data-formset-add>{% translate "Add a line" %}</button>
+  </div>
+  <div class="dialog-footer">
+    <a class="btn btn-outline" href="{{ cancel_url }}" data-modal-close>{% translate "Cancel" %}</a>
+    <button class="btn btn-primary" type="submit" data-busy-label="{% translate 'Saving...' %}">{{ submit_label }}</button>
+  </div>
+</form>
