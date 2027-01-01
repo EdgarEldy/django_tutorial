@@ -22,6 +22,7 @@ urlpatterns = [
     path("health/", health, name="health"),
     path("i18n/setlang/", login_not_required(set_language), name="set_language"),
     path("accounts/", include("apps.accounts.urls")),
+    path("", include("apps.accounts.role_urls")),
     path("categories/", include("apps.catalog.urls")),
     path("products/", include("apps.catalog.product_urls")),
     path("customers/", include("apps.customers.urls")),
