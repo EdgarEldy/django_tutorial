@@ -255,32 +255,42 @@ django_tutorial/
 
 ### Inside an application
 
-Create only the files the application needs.
+Create only what the application needs. A module never collects unrelated classes or functions:
+it is a package with one module per definition, and its `__init__.py` re-exports them, so imports
+stay `from apps.orders.models import Order`.
+
+- `views/` and `models/` are always packages.
+- `forms`, `admin`, `services`, `selectors` and the other modules become packages as soon as they
+  hold a second class or function. Constants used by several of them go in `constants.py`.
+- `urls.py`, `apps.py`, template tag libraries and migrations stay as Django expects them.
 
 ```
 apps/orders/
     apps.py                  application configuration
-    models.py                tables and constraints, a models/ package when it grows
-    managers.py              reusable QuerySets
-    services.py              writes and business rules
-    selectors.py             complex reads
-    forms.py                 input validation
-    views.py                 pages
     urls.py                  routes of the application
-    admin.py                 back office
-    signals.py               reactions to model events
-    permissions.py           who may do what
-    validators.py            reusable field checks
+    models/                  tables and constraints
+        __init__.py          re-exports
+        order.py
+        order_item.py
+    views/                   pages, one module per view
+        __init__.py
+        order_list.py
+        order_create.py
+    forms/                   input validation, one module per form
+    admin/                   back office
+    services/                writes and business rules, one module per operation
+    selectors/               complex reads
+    managers/                reusable QuerySets
+    signals/                 reactions to model events
+    validators/              reusable field checks
     templatetags/            custom template tags and filters
-    management/commands/     custom manage.py commands
+    management/commands/     custom manage.py commands, one module each
     fixtures/                sample data
     migrations/              schema changes
     tests/
-        factories.py         test data
-        test_models.py       constraints and model methods
-        test_services.py     business rules
-        test_views.py        pages and access rules
-        test_forms.py        input validation
+        factories/           test data
+        test_order_list.py   one module per test class
+        test_save_order.py
 ```
 
 ## Web conventions
