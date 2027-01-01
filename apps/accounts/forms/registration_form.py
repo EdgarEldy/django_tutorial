@@ -1,0 +1,34 @@
+"""Sign-up: username, email and a password checked by the validators.
+
+Created edgar.muhamyangabo on 1/1/27
+Author : edgar.muhamyangabo
+Date : 1/1/27
+Project : django_tutorial
+"""
+from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import UserCreationForm
+
+
+class RegistrationForm(UserCreationForm):
+    """Sign-up: username, email and a password checked by the validators."""
+
+    class Meta:
+        model = get_user_model()
+        fields = ["username", "email"]
+
+    def clean_username(self):
+        """Keep usernames distinct from emails, which also identify an account."""
+        username = self.cleaned_data["username"]
+        if "@" in username:
+            raise forms.ValidationError("A username cannot contain the @ character.")
+        if get_user_model()._default_manager.filter(username__iexact=username).exists():
+            raise forms.ValidationError("A user with that username already exists.")
+        return username
+
+    def clean_email(self):
+        """Refuse an email already used, whatever its case."""
+        email = self.cleaned_data["email"].lower()
+        if get_user_model()._default_manager.filter(email__iexact=email).exists():
+            raise forms.ValidationError("A user with that email already exists.")
+        return email
