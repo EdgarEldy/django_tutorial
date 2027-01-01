@@ -1,0 +1,20 @@
+"""Pages of the customers, all reserved to administrators.
+
+Created edgar.muhamyangabo on 1/1/27
+Author : edgar.muhamyangabo
+Date : 1/1/27
+Project : django_tutorial
+"""
+from apps.customers.views.customer_list import CustomerListView
+from apps.customers.views.customer_detail import CustomerDetailView
+from apps.customers.views.customer_create import CustomerCreateView
+from apps.customers.views.customer_update import CustomerUpdateView
+from apps.customers.views.customer_delete import CustomerDeleteView
+
+__all__ = [
+    "CustomerListView",
+    "CustomerDetailView",
+    "CustomerCreateView",
+    "CustomerUpdateView",
+    "CustomerDeleteView",
+]
