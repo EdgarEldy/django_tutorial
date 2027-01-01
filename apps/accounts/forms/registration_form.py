@@ -1,4 +1,4 @@
-"""Sign-up: username, email and a password checked by the validators.
+"""Sign-up: names, username, email and a password checked by the validators.
 
 Created by Edgar Muhamyangabo on 1/1/27
 Author : Edgar Muhamyangabo
@@ -11,7 +11,7 @@ from django.contrib.auth.forms import UserCreationForm
 
 
 class RegistrationForm(UserCreationForm):
-    """Sign-up: username, email and a password checked by the validators.
+    """Sign-up: names, username, email and a password checked by the validators.
 
     Created by Edgar Muhamyangabo on 1/1/27
     Author : Edgar Muhamyangabo
@@ -21,7 +21,13 @@ class RegistrationForm(UserCreationForm):
 
     class Meta:
         model = get_user_model()
-        fields = ["username", "email"]
+        fields = ["first_name", "last_name", "username", "email"]
+
+    def __init__(self, *args, **kwargs):
+        """Both names are asked for, although the model leaves them optional."""
+        super().__init__(*args, **kwargs)
+        for name in ("first_name", "last_name"):
+            self.fields[name].required = True
 
     def clean_username(self):
         """Keep usernames distinct from emails, which also identify an account."""
