@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "apps.core",
     "apps.accounts",
+    "apps.catalog",
     "app",
     "crispy_forms",
     "crispy_bootstrap3",
