@@ -1,4 +1,4 @@
-"""Roles and lock of an account, as an administrator sets them.
+"""Identity, roles and lock of an account, as an administrator sets them.
 
 Created by Edgar Muhamyangabo on 1/1/27
 Author : Edgar Muhamyangabo
@@ -12,10 +12,11 @@ from django.utils.translation import gettext_lazy as _
 
 
 class UserForm(forms.ModelForm):
-    """Roles and lock of an account, as an administrator sets them.
+    """Identity, roles and lock of an account, as an administrator sets them.
 
-    Nobody gives or withdraws a role holding permissions they lack, and nobody
-    changes their own roles or lock.
+    Nobody gives or withdraws a role holding permissions they lack, nor renames
+    an account holding one, as its email receives the password reset links.
+    Nobody changes their own account here: the profile page does.
     """
 
     roles = forms.ModelMultipleChoiceField(
@@ -24,7 +25,7 @@ class UserForm(forms.ModelForm):
 
     class Meta:
         model = get_user_model()
-        fields = ["account_locked"]
+        fields = ["username", "email", "account_locked"]
         labels = {"account_locked": _("Locked")}
 
     def __init__(self, *args, editor, **kwargs):
@@ -46,6 +47,13 @@ class UserForm(forms.ModelForm):
         if self.instance.pk == editor.pk:
             for field in self.fields.values():
                 field.disabled = True
+        elif self.kept:
+            self.fields["username"].disabled = True
+            self.fields["email"].disabled = True
+
+    def clean_email(self):
+        """Emails are stored in lower case."""
+        return self.cleaned_data["email"].lower()
 
     def _save_m2m(self):
         """Replace the offered roles and keep the others."""
