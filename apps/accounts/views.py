@@ -13,6 +13,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
 from django.views.generic import CreateView
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts import services
 from apps.accounts.forms import LoginForm, RegistrationForm, UnlockedPasswordResetForm
@@ -41,7 +42,7 @@ class RegisterView(CreateView):
         """Save, open the session and greet."""
         user = form.save()
         login(self.request, user)
-        messages.success(self.request, "Your account has been created.")
+        messages.success(self.request, _("Your account has been created."))
         return redirect("home")
 
 
