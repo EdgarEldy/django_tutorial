@@ -182,6 +182,7 @@ erDiagram
 | | `product_name` | `CharField(255)` | required, unique per category whatever the case |
 | | `unit_price` | `DecimalField(12, 2)` | greater than 0 (`CheckConstraint`) |
 | | `description` | `CharField(500, blank=True)` | optional |
+| | `datasheet` | `FileField(blank=True)` | PDF, 2 MB at most |
 | | `active` | `BooleanField(default=True)` | an inactive product cannot be ordered |
 | Customer | `first_name`, `last_name`, `address` | `CharField(255)` | required |
 | | `telephone` | `CharField(50)` | required |
@@ -457,31 +458,34 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 | URL | Content | Access |
 |---|---|---|
-| `/products/` (`?category=&name=&min_price=&max_price=&ordering=`) | List with filters | Public |
+| `/products/` (`?category=&name=&q=&min_price=&max_price=&ordering=`) | List with filters, `q` searches the text | Public |
 | `/products/<id>/` | Detail | Public |
 | `/products/add/`, `/products/<id>/edit/`, `/products/<id>/delete/` | Management | Administrator |
 | `/categories/<id>/` | A category and its products | Public |
+| `/products/<id>/datasheet/` | PDF download | Public |
+| `/feed/products/` | RSS feed of new products | Public |
+| `/sitemap.xml` | Sitemap of the product pages | Public |
 
 ### Tasks
 
-- [ ] `Product` model with `PROTECT` and a positive price constraint; migration
-- [ ] `ProductForm`, with `active` editable so that a product can be withdrawn without deleting it
-- [ ] List with `select_related("category")`, filters validated by a `GET` form, ordering by name and price
-- [ ] Category detail page with its products (`prefetch_related`), `Category.objects.with_product_count()`
-- [ ] Deleting a category that has products is refused with a message
-- [ ] Admin with list filters and search
-- [ ] Tests: constraints, filters, ordering, number of queries (`assertNumQueries`), access rules
+- [x] `Product` model with `PROTECT` and a positive price constraint; migration
+- [x] `ProductForm`, with `active` editable so that a product can be withdrawn without deleting it
+- [x] List with `select_related("category")`, filters validated by a `GET` form, ordering by name and price
+- [x] Category detail page with its products (`prefetch_related`), `Category.objects.with_product_count()`
+- [x] Deleting a category that has products is refused with a message
+- [x] Admin with list filters and search
+- [x] Tests: constraints, filters, ordering, number of queries (`assertNumQueries`), access rules
 
 ### Django concepts in practice
 
-- [ ] `F` and `Q` expressions, `annotate` and `aggregate` (products and value per category)
-- [ ] `Subquery`, `OuterRef`, window functions (rank by price in a category), database functions
-- [ ] Indexes, case-insensitive `UniqueConstraint` on the product name per category, `GeneratedField`
-- [ ] PostgreSQL full-text search with `django.contrib.postgres`
-- [ ] Product datasheet upload: `FileField`, `MEDIA_ROOT`, size and extension validators
-- [ ] Low-level cache, per-view cache and template fragment cache, invalidated by signals
-- [ ] Conditional requests with `ETag` and `Last-Modified`
-- [ ] Sitemap and syndication feed of new products
+- [x] `F` and `Q` expressions, `annotate` and `aggregate` (products and value per category)
+- [x] `Subquery`, `OuterRef`, window functions (rank by price in a category), database functions
+- [x] Indexes, case-insensitive `UniqueConstraint` on the product name per category, `GeneratedField`
+- [x] PostgreSQL full-text search with `django.contrib.postgres`
+- [x] Product datasheet upload: `FileField`, `MEDIA_ROOT`, size and extension validators
+- [x] Low-level cache, per-view cache and template fragment cache, invalidated by signals
+- [x] Conditional requests with `ETag` and `Last-Modified`
+- [x] Sitemap and syndication feed of new products
 
 ## feature/customers
 
