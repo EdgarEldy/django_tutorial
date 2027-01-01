@@ -8,7 +8,7 @@ Project : django_tutorial
 from django.test import TestCase
 from django.urls import reverse
 
-from apps.accounts.models import User
+from apps.accounts.tests.factories import make_admin
 from apps.customers.tests.create import create
 
 
@@ -18,7 +18,7 @@ class CustomerTestCase(TestCase):
     def setUp(self):
         """Create the shared data."""
         self.customer = create()
-        self.staff = User.objects.create_user("admin", "admin@test.local", is_staff=True)
+        self.staff = make_admin()
         self.index = reverse("customers_index")
         self.urls = [
             self.index,
