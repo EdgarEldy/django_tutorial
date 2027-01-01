@@ -368,11 +368,12 @@ templates and static files, function-based view, test runner.
 - [x] `TimeStampedModel` abstract model
 - [x] Health check view at `/health/`
 - [x] ShopAdmin layout and basic dashboard, light and dark themes
+- [x] 403, 404 and 500 pages
 - [x] Production security settings (HTTPS redirect, secure cookies, HSTS)
 - [x] Static files served in production by WhiteNoise
 - [x] Project layout: `config/`, `apps/`, `templates/`, `static/`, `requirements/`, `docker/`
 - [x] Dockerfile, docker compose, `.env.example`, GitHub Actions
-- [x] Tests: health, dashboard, user model
+- [x] Tests: health, dashboard, user model, error pages
 
 ### Configuration notes
 
@@ -391,7 +392,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 | URL | Content | Access |
 |---|---|---|
-| `/accounts/register/` | Sign up | Public |
+| `/accounts/register/` | Sign up: first and last name, username, email, password | Public |
 | `/accounts/login/` | Sign in | Public |
 | `/accounts/logout/` | Sign out (POST) | Authenticated |
 | `/accounts/password-reset/`, `/accounts/password-reset/done/` | Forgotten password | Public |
@@ -399,14 +400,15 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 ### Tasks
 
-- [x] Registration form running the password validators
+- [x] Registration form asking for both names and running the password validators
 - [x] Sign-in, sign-up and sign-out screens on an authentication layout
+- [x] Button showing or hiding each password field
 - [x] A locked or inactive account is refused
 - [x] Forgotten and reset password with Django's `PasswordReset*` views, "Forgot password?" link on the sign-in screen
 - [x] Reset email templates, received in MailHog during development
 - [x] The forgotten password answer does not reveal whether the email exists
 - [x] `LoginRequiredMiddleware`: every page is protected unless marked `login_not_required`, as the public pages and `/health/` are
-- [x] User menu in the toolbar; `LOGIN_URL` set to the sign-in page
+- [x] User menu in the toolbar with the full name and initials; `LOGIN_URL` set to the sign-in page
 - [x] Limit repeated sign-in attempts with the cache
 - [x] Tests: success, bad credentials, locked account, attempt limit, access rules, reset email, expired, reused and forged links
 
@@ -485,6 +487,8 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 - [x] Category detail page with its products (`prefetch_related`), `Category.objects.with_product_count()`
 - [x] Deleting a category that has products is refused with a message
 - [x] Admin with list filters and search
+- [x] Product page with its status and, for administrators, edit and delete buttons
+- [x] Category page with its creation date and the status and description of each product
 - [x] Tests: constraints, filters, ordering, number of queries (`assertNumQueries`), access rules
 
 ### Django concepts in practice
@@ -515,6 +519,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 - [x] Create the `apps/customers` app, `Customer` model, migration
 - [x] Telephone format validator, case-insensitive unique email
 - [x] Form, views, search on names and email
+- [x] List showing the name, email, telephone and address of each customer
 - [x] Admin registration
 - [x] Tests: validation, duplicate email, search, access rules
 
@@ -543,7 +548,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 | URL | Content | Access |
 |---|---|---|
-| `/orders/` (`?customer=&status=`) | List with filters | Administrator |
+| `/orders/` (`?customer=&product=&status=`) | List with filters | Administrator |
 | `/orders/add/`, `/orders/<id>/edit/` | Form with order lines | Administrator |
 | `/orders/<id>/` | Detail and status actions | Administrator |
 | `/orders/summary/` | Sales per status, asynchronous view | Administrator |
@@ -574,7 +579,7 @@ Any other change is refused.
 - [x] Order form with an inline formset; total, price, status and author never taken from the form
 - [x] Confirm and cancel actions with the transition rules
 - [x] Refuse to change or delete an order that is not pending
-- [x] Orders of a customer on the customer detail page
+- [x] Orders of a customer on the customer detail page, with the confirmed total and the ordered products
 - [x] Deleting a product or a customer used by an order is refused with a message
 - [x] Admin with `TabularInline`
 - [x] Tests: totals, price snapshot, rollback on error, transitions, access rules
@@ -588,6 +593,7 @@ Any other change is refused.
 - [x] Generic relation (`contenttypes`) for the history of changes
 - [x] Async view and async ORM for the sales summary, tested through the ASGI handler (`config/asgi.py`)
 - [x] Dashboard figures with `aggregate`, `TruncMonth` and caching
+- [x] Dashboard cards leading to their list and the five latest orders
 
 ### Configuration notes
 
@@ -605,28 +611,41 @@ A role is a `Group`. Permissions are created by Django from the models, so they 
 
 ### Pages
 
-All reserved to administrators.
+Protected by the `auth.group` permissions, held by `ADMIN`.
 
 | URL | Content |
 |---|---|
-| `/roles/`, `/roles/add/`, `/roles/<id>/edit/`, `/roles/<id>/delete/` | Roles and their permissions |
+| `/roles/`, `/roles/<id>/`, `/roles/add/`, `/roles/<id>/edit/`, `/roles/<id>/delete/` | Roles and their permissions |
 | `/permissions/` | Available permissions |
 
 ### Tasks
 
-- [ ] Data migration creating the `ADMIN` and `USER` roles with their permissions
-- [ ] `PermissionRequiredMixin` on model permissions, replacing the `is_staff` checks
-- [ ] Reading customers requires the `view_customer` permission
-- [ ] Role form and views
-- [ ] Give the `USER` role at registration
-- [ ] Hide the actions a user may not perform
-- [ ] Tests: each role on each page
+- [x] Data migration creating the `ADMIN` and `USER` roles with their permissions
+- [x] `PermissionRequiredMixin` on model permissions, replacing the `is_staff` checks
+- [x] Reading customers requires the `view_customer` permission
+- [x] Role form and views
+- [x] Administration section in the menu, role of the user in the toolbar
+- [x] Permissions of each role in the list; resource and action in the permission list
+- [x] Give the `USER` role at registration
+- [x] Hide the actions a user may not perform
+- [x] Tests: each role on each page
 
 ### Django concepts in practice
 
-- [ ] Custom model permissions in `Meta.permissions`
-- [ ] Object-level permission: without `view_order`, a user sees only the orders they created
-- [ ] Custom system check (`checks` framework) verifying the required groups
+- [x] Custom model permissions in `Meta.permissions`
+- [x] Object-level permission: without `view_order`, a user sees only the orders they created
+- [x] Custom system check (`checks` framework) verifying the required groups
+
+### Configuration notes
+
+| Role | Permissions |
+|---|---|
+| `ADMIN` | Everything on categories, products, customers, orders, roles and users |
+| `USER` (given at registration) | Read the catalogue |
+
+- Creating an order needs `add_order` and `view_customer`, as the form lists the customers.
+- Nobody can grant a permission they do not hold; `ADMIN` and `USER` cannot be renamed or deleted.
+- `python manage.py check --database default` warns when a built-in role is missing.
 
 ## feature/token-management
 
@@ -638,23 +657,29 @@ HTML email.
 | URL | Content | Access |
 |---|---|---|
 | `/accounts/activate/<uidb64>/<token>/` | Account activation | Public |
+| `/accounts/register/done/` | Asks to open the email | Public |
+| `/products/<id>/datasheet/link/` | Temporary link to a datasheet | `change_product` |
+| `/products/shared-datasheet/<token>/` | Datasheet from a signed link, 24 hours | Public |
 
 ### Tasks
 
-- [ ] Activation token generator (`PasswordResetTokenGenerator` including `is_active`)
-- [ ] Registration creates an inactive account and sends the activation email
-- [ ] Scheduled `clearsessions` to remove expired sessions
-- [ ] Tests with the in-memory email backend: expired, reused and forged tokens
+- [x] Activation token generator (`PasswordResetTokenGenerator` including `is_active`)
+- [x] Registration creates an inactive account and sends the activation email
+- [x] Scheduled `clearsessions` to remove expired sessions
+- [x] Tests with the in-memory email backend: expired, reused and forged tokens
 
 ### Configuration notes
 
 - These tokens need no table: they are signed with `SECRET_KEY` and expire (`PASSWORD_RESET_TIMEOUT`).
+- An expired activation page offers a new link. To block an account, lock it: `is_active` only means activated.
+- The `scheduler` service of `docker-compose.yml` runs `clearsessions` daily.
+- `ADMINS` receives server errors (with `DEBUG` off) and account locks.
 
 ### Django concepts in practice
 
-- [ ] HTML and text email templates, `EmailMultiAlternatives`
-- [ ] Signed, expiring download link with `django.core.signing`
-- [ ] `mail_admins` and error reporting settings
+- [x] HTML and text email templates, `EmailMultiAlternatives`
+- [x] Signed, expiring download link with `django.core.signing`
+- [x] `mail_admins` and error reporting settings
 
 ## feature/user-management
 
@@ -664,23 +689,53 @@ HTML email.
 
 | URL | Content | Access |
 |---|---|---|
-| `/users/`, `/users/<id>/edit/`, `/users/<id>/delete/` | Users, roles, lock | Administrator |
-| `/accounts/profile/`, `/accounts/password-change/` | Own account | Authenticated |
+| `/users/`, `/users/<id>/edit/`, `/users/<id>/delete/` | Users: username, email, roles, lock | Administrator |
+| `/users/<id>/lock/`, `/users/<id>/unlock/` | POST actions of the row menu | Administrator |
+| `/accounts/profile/` | Own account with its roles and permissions | Authenticated |
+| `/accounts/profile/edit/`, `/accounts/password-change/` | Own name, email and password | Authenticated |
+| `/help/<page>/` | Help pages, edited in the admin as flatpages | Public |
 
 ### Tasks
 
-- [ ] Role assignment, lock and unlock, deletion
-- [ ] An administrator cannot delete or lock their own account
-- [ ] Profile update and password change
-- [ ] Admin actions to lock and unlock
-- [ ] Tests: access rules and self-protection
+- [x] Username, email and role assignment, lock and unlock from the list, deletion
+- [x] An administrator cannot delete or lock their own account
+- [x] Profile update and password change
+- [x] Admin actions to lock and unlock
+- [x] Tests: access rules and self-protection
 
 ### Django concepts in practice
 
-- [ ] Admin customisation: `list_filter`, `search_fields`, actions, `LogEntry` history
-- [ ] Static help pages with `django.contrib.flatpages` and `redirects`
-- [ ] Deployment checklist: `check --deploy`, `collectstatic`, WSGI and ASGI servers
+- [x] Admin customisation: `list_filter`, `search_fields`, actions, `LogEntry` history
+- [x] Static help pages with `django.contrib.flatpages` and `redirects`
+- [x] Deployment checklist: `check --deploy`, `collectstatic`, WSGI and ASGI servers
 - [ ] Test coverage report and `--parallel` test run
+
+### Configuration notes
+
+- Only superusers manage superuser accounts. Nobody locks, deletes or changes the roles of their own account.
+- The username and email of an account holding a role one cannot give are read-only.
+- A role gives access to the pages; `/admin/` also needs `is_staff`, set in the admin.
+- `SITE_DOMAIN` names the site written into password reset links; change it in the admin afterwards.
+
+### Deployment checklist
+
+```
+python manage.py check --deploy --settings=config.settings.production
+python manage.py collectstatic --noinput --settings=config.settings.production
+gunicorn config.wsgi:application          # WSGI, as docker-compose.yml does
+uvicorn config.asgi:application           # ASGI alternative, uvicorn to be installed
+```
+
+`check --deploy` reports two HSTS warnings (subdomains and preload): enable them only when every
+subdomain is served over HTTPS.
+
+### Tests
+
+```
+python manage.py test --settings=config.settings.test --parallel 4
+coverage run manage.py test --settings=config.settings.test
+coverage report
+```
 
 ## Code conventions
 

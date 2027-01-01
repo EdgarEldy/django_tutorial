@@ -9,12 +9,13 @@
     <div class="card-header">
       <span class="card-title">{% translate "Orders" %} <span class="page-info">{% result_summary page_obj %}</span></span>
       <div class="page-actions">
-        <a class="btn btn-outline" href="{% url 'orders_summary' %}">{% translate "Sales summary" %}</a>
-        <a class="btn btn-primary" href="{% url 'orders_add' %}" data-modal>{% translate "Create order" %}</a>
+        {% if perms.orders.view_order %}<a class="btn btn-outline" href="{% url 'orders_summary' %}">{% translate "Sales summary" %}</a>{% endif %}
+        {% if perms.orders.add_order and perms.customers.view_customer %}<a class="btn btn-primary" href="{% url 'orders_add' %}" data-modal>{% translate "Create order" %}</a>{% endif %}
       </div>
     </div>
     <form class="filter-bar" method="get" role="search">
       {{ filter_form.customer }}
+      {{ filter_form.product }}
       {{ filter_form.status }}
       <button class="btn btn-outline" type="submit">{% translate "Filter" %}</button>
     </form>
@@ -25,6 +26,8 @@
             <tr>
               <th>{% translate "Order" %}</th>
               <th>{% translate "Customer" %}</th>
+              <th>{% translate "Product" %}</th>
+              <th>{% translate "Quantity" %}</th>
               <th>{% translate "Total" %}</th>
               <th>{% translate "Status" %}</th>
               <th>{% translate "Date" %}</th>
@@ -35,7 +38,9 @@
             {% for order in orders %}
               <tr>
                 <td><a href="{{ order.get_absolute_url }}">{{ order }}</a></td>
-                <td><a href="{{ order.customer.get_absolute_url }}">{{ order.customer }}</a></td>
+                <td>{% if perms.customers.view_customer %}<a href="{{ order.customer.get_absolute_url }}">{{ order.customer }}</a>{% else %}{{ order.customer }}{% endif %}</td>
+                <td>{% with lines=order.items.all %}{{ lines.0.product }}{% if lines|length > 1 %} +{{ lines|length|add:"-1" }}{% endif %}{% endwith %}</td>
+                <td>{{ order.total_quantity }}</td>
                 <td>{{ order.total_amount }}</td>
                 <td>{% include "orders/status_badge.html" %}</td>
                 <td>{{ order.created_at|date:"SHORT_DATE_FORMAT" }}</td>
@@ -45,8 +50,8 @@
                     <div class="kebab-menu">
                       <a class="kebab-action" href="{{ order.get_absolute_url }}">{% translate "Details" %}</a>
                       {% if order.is_pending %}
-                        <a class="kebab-action" href="{% url 'orders_edit' order.pk %}" data-modal>{% translate "Edit" %}</a>
-                        <a class="kebab-action danger" href="{% url 'orders_delete' order.pk %}" data-modal>{% translate "Delete" %}</a>
+                        {% if perms.orders.change_order and perms.customers.view_customer %}<a class="kebab-action" href="{% url 'orders_edit' order.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+                        {% if perms.orders.delete_order %}<a class="kebab-action danger" href="{% url 'orders_delete' order.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
                       {% endif %}
                     </div>
                   </details>

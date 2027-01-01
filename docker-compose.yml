@@ -3,7 +3,7 @@
 name: django-tutorial
 
 services:
-  app:
+  app: &app
     build:
       context: .
       dockerfile: docker/Dockerfile
@@ -23,6 +23,13 @@ services:
       - "127.0.0.1:${APP_PORT:-8000}:8000"
     networks:
       - dev
+
+  # Removes expired sessions once a day.
+  scheduler:
+    <<: *app
+    command: sh -c "while true; do python manage.py clearsessions; sleep 86400; done"
+    volumes: []
+    ports: []
 
 volumes:
   media:

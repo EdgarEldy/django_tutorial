@@ -1,7 +1,7 @@
 """A purchase of one customer. Written through `apps.orders.services`.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -20,8 +20,8 @@ from apps.customers.models import Customer
 class Order(TimeStampedModel):
     """A purchase of one customer. Written through `apps.orders.services`.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
@@ -53,6 +53,7 @@ class Order(TimeStampedModel):
         ordering = ["-created_at", "-pk"]
         verbose_name = _("order")
         verbose_name_plural = _("orders")
+        permissions = [("confirm_order", "Can confirm orders"), ("cancel_order", "Can cancel orders")]
         indexes = [models.Index(fields=["status", "created_at"], name="orders_order_status_idx")]
 
     def __str__(self):
@@ -67,6 +68,11 @@ class Order(TimeStampedModel):
     def is_pending(self):
         """Only a pending order can be changed or deleted."""
         return self.status == self.Status.PENDING
+
+    @property
+    def total_quantity(self):
+        """Number of articles of all the lines."""
+        return sum(item.quantity for item in self.items.all())
 
     def can_become(self, status):
         """Tell whether the transition is allowed."""

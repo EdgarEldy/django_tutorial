@@ -1,7 +1,7 @@
 """The limits of the services, applied to the admin lines.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -14,8 +14,8 @@ from apps.orders import services
 class OrderItemInlineFormSet(forms.BaseInlineFormSet):
     """The limits of the services, applied to the admin lines.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """

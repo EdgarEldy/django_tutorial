@@ -1,0 +1,16 @@
+{% extends "auth_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Invalid link" %}{% endblock %}
+
+{% block content %}
+  <h1 class="auth-title">{% translate "Invalid link" %}</h1>
+  <p class="auth-sub">{% translate "This activation link has expired or was already used." %}</p>
+  {% if pending %}
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-primary" type="submit">{% translate "Send a new link" %}</button>
+    </form>
+  {% endif %}
+  <p class="auth-footer"><a href="{% url 'login' %}">{% translate "Back to sign in" %}</a></p>
+{% endblock %}

@@ -1,24 +1,26 @@
 """`create_dev_admin`: the administrator of a development database.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 
+from apps.accounts import roles
 from config.env import env
 
 
 class Command(BaseCommand):
     """Create or reset the administrator described by ADMIN_EMAIL and ADMIN_PASSWORD.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
@@ -44,4 +46,5 @@ class Command(BaseCommand):
             raise CommandError(" ".join(error.messages)) from error
         user.set_password(password)
         user.save()
+        user.groups.add(Group.objects.get_or_create(name=roles.ADMIN)[0])
         self.stdout.write(self.style.SUCCESS(f"Administrator {user.get_username()} is ready."))

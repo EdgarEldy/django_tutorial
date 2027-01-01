@@ -167,3 +167,18 @@ body:has(dialog[open]){overflow:hidden}
 .stat{padding:18px 20px;display:grid;gap:6px}
 .stat-label{color:var(--text-muted);font-size:12.5px;font-weight:600}
 .stat-value{font-size:24px;font-weight:700}
+
+/* Permission checkboxes */
+.form-group div div label{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--text)}
+.password-field{position:relative}
+.password-field input{padding-right:64px!important}
+.password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--text-muted);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 6px}
+a.stat{color:var(--text);text-decoration:none}
+a.stat:hover{border-color:var(--accent)}
+.user-trigger-text{display:grid;line-height:1.25}
+.user-trigger-role{font-size:11px;color:var(--text-muted)}
+button.kebab-action{width:100%;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer}
+button.kebab-action:hover{background:var(--accent-light)}
+.register-form{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
+.register-form>*{grid-column:1/-1}
+@media(min-width:481px){.register-form>.field-first_name,.register-form>.field-last_name{grid-column:auto}}

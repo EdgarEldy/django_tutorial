@@ -1,7 +1,7 @@
 """One category, one administrator and one ordinary user.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -9,14 +9,15 @@ from django.test import TestCase
 from django.urls import reverse
 
 from apps.accounts.models import User
+from apps.accounts.tests.factories import make_admin
 from apps.catalog.models import Category
 
 
 class CategoryTestCase(TestCase):
     """One category, one administrator and one ordinary user.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
@@ -24,7 +25,7 @@ class CategoryTestCase(TestCase):
     def setUp(self):
         """Create the data shared by the tests."""
         self.category = Category.objects.create(category_name="Books")
-        self.staff = User.objects.create_user("admin", "admin@test.local", is_staff=True)
+        self.staff = make_admin()
         self.user = User.objects.create_user("bob", "bob@test.local")
         self.urls = [
             reverse("categories_add"),

@@ -1,7 +1,7 @@
 """Queries on products.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -15,8 +15,8 @@ from django.db.models.functions import Now, Rank, Round
 class ProductQuerySet(models.QuerySet):
     """Queries on products.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
@@ -29,8 +29,8 @@ class ProductQuerySet(models.QuerySet):
     }
 
     def visible_to(self, user):
-        """Everyone sees active products; administrators see them all."""
-        return self if user.is_staff else self.filter(active=True)
+        """Everyone sees active products; those who may change them see them all."""
+        return self if user.has_perm("catalog.change_product") else self.filter(active=True)
 
     def filtered(self, category=None, name="", q="", min_price=None, max_price=None, ordering=""):
         """Apply the criteria that are given, then the requested order."""

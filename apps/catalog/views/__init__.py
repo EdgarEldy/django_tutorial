@@ -1,7 +1,7 @@
 """Pages of the categories and the products.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -14,7 +14,10 @@ from apps.catalog.views.export_categories import export_categories
 from apps.catalog.views.category_detail import CategoryDetailView
 from apps.catalog.views.product_list import ProductListView
 from apps.catalog.views.product_detail import ProductDetailView
+from apps.catalog.views.datasheet_response import datasheet_response
 from apps.catalog.views.product_datasheet import product_datasheet
+from apps.catalog.views.shared_datasheet import shared_datasheet
+from apps.catalog.views.datasheet_link import DatasheetLinkView
 from apps.catalog.views.product_create import ProductCreateView
 from apps.catalog.views.product_update import ProductUpdateView
 from apps.catalog.views.product_delete import ProductDeleteView
@@ -29,7 +32,10 @@ __all__ = [
     "CategoryDetailView",
     "ProductListView",
     "ProductDetailView",
+    "datasheet_response",
     "product_datasheet",
+    "shared_datasheet",
+    "DatasheetLinkView",
     "ProductCreateView",
     "ProductUpdateView",
     "ProductDeleteView",

@@ -1,13 +1,13 @@
 """Settings shared by every environment.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
 from pathlib import Path
 
-from config.env import env, load_env_file
+from config.env import env, load_env_file, env_list
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -22,6 +22,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",
     "django.contrib.humanize",
+    "django.contrib.sites",
+    "django.contrib.flatpages",
+    "django.contrib.redirects",
     "django.contrib.sitemaps",
     "apps.core",
     "apps.accounts",
@@ -44,7 +47,12 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.LoginRequiredMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Turns a 404 into the redirect recorded for that path, if any.
+    "django.contrib.redirects.middleware.RedirectFallbackMiddleware",
 ]
+
+# Flatpages and redirects belong to a site; its domain also goes into emailed links.
+SITE_ID = 1
 
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
@@ -112,6 +120,9 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_FROM_EMAIL = env("MAIL_FROM", "noreply@django-tutorial.local")
+# With DEBUG off, Django emails server errors to ADMINS; so does `mail_admins`.
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+ADMINS = [(address, address) for address in env_list("ADMINS")]
 
 LOGGING = {
     "version": 1,

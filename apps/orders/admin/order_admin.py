@@ -1,7 +1,7 @@
 """Orders with their lines.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -21,8 +21,8 @@ from apps.orders.models import Order
 class OrderAdmin(ReadOnlyWhenClosed, admin.ModelAdmin):
     """Orders with their lines.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
@@ -51,6 +51,10 @@ class OrderAdmin(ReadOnlyWhenClosed, admin.ModelAdmin):
         actions.pop("delete_selected", None)
         return actions
 
+    def has_confirm_permission(self, request):
+        """The action needs its own permission."""
+        return request.user.has_perm("orders.confirm_order")
+
     def save_model(self, request, obj, form, change):
         """Remember who created the order."""
         if not change:
@@ -71,7 +75,7 @@ class OrderAdmin(ReadOnlyWhenClosed, admin.ModelAdmin):
         if change:
             record(order, HistoryEntry.Action.UPDATED, request.user)
 
-    @admin.action(description=_("Confirm the selected orders"), permissions=["change"])
+    @admin.action(description=_("Confirm the selected orders"), permissions=["confirm"])
     def confirm_selected(self, request, queryset):
         """Each order is confirmed on its own."""
         confirmed, refused = services.confirm_many(queryset, request.user)

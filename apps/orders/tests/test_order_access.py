@@ -1,7 +1,7 @@
 """Orders are as private as customers.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
@@ -14,8 +14,8 @@ from apps.orders.tests.order_view_test_case import OrderViewTestCase
 class OrderAccessTests(OrderViewTestCase):
     """Orders are as private as customers.
 
-    Created edgar.muhamyangabo on 1/1/27
-    Author : edgar.muhamyangabo
+    Created by Edgar Muhamyangabo on 1/1/27
+    Author : Edgar Muhamyangabo
     Date : 1/1/27
     Project : django_tutorial
     """
@@ -33,10 +33,13 @@ class OrderAccessTests(OrderViewTestCase):
             with self.subTest(url=url):
                 self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
 
-    def test_02_should_refuse_when_user_is_not_staff(self):
-        """Pages and actions."""
+    def test_02_should_refuse_when_user_has_no_permission(self):
+        """The list is empty, other pages are refused or unknown."""
         self.client.force_login(User.objects.create_user("bob", "bob@test.local"))
-        for url in self.urls():
+        index, add, summary, detail, edit_url, delete = self.urls()
+        self.assertContains(self.client.get(index), "No orders found")
+        self.assertEqual(self.client.get(detail).status_code, 404)
+        for url in (add, summary, edit_url, delete):
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 403)
         for name in ["orders_confirm", "orders_cancel"]:
