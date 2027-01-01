@@ -57,6 +57,9 @@ msgstr "Un nom d'utilisateur ne peut pas contenir le caractère @."
 msgid "Access denied"
 msgstr "Accès refusé"
 
+msgid "Action"
+msgstr "Action"
+
 msgid "Actions"
 msgstr "Actions"
 
@@ -74,6 +77,9 @@ msgstr "Ajouté"
 
 msgid "Address"
 msgstr "Adresse"
+
+msgid "Admin"
+msgstr "Administration"
 
 msgid "All categories"
 msgstr "Toutes les catégories"
@@ -490,6 +496,9 @@ msgstr "Demander un nouveau lien"
 
 msgid "Reset your ShopAdmin password"
 msgstr "Réinitialisation de votre mot de passe ShopAdmin"
+
+msgid "Resource"
+msgstr "Ressource"
 
 msgid "Revenue"
 msgstr "Chiffre d'affaires"
