@@ -15,6 +15,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("health/", health, name="health"),
     path("accounts/", include("apps.accounts.urls")),
+    path("categories/", include("apps.catalog.urls")),
     path("", TemplateView.as_view(template_name="core/dashboard.html"), name="home"),
     path("", include("app.urls")),
 ]
