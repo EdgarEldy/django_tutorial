@@ -1,7 +1,7 @@
 """Show dates in the time zone of the browser, sent in the `timezone` cookie.
 
-Created edgar.muhamyangabo on 1/1/27
-Author : edgar.muhamyangabo
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
