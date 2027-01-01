@@ -25,6 +25,7 @@ class Category(TimeStampedModel):
         ordering = ["category_name"]
         verbose_name = _("category")
         verbose_name_plural = _("categories")
+        permissions = [("export_category", "Can export categories")]
         constraints = [
             models.UniqueConstraint(
                 Lower("category_name"),
