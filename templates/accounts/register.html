@@ -5,7 +5,7 @@
 {% block content %}
   <h1 class="auth-title">Sign up</h1>
   <p class="auth-sub">Create your account.</p>
-  <form method="post" novalidate>
+  <form class="register-form" method="post" novalidate>
     {% csrf_token %}
     {% include "partials/form_fields.html" %}
     <button class="btn btn-primary btn-block" type="submit">Create account</button>
