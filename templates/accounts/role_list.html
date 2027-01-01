@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n catalog_tags %}
+
+{% block title %}{% translate "Roles" %}{% endblock %}
+{% block heading %}{% translate "Roles" %}{% endblock %}
+
+{% block content %}
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Roles" %} <span class="page-info">{% result_summary page_obj %}</span></span>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="{% url 'permissions_index' %}">{% translate "Permissions" %}</a>
+        {% if perms.auth.add_group %}<a class="btn btn-primary" href="{% url 'roles_add' %}" data-modal>{% translate "Create role" %}</a>{% endif %}
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Permissions" %}</th><th>{% translate "Users" %}</th><th class="cell-actions">{% translate "Actions" %}</th></tr></thead>
+        <tbody>
+          {% for role in roles %}
+            <tr>
+              <td><a href="{% url 'roles_detail' role.pk %}" data-modal>{{ role.name }}</a></td>
+              <td>{% for permission in role.permissions.all|slice:":4" %}<code>{{ permission.codename }}</code>{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}{% with total=role.permissions.all|length %}{% if total > 4 %} +{{ total|add:"-4" }}{% endif %}{% endwith %}</td>
+              <td>{{ role.user_count }}</td>
+              <td class="cell-actions">
+                <details class="kebab-wrap">
+                  <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
+                  <div class="kebab-menu">
+                    <a class="kebab-action" href="{% url 'roles_detail' role.pk %}" data-modal>{% translate "View" %}</a>
+                    {% if perms.auth.change_group %}<a class="kebab-action" href="{% url 'roles_edit' role.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+                    {% if perms.auth.delete_group and role.name not in system_roles %}<a class="kebab-action danger" href="{% url 'roles_delete' role.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
+                  </div>
+                </details>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+{% endblock %}

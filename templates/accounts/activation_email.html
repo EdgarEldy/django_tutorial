@@ -1,0 +1,3 @@
+{% load i18n %}<p>{% blocktranslate with name=user.get_username %}Hello {{ name }},{% endblocktranslate %}</p>
+<p><a href="{{ link }}">{% translate "Activate your account" %}</a></p>
+<p>{% translate "Ignore this message if you did not create it." %}</p>

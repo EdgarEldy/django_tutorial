@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load catalog_tags %}
+
+{% block title %}{% translate "Categories" %}{% endblock %}
+{% block heading %}{% translate "Categories" %}{% endblock %}
+
+{% block content %}
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Categories" %} <span class="page-info">{% result_summary page_obj %}</span></span>
+      <div class="page-actions">
+        {% if perms.catalog.export_category %}<a class="btn btn-outline" href="{% url 'categories_export' %}">{% translate "Export CSV" %}</a>{% endif %}
+        {% if perms.catalog.add_category %}<a class="btn btn-primary" href="{% url 'categories_add' %}" data-modal>{% translate "Create category" %}</a>{% endif %}
+      </div>
+    </div>
+    <form class="filter-bar" method="get" role="search">
+      <input type="search" name="search" value="{{ search }}" placeholder="{% translate 'Search by name' %}" aria-label="{% translate 'Search by name' %}">
+      <button class="btn btn-outline" type="submit">{% translate "Search" %}</button>
+    </form>
+    {% if categories %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{% translate "Category name" %}</th>
+              <th>{% translate "Products" %}</th>
+              <th>{% translate "Created" %}</th>
+              {% if perms.catalog.change_category or perms.catalog.delete_category %}<th class="cell-actions">{% translate "Actions" %}</th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for category in categories %}
+              <tr>
+                <td><a href="{{ category.get_absolute_url }}">{{ category.category_name|highlight:search }}</a></td>
+                <td>{{ category.product_count }}</td>
+                <td>{{ category.created_at|date:"M j, Y" }}</td>
+                {% if perms.catalog.change_category or perms.catalog.delete_category %}
+                  <td class="cell-actions">
+                    <details class="kebab-wrap">
+                      <summary class="kebab-btn" aria-label="{% translate 'Actions' %}">&#8942;</summary>
+                      <div class="kebab-menu">
+                        {% if perms.catalog.change_category %}<a class="kebab-action" href="{% url 'categories_edit' category.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+                        {% if perms.catalog.delete_category %}<a class="kebab-action danger" href="{% url 'categories_delete' category.pk %}" data-modal>{% translate "Delete" %}</a>{% endif %}
+                      </div>
+                    </details>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-title">{% translate "No categories found" %}</div>
+        {% if perms.catalog.add_category %}<a class="btn btn-primary" href="{% url 'categories_add' %}" data-modal>{% translate "Create category" %}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

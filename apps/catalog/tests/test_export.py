@@ -1,0 +1,26 @@
+"""CSV download.
+
+Created by Edgar Muhamyangabo on 1/1/27
+Author : Edgar Muhamyangabo
+Date : 1/1/27
+Project : django_tutorial
+"""
+from django.test import TestCase
+from django.urls import reverse
+
+from apps.accounts.tests.factories import make_admin
+from apps.catalog.models import Category
+
+
+class ExportTests(TestCase):
+    """CSV download."""
+
+    def test_01_should_stream_safe_csv_when_user_is_staff(self):
+        """A formula is neutralised."""
+        Category.objects.create(category_name="=1+1")
+        self.client.force_login(make_admin())
+
+        response = self.client.get(reverse("categories_export"))
+
+        self.assertTrue(response.streaming)
+        self.assertIn("'=1+1", b"".join(response.streaming_content).decode())

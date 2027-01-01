@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ category.category_name }}{% endblock %}
+{% block heading %}{{ category.category_name }}{% endblock %}
+
+{% block content %}
+  <p class="summary">{% blocktranslate count total=category.product_count %}{{ total }} product{% plural %}{{ total }} products{% endblocktranslate %}{% blocktranslate with value=category.product_value|floatformat:2 %}, total price {{ value }}{% endblocktranslate %}{% if category.top_product %}{% blocktranslate with name=category.top_product %}, most expensive: {{ name }}{% endblocktranslate %}{% endif %}{% blocktranslate with value=category.created_at|date:"DATE_FORMAT" %}, created {{ value }}{% endblocktranslate %}</p>
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Products by price" %}</span>
+      <a class="btn btn-outline" href="{% url 'categories_index' %}">{% translate "Back to categories" %}</a>
+    </div>
+    {% if category.ranked_products %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{% translate "Rank" %}</th><th>{% translate "Product" %}</th><th>{% translate "Unit price" %}</th><th>{% translate "Status" %}</th><th>{% translate "Description" %}</th></tr></thead>
+          <tbody>
+            {% for product in category.ranked_products %}
+              <tr>
+                <td>{{ product.price_rank }}</td>
+                <td><a href="{{ product.get_absolute_url }}">{{ product.product_name }}</a></td>
+                <td>{{ product.unit_price }}</td>
+                <td><span class="badge {% if product.active %}badge-success{% else %}badge-muted{% endif %}">{% if product.active %}{% translate "Active" %}{% else %}{% translate "Inactive" %}{% endif %}</span></td>
+                <td>{% translate "No description" as no_description %}{{ product.description|default:no_description|truncatechars:80 }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state"><div class="empty-title">{% translate "No product in this category" %}</div></div>
+    {% endif %}
+  </div>
+{% endblock %}

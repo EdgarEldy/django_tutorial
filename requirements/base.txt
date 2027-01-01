@@ -1,0 +1,4 @@
+Django==5.2.20
+# Time zone database: Windows has none.
+tzdata
+psycopg[binary]==3.3.11

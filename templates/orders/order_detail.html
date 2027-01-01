@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Order" %} {{ order }}{% endblock %}
+{% block heading %}{% translate "Order" %} {{ order }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">{% include "orders/status_badge.html" %}</span>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="{% url 'orders_index' %}">{% translate "Back to orders" %}</a>
+        {% if order.is_pending %}
+          {% if perms.orders.change_order and perms.customers.view_customer %}<a class="btn btn-outline" href="{% url 'orders_edit' order.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+          {% if perms.orders.confirm_order %}
+          <form method="post" action="{% url 'orders_confirm' order.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-primary" type="submit">{% translate "Confirm" %}</button>
+          </form>
+          {% endif %}
+        {% if order.is_pending and perms.orders.delete_order %}
+          <a class="btn btn-danger" href="{% url 'orders_delete' order.pk %}" data-modal>{% translate "Delete" %}</a>
+        {% endif %}
+        {% endif %}
+        {% if order.can_be_cancelled and perms.orders.cancel_order %}
+          <form method="post" action="{% url 'orders_cancel' order.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">{% translate "Cancel the order" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card-body">
+      <dl class="details">
+        <dt>{% translate "Number" %}</dt><dd>{{ order.order_number }}</dd>
+        <dt>{% translate "Customer" %}</dt><dd>{% if perms.customers.view_customer %}<a href="{{ order.customer.get_absolute_url }}">{{ order.customer }}</a>{% else %}{{ order.customer }}{% endif %}</dd>
+        <dt>{% translate "Created by" %}</dt><dd>{{ order.created_by|default:"-" }}</dd>
+        <dt>{% translate "Total" %}</dt><dd>{{ order.total_amount }}</dd>
+      </dl>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{% translate "Product" %}</th><th>{% translate "Quantity" %}</th><th>{% translate "Unit price" %}</th><th>{% translate "Subtotal" %}</th></tr></thead>
+        <tbody>
+          {% for item in order.items.all %}
+            <tr>
+              <td><a href="{{ item.product.get_absolute_url }}">{{ item.product }}</a></td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.unit_price }}</td>
+              <td>{{ item.subtotal }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card card-spaced">
+    <div class="card-header"><span class="card-title">{% translate "History" %}</span></div>
+    <div class="card-body">
+      <ul class="history">
+        {% for entry in order.history.all %}
+          <li><strong>{{ entry.get_action_display }}</strong> {{ entry.created_at|date:"SHORT_DATETIME_FORMAT" }}{% if entry.author %} - {{ entry.author }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}

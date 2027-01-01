@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ customer }}{% endblock %}
+{% block heading %}{{ customer }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">{{ customer }}</span>
+      <div class="page-actions">
+        <a class="btn btn-outline" href="{% url 'customers_index' %}">{% translate "Back to customers" %}</a>
+        {% if perms.customers.change_customer %}<a class="btn btn-primary" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+      </div>
+    </div>
+    <div class="card-body">
+      <dl class="details">
+        <dt>{% translate "Email" %}</dt><dd>{{ customer.email }}</dd>
+        <dt>{% translate "Telephone" %}</dt><dd>{{ customer.telephone }}</dd>
+        <dt>{% translate "Address" %}</dt><dd>{{ customer.address }}</dd>
+        <dt>{% translate "Added" %}</dt><dd>{{ customer.created_at|date:"DATETIME_FORMAT" }}</dd>
+        {% if perms.orders.view_order %}<dt>{% translate "Total of confirmed orders" %}</dt><dd>{{ confirmed_total|floatformat:2 }}</dd>{% endif %}
+      </dl>
+    </div>
+  </div>
+  {% if perms.orders.view_order %}
+  <div class="card card-table card-spaced">
+    <div class="card-header"><span class="card-title">{% translate "Ordered products" %}</span></div>
+    {% if ordered_items %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{% translate "Product" %}</th><th>{% translate "Order" %}</th><th>{% translate "Quantity" %}</th><th>{% translate "Unit price" %}</th><th>{% translate "Line total" %}</th></tr></thead>
+          <tbody>
+            {% for item in ordered_items %}
+              <tr>
+                <td><a href="{{ item.product.get_absolute_url }}">{{ item.product }}</a></td>
+                <td><a href="{{ item.order.get_absolute_url }}">{{ item.order }}</a></td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unit_price }}</td>
+                <td>{{ item.subtotal }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">{% translate "No ordered product yet" %}</div>
+    {% endif %}
+  </div>
+  <div class="card card-table card-spaced">
+    <div class="card-header"><span class="card-title">{% translate "Orders" %}</span></div>
+    {% if customer.orders.all %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{% translate "Order" %}</th><th>{% translate "Total" %}</th><th>{% translate "Status" %}</th><th>{% translate "Date" %}</th></tr></thead>
+          <tbody>
+            {% for order in customer.orders.all %}
+              <tr>
+                <td><a href="{{ order.get_absolute_url }}">{{ order }}</a></td>
+                <td>{{ order.total_amount }}</td>
+                <td>{% include "orders/status_badge.html" %}</td>
+                <td>{{ order.created_at|date:"SHORT_DATE_FORMAT" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">{% translate "No orders yet" %}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+{% endblock %}

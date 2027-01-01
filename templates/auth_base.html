@@ -1,0 +1,21 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  {% include "partials/head.html" %}
+  <title>{% block title %}{% endblock %} - ShopAdmin</title>
+</head>
+<body data-show-label="{% translate 'Show' %}" data-hide-label="{% translate 'Hide' %}">
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo"><div class="brand-icon">&#128722;</div><span class="auth-logo-name">ShopAdmin</span></div>
+      {% block content %}{% endblock %}
+      <div class="auth-footer">{% include "partials/language_switch.html" %}</div>
+    </div>
+  </main>
+  <div class="toast-stack">
+    {% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}
+  </div>
+  <script src="{% static 'js/shopadmin.js' %}"></script>
+</body>
+</html>

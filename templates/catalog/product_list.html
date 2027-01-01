@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load catalog_tags %}
+
+{% block title %}{% translate "Products" %}{% endblock %}
+{% block heading %}{% translate "Products" %}{% endblock %}
+
+{% block content %}
+  <p class="summary">{% blocktranslate count total=statistics.total %}{{ total }} active product{% plural %}{{ total }} active products{% endblocktranslate %}{% if statistics.average %}{% blocktranslate with average=statistics.average|floatformat:2 %}, average price {{ average }}{% endblocktranslate %}{% endif %}</p>
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Products" %} <span class="page-info">{% result_summary page_obj %}</span></span>
+      {% if perms.catalog.add_product %}<a class="btn btn-primary" href="{% url 'products_add' %}" data-modal>{% translate "Create product" %}</a>{% endif %}
+    </div>
+    <form class="filter-bar" method="get" role="search">
+      {{ filter_form.category }}
+      <input type="search" name="name" value="{{ filter_form.name.value|default:'' }}" placeholder="{% translate 'Name' %}" aria-label="{% translate 'Name' %}">
+      <input type="search" name="q" value="{{ filter_form.q.value|default:'' }}" placeholder="{% translate 'Words in name or description' %}" aria-label="{% translate 'Words in name or description' %}">
+      <input type="number" name="min_price" value="{{ filter_form.min_price.value|default:'' }}" placeholder="{% translate 'Min price' %}" aria-label="{% translate 'Minimum price' %}" min="0" step="0.01">
+      <input type="number" name="max_price" value="{{ filter_form.max_price.value|default:'' }}" placeholder="{% translate 'Max price' %}" aria-label="{% translate 'Maximum price' %}" min="0" step="0.01">
+      {{ filter_form.ordering }}
+      <button class="btn btn-outline" type="submit">{% translate "Filter" %}</button>
+    </form>
+    {% if filter_form.errors %}
+      <div class="inline-error filter-errors" role="alert">
+        {% for field in filter_form %}{% for error in field.errors %}{{ field.label }}: {{ error }} {% endfor %}{% endfor %}
+      </div>
+    {% endif %}
+    {% if products %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{% translate "Product" %}</th>
+              <th>{% translate "Category" %}</th>
+              <th>{% translate "Unit price" %}</th>
+              {% if perms.catalog.change_product %}<th>{% translate "Status" %}</th><th class="cell-actions">{% translate "Actions" %}</th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+              <tr>
+                <td><a href="{{ product.get_absolute_url }}">{{ product.product_name|highlight:filter_form.name.value }}</a></td>
+                <td><a href="{{ product.category.get_absolute_url }}">{{ product.category }}</a></td>
+                <td>{{ product.unit_price }}</td>
+                {% if perms.catalog.change_product %}
+                  <td><span class="badge {% if product.active %}badge-success{% else %}badge-muted{% endif %}">{% if product.active %}{% translate "Active" %}{% else %}{% translate "Inactive" %}{% endif %}</span></td>
+                  <td class="cell-actions">{% include "catalog/product_actions.html" %}</td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state"><div class="empty-title">{% translate "No products found" %}</div></div>
+    {% endif %}
+  </div>
+{% endblock %}
