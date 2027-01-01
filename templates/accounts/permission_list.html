@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Permissions" %}{% endblock %}
+{% block heading %}{% translate "Permissions" %}{% endblock %}
+
+{% block content %}
+  <div class="card card-table">
+    <div class="card-header">
+      <span class="card-title">{% translate "Available permissions" %}</span>
+      <a class="btn btn-outline" href="{% url 'roles_index' %}">{% translate "Back to roles" %}</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{% translate "Permission" %}</th><th>{% translate "Code" %}</th></tr></thead>
+        <tbody>
+          {% for permission in permissions %}
+            <tr><td>{{ permission.name }}</td><td><code>{{ permission.content_type.app_label }}.{{ permission.codename }}</code></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
