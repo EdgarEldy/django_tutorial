@@ -7,7 +7,7 @@ Project : django_tutorial
 """
 from pathlib import Path
 
-from config.env import env, load_env_file
+from config.env import env, load_env_file, env_list
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -112,6 +112,9 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_FROM_EMAIL = env("MAIL_FROM", "noreply@django-tutorial.local")
+# With DEBUG off, Django emails server errors to ADMINS; so does `mail_admins`.
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+ADMINS = [(address, address) for address in env_list("ADMINS")]
 
 LOGGING = {
     "version": 1,
