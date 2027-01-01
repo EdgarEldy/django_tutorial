@@ -16,6 +16,7 @@
             {% csrf_token %}
             <button class="btn btn-primary" type="submit">{% translate "Confirm" %}</button>
           </form>
+          <a class="btn btn-danger" href="{% url 'orders_delete' order.pk %}" data-modal>{% translate "Delete" %}</a>
         {% endif %}
         {% if order.can_be_cancelled %}
           <form method="post" action="{% url 'orders_cancel' order.pk %}">
