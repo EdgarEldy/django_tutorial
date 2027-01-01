@@ -8,6 +8,7 @@ Project : django_tutorial
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, UserCreationForm
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts import services
 
@@ -29,16 +30,16 @@ class RegistrationForm(UserCreationForm):
         """Keep usernames distinct from emails, which also identify an account."""
         username = self.cleaned_data["username"]
         if "@" in username:
-            raise forms.ValidationError("A username cannot contain the @ character.")
+            raise forms.ValidationError(_("A username cannot contain the @ character."))
         if get_user_model()._default_manager.filter(username__iexact=username).exists():
-            raise forms.ValidationError("A user with that username already exists.")
+            raise forms.ValidationError(_("A user with that username already exists."))
         return username
 
     def clean_email(self):
         """Refuse an email already used, whatever its case."""
         email = self.cleaned_data["email"].lower()
         if get_user_model()._default_manager.filter(email__iexact=email).exists():
-            raise forms.ValidationError("A user with that email already exists.")
+            raise forms.ValidationError(_("A user with that email already exists."))
         return email
 
 
@@ -51,12 +52,12 @@ class LoginForm(AuthenticationForm):
     Project : django_tutorial
     """
 
-    remember_me = forms.BooleanField(required=False, label="Remember me")
+    remember_me = forms.BooleanField(required=False, label=_("Remember me"))
 
     def __init__(self, *args, **kwargs):
         """Label the identifier field for both of its uses."""
         super().__init__(*args, **kwargs)
-        self.fields["username"].label = "Username or email"
+        self.fields["username"].label = _("Username or email")
         self.fields["username"].max_length = 254
         self.fields["username"].widget.attrs["maxlength"] = 254
 
@@ -65,7 +66,7 @@ class LoginForm(AuthenticationForm):
         identifier = self.cleaned_data.get("username")
         if identifier and services.is_blocked(self.request, identifier):
             raise forms.ValidationError(
-                "Too many attempts. Try again in a few minutes.", code="too_many_attempts"
+                _("Too many attempts. Try again in a few minutes."), code="too_many_attempts"
             )
         return super().clean()
 
