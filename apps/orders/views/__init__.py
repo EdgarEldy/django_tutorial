@@ -1,4 +1,6 @@
-"""Pages of the orders, reserved to administrators, and the dashboard.
+"""Pages of the orders and the dashboard.
+
+Without `view_order`, a user only reaches the orders they created.
 
 Created edgar.muhamyangabo on 1/1/27
 Author : edgar.muhamyangabo
