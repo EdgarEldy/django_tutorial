@@ -177,3 +177,6 @@ a.stat{color:var(--text);text-decoration:none}
 a.stat:hover{border-color:var(--accent)}
 .user-trigger-text{display:grid;line-height:1.25}
 .user-trigger-role{font-size:11px;color:var(--text-muted)}
+.register-form{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
+.register-form>*{grid-column:1/-1}
+@media(min-width:481px){.register-form>.field-first_name,.register-form>.field-last_name{grid-column:auto}}
