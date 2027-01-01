@@ -10,7 +10,7 @@
       <span class="card-title">{{ product.product_name }}</span>
       <div class="page-actions">
         <a class="btn btn-outline" href="{% url 'products_index' %}">{% translate "Back to products" %}</a>
-        {% if user.is_staff %}<a class="btn btn-primary" href="{% url 'products_edit' product.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
+        {% if perms.catalog.change_product %}<a class="btn btn-primary" href="{% url 'products_edit' product.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
       </div>
     </div>
     <div class="card-body">
