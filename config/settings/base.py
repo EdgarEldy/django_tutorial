@@ -20,6 +20,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
+    "django.contrib.sitemaps",
     "apps.core",
     "apps.accounts",
     "apps.catalog",
@@ -122,3 +124,7 @@ LOGGING = {
     },
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", "INFO")},
 }
+
+# Uploaded files. They are served by views that check the access, never directly.
+MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = "media/"
