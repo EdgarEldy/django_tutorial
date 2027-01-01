@@ -7,6 +7,7 @@ Project : django_tutorial
 """
 import tempfile
 
+from django.contrib.auth.models import Permission
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import connection
@@ -135,6 +136,21 @@ class ProductDetailTests(ProductPageTestCase):
         self.assertContains(response, "Novel")
         self.assertNotContains(response, "Withdrawn")
 
+    def test_05_should_count_only_active_products_when_anonymous(self):
+        """The figures do not reveal a withdrawn price."""
+        response = self.client.get(self.books.get_absolute_url())
+
+        self.assertContains(response, "1 product, total price 12.00")
+
+    def test_06_should_send_new_page_when_prices_were_raised(self):
+        """A bulk update also changes the tag."""
+        url = self.novel.get_absolute_url()
+        self.client.get(url)
+        etag = self.client.get(url)["ETag"]
+        Product.objects.filter(pk=self.novel.pk).raise_prices(10)
+
+        self.assertContains(self.client.get(url, HTTP_IF_NONE_MATCH=etag), "13.20")
+
 
 class ProductManagementTests(ProductPageTestCase):
     """Forms, deletion and admin.
@@ -202,6 +218,20 @@ class ProductManagementTests(ProductPageTestCase):
 
         self.assertContains(self.client.get(self.index), "average price 13.20")
 
+    def test_07_should_ignore_action_when_staff_may_only_view(self):
+        """The bulk price change needs the change permission."""
+        viewer = User.objects.create_user("viewer", "viewer@test.local", is_staff=True)
+        viewer.user_permissions.add(Permission.objects.get(content_type__app_label="catalog", codename="view_product"))
+        self.client.force_login(viewer)
+
+        self.client.post(
+            reverse("admin:catalog_product_changelist"),
+            {"action": "raise_prices_by_ten_percent", "_selected_action": [self.novel.pk]},
+        )
+
+        self.novel.refresh_from_db()
+        self.assertEqual(str(self.novel.unit_price), "12.00")
+
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class DatasheetTests(ProductPageTestCase):
@@ -243,6 +273,43 @@ class DatasheetTests(ProductPageTestCase):
         url = reverse("products_datasheet", args=[self.novel.pk])
 
         self.assertEqual(self.client.get(url).status_code, 404)
+
+    def stored_product(self):
+        """Upload a file and return its product."""
+        self.upload(b"%PDF-1.4 test")
+        return Product.objects.get(product_name="Atlas")
+
+    def test_05_should_delete_former_file_when_replaced(self):
+        """No orphan stays on the disk."""
+        product = self.stored_product()
+        storage, former = product.datasheet.storage, product.datasheet.name
+        file = SimpleUploadedFile("new.pdf", b"%PDF-1.4 new")
+
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("products_edit", args=[product.pk]), self.data(datasheet=file))
+
+        self.assertFalse(storage.exists(former))
+
+    def test_06_should_remove_file_when_asked(self):
+        """The datasheet can be withdrawn."""
+        product = self.stored_product()
+        storage, former = product.datasheet.storage, product.datasheet.name
+
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("products_edit", args=[product.pk]), self.data(remove_datasheet="on"))
+
+        product.refresh_from_db()
+        self.assertFalse(product.datasheet)
+        self.assertFalse(storage.exists(former))
+
+    def test_07_should_still_edit_when_file_is_missing(self):
+        """A lost file does not block the product."""
+        product = self.stored_product()
+        product.datasheet.storage.delete(product.datasheet.name)
+
+        response = self.client.post(reverse("products_edit", args=[product.pk]), self.data(unit_price="31.00"))
+
+        self.assertRedirects(response, self.index)
 
 
 class PublicDocumentTests(ProductPageTestCase):
