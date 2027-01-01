@@ -15,6 +15,9 @@ validate_pdf_extension = FileExtensionValidator(["pdf"])
 
 def validate_datasheet(file):
     """Refuse a file that is too large or does not start like a PDF."""
+    if getattr(file, "_committed", False):
+        # Already stored and checked; it may even be missing from the disk.
+        return
     if file.size > MAX_DATASHEET_SIZE:
         raise ValidationError("The file must not exceed 2 MB.", code="file_too_large")
     position = file.tell()
