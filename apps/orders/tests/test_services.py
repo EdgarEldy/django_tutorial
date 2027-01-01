@@ -78,6 +78,18 @@ class SaveOrderTests(ServiceTestCase):
         self.assertFalse(Order.objects.exists())
 
 
+    def test_06_should_name_the_product_when_it_became_inactive(self):
+        """On an order that already holds it."""
+        order = self.order((self.novel, 1))
+        self.novel.active = False
+        self.novel.save()
+
+        with self.assertRaisesMessage(ValidationError, "Novel"):
+            services.save_order(customer=self.customer, lines=[(self.novel, 2)], order=order)
+        with self.assertRaisesMessage(ValidationError, "Novel"):
+            services.confirm_order(order.pk)
+
+
 class TransitionTests(ServiceTestCase):
     """Status changes, deletion and the email."""
 
@@ -143,3 +155,13 @@ class TransitionTests(ServiceTestCase):
         open_order = self.order()
 
         self.assertEqual(list(PendingOrder.objects.values_list("pk", flat=True)), [open_order.pk])
+
+    def test_08_should_report_an_error_when_order_is_gone(self):
+        """Deleted by someone else in the meantime."""
+        order = self.order()
+        pk = order.pk
+        services.delete_order(pk)
+
+        for action in (services.confirm_order, services.cancel_order, services.delete_order):
+            with self.assertRaises(ValidationError):
+                action(pk)
