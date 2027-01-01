@@ -23,6 +23,9 @@ from apps.accounts.views.user_update import UserUpdateView
 from apps.accounts.views.user_delete import UserDeleteView
 from apps.accounts.views.profile import ProfileView
 from apps.accounts.views.password_change import PasswordChangeView
+from apps.accounts.views.profile_detail import ProfileDetailView
+from apps.accounts.views.user_lock import UserLockView
+from apps.accounts.views.user_unlock import UserUnlockView
 
 __all__ = [
     "RegisterView",
@@ -43,4 +46,7 @@ __all__ = [
     "UserDeleteView",
     "ProfileView",
     "PasswordChangeView",
+    "ProfileDetailView",
+    "UserLockView",
+    "UserUnlockView",
 ]
