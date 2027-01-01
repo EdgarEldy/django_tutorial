@@ -10,7 +10,7 @@
       <span class="card-title">{{ customer }}</span>
       <div class="page-actions">
         <a class="btn btn-outline" href="{% url 'customers_index' %}">{% translate "Back to customers" %}</a>
-        <a class="btn btn-primary" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>
+        {% if perms.customers.change_customer %}<a class="btn btn-primary" href="{% url 'customers_edit' customer.pk %}" data-modal>{% translate "Edit" %}</a>{% endif %}
       </div>
     </div>
     <div class="card-body">
@@ -22,6 +22,7 @@
       </dl>
     </div>
   </div>
+  {% if perms.orders.view_order %}
   <div class="card card-table card-spaced">
     <div class="card-header"><span class="card-title">{% translate "Orders" %}</span></div>
     {% if customer.orders.all %}
@@ -44,4 +45,5 @@
       <div class="empty-state">{% translate "No orders yet" %}</div>
     {% endif %}
   </div>
+  {% endif %}
 {% endblock %}
