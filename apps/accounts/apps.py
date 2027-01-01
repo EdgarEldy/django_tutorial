@@ -17,3 +17,7 @@ class AccountsConfig(AppConfig):
     Project : django_tutorial
     """
     name = "apps.accounts"
+
+    def ready(self):
+        """Connect the signal receivers once the models are loaded."""
+        from apps.accounts import signals  # noqa: F401
