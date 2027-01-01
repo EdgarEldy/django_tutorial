@@ -27,3 +27,9 @@ class OrderFilterForm(forms.Form):
     status = forms.ChoiceField(
         required=False, label=_("status"), choices=[("", _("All statuses")), *Order.Status.choices]
     )
+
+    def __init__(self, *args, user, **kwargs):
+        """The customer list is only offered to those who may read customers."""
+        super().__init__(*args, **kwargs)
+        if not user.has_perm("customers.view_customer"):
+            del self.fields["customer"]
