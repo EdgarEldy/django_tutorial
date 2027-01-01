@@ -1,19 +1,20 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Server error - ShopAdmin</title>
+  <title>{% translate 'Server error' %} - ShopAdmin</title>
   <link rel="stylesheet" href="{% static 'css/shopadmin.css' %}">
 </head>
 <body>
   {# Rendered without context: no layout, no user, no database. #}
   <main class="content">
     <div class="card">
-      <div class="card-header"><span class="card-title">500 - Server error</span></div>
+      <div class="card-header"><span class="card-title">500 - {% translate 'Server error' %}</span></div>
       <div class="card-body">
-        <p>Something went wrong on our side. Please try again later.</p>
-        <p><a href="/">Back to the dashboard</a></p>
+        <p>{% translate 'Something went wrong on our side. Please try again later.' %}</p>
+        <p><a href="/">{% translate 'Back to the dashboard' %}</a></p>
       </div>
     </div>
   </main>
