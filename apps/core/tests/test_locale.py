@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from django.test import TestCase
 from django.urls import reverse
 
-from apps.accounts.models import User
+from apps.accounts.tests.factories import make_admin
 from apps.customers.models import Customer
 
 
@@ -19,7 +19,7 @@ class LocaleTests(TestCase):
 
     def setUp(self):
         """An administrator and a customer created at a known instant."""
-        self.client.force_login(User.objects.create_user("admin", "admin@test.local", is_staff=True))
+        self.client.force_login(make_admin())
         customer = Customer.objects.create(
             first_name="Alice", last_name="N", telephone="123456", email="a@test.local", address="x"
         )
