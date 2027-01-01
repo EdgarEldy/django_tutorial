@@ -13,6 +13,7 @@ from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView
 
+from apps.accounts import roles
 from apps.accounts.forms import RegistrationForm
 
 
@@ -32,6 +33,7 @@ class RegisterView(CreateView):
     def form_valid(self, form):
         """Save, open the session and greet."""
         user = form.save()
+        roles.give_default_role(user)
         login(self.request, user)
         messages.success(self.request, _("Your account has been created."))
         return redirect("home")
