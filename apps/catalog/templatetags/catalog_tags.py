@@ -10,6 +10,7 @@ import re
 from django import template
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 
 register = template.Library()
 
@@ -32,5 +33,6 @@ def result_summary(page):
     """Say which part of the results a page shows."""
     total = page.paginator.count
     if not total:
-        return "No result"
-    return f"{page.start_index()}-{page.end_index()} of {total}"
+        return _("No result")
+    values = {"start": page.start_index(), "end": page.end_index(), "total": total}
+    return _("%(start)s-%(end)s of %(total)s") % values
