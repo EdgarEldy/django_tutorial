@@ -51,6 +51,14 @@ class OrderItemForm(forms.ModelForm):
             available |= Q(order_items__order=order)
         self.fields["product"].queryset = Product.objects.filter(available).distinct().order_by("product_name")
 
+    def _get_validation_exclusions(self):
+        """Do not compare a line with the stored ones: saving replaces them all.
+
+        Without this, swapping two products would be reported as a duplicate.
+        Duplicates among the submitted lines are refused by the service.
+        """
+        return super()._get_validation_exclusions() | {"order"}
+
 
 OrderItemFormSet = forms.inlineformset_factory(
     Order, OrderItem, form=OrderItemForm, extra=0, min_num=1, validate_min=True, max_num=50, validate_max=True
