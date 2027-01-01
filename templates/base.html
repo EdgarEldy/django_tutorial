@@ -17,8 +17,9 @@
       {# A link appears once the branch that brings the page is merged. #}
       {% url "categories_index" as url %}{% include "partials/nav_item.html" with label=_("Categories") %}
       {% url "products_index" as url %}{% include "partials/nav_item.html" with label=_("Products") %}
-      {% url "customers_index" as url %}{% include "partials/nav_item.html" with label=_("Customers") %}
-      {% url "orders_index" as url %}{% include "partials/nav_item.html" with label=_("Orders") %}
+      {% if perms.customers.view_customer %}{% url "customers_index" as url %}{% include "partials/nav_item.html" with label=_("Customers") %}{% endif %}
+      {% if user.is_authenticated %}{% url "orders_index" as url %}{% include "partials/nav_item.html" with label=_("Orders") %}{% endif %}
+      {% if perms.auth.view_group %}{% url "roles_index" as url %}{% include "partials/nav_item.html" with label=_("Roles") %}{% endif %}
     </div>
   </nav>
   <div class="main">
