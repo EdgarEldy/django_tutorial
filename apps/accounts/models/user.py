@@ -7,6 +7,7 @@ Project : django_tutorial
 """
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class User(AbstractUser):
@@ -21,7 +22,7 @@ class User(AbstractUser):
     Project : django_tutorial
     """
 
-    email = models.EmailField("email address", unique=True)
+    email = models.EmailField(_("email address"), unique=True)
     account_locked = models.BooleanField(default=False)
 
     REQUIRED_FIELDS = ["email"]
