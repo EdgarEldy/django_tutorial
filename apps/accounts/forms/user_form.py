@@ -32,6 +32,7 @@ class UserForm(forms.ModelForm):
         model = get_user_model()
         fields = ["username", "email", "account_locked"]
         labels = {"account_locked": _("Locked")}
+        help_texts = {"username": _("Required. 150 characters or fewer. Letters, digits and ./+/-/_ only.")}
 
     def __init__(self, *args, editor, **kwargs):
         """Offer the roles the editor may give."""
