@@ -22,6 +22,17 @@
     return response;
   }
 
+  // Order lines: copy the empty form and count it in the management form.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-formset-add]");
+    if (!button) return;
+    const formset = button.closest("[data-formset]");
+    const total = formset.querySelector("[name$=-TOTAL_FORMS]");
+    const html = formset.querySelector("[data-formset-empty]").innerHTML.replaceAll("__prefix__", total.value);
+    formset.querySelector("[data-formset-rows]").insertAdjacentHTML("beforeend", html);
+    total.value = Number(total.value) + 1;
+  });
+
   document.addEventListener("click", async (event) => {
     const opener = event.target.closest("[data-modal]");
     if (opener) {
