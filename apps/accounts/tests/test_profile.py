@@ -32,7 +32,7 @@ class ProfileTests(TestCase):
     def save(self, **changes):
         """Post the profile form."""
         data = {"first_name": "Bob", "last_name": "Kay", "email": self.account.email, **changes}
-        response = self.client.post(reverse("profile"), data)
+        response = self.client.post(reverse("profile_edit"), data)
         self.account.refresh_from_db()
         return response
 
@@ -66,3 +66,11 @@ class ProfileTests(TestCase):
         self.account.refresh_from_db()
         self.assertTrue(self.account.check_password(new))
         self.assertEqual(self.client.get(reverse("profile")).status_code, 200)
+
+    def test_05_should_show_account_when_profile_is_opened(self):
+        """Identity, state, permissions and the way to the form."""
+        response = self.client.get(reverse("profile"))
+
+        self.assertContains(response, "bob@test.local")
+        self.assertContains(response, "<code>catalog.view_product</code>")
+        self.assertContains(response, f'href="{reverse("profile_edit")}" data-modal')
