@@ -367,11 +367,12 @@ templates and static files, function-based view, test runner.
 - [x] `TimeStampedModel` abstract model
 - [x] Health check view at `/health/`
 - [x] ShopAdmin layout and basic dashboard, light and dark themes
+- [x] 403, 404 and 500 pages
 - [x] Production security settings (HTTPS redirect, secure cookies, HSTS)
 - [x] Static files served in production by WhiteNoise
 - [x] Project layout: `config/`, `apps/`, `templates/`, `static/`, `requirements/`, `docker/`
 - [x] Dockerfile, docker compose, `.env.example`, GitHub Actions
-- [x] Tests: health, dashboard, user model
+- [x] Tests: health, dashboard, user model, error pages
 
 ### Configuration notes
 
