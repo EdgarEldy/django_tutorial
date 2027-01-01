@@ -5,16 +5,17 @@ Author : edgar.muhamyangabo
 Date : 1/1/27
 Project : django_tutorial
 """
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import UpdateView
 
-from apps.core.mixins import ModalFormMixin, StaffRequiredMixin
+from apps.core.mixins import ModalFormMixin
 from apps.customers.forms import CustomerForm
 from apps.customers.models import Customer
 
 
-class CustomerUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
+class CustomerUpdateView(PermissionRequiredMixin, ModalFormMixin, UpdateView):
     """Edit form.
 
     Created edgar.muhamyangabo on 1/1/27
@@ -23,6 +24,7 @@ class CustomerUpdateView(StaffRequiredMixin, ModalFormMixin, UpdateView):
     Project : django_tutorial
     """
 
+    permission_required = "customers.change_customer"
     model = Customer
     form_class = CustomerForm
     success_url = reverse_lazy("customers_index")
