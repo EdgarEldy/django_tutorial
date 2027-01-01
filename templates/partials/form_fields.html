@@ -3,7 +3,7 @@
 {% endif %}
 {% for field in form.hidden_fields %}{{ field }}{% endfor %}
 {% for field in form.visible_fields %}
-  <div class="form-group{% if field.widget_type == 'checkbox' %} form-check{% endif %}">
+  <div class="form-group field-{{ field.name }}{% if field.widget_type == 'checkbox' %} form-check{% endif %}">
     {% if field.widget_type == 'checkbox' %}
       {{ field }} <label for="{{ field.id_for_label }}">{{ field.label }}</label>
     {% else %}
