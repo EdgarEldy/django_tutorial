@@ -548,7 +548,7 @@ password hashing and validators, sessions, `LoginRequiredMiddleware`, password r
 
 | URL | Content | Access |
 |---|---|---|
-| `/orders/` (`?customer=&status=`) | List with filters | Administrator |
+| `/orders/` (`?customer=&product=&status=`) | List with filters | Administrator |
 | `/orders/add/`, `/orders/<id>/edit/` | Form with order lines | Administrator |
 | `/orders/<id>/` | Detail and status actions | Administrator |
 | `/orders/summary/` | Sales per status, asynchronous view | Administrator |
@@ -579,7 +579,7 @@ Any other change is refused.
 - [x] Order form with an inline formset; total, price, status and author never taken from the form
 - [x] Confirm and cancel actions with the transition rules
 - [x] Refuse to change or delete an order that is not pending
-- [x] Orders of a customer on the customer detail page
+- [x] Orders of a customer on the customer detail page, with the confirmed total and the ordered products
 - [x] Deleting a product or a customer used by an order is refused with a message
 - [x] Admin with `TabularInline`
 - [x] Tests: totals, price snapshot, rollback on error, transitions, access rules
@@ -593,6 +593,7 @@ Any other change is refused.
 - [x] Generic relation (`contenttypes`) for the history of changes
 - [x] Async view and async ORM for the sales summary, tested through the ASGI handler (`config/asgi.py`)
 - [x] Dashboard figures with `aggregate`, `TruncMonth` and caching
+- [x] Dashboard cards leading to their list and the five latest orders
 
 ### Configuration notes
 
