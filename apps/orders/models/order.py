@@ -47,6 +47,7 @@ class Order(TimeStampedModel):
         ordering = ["-created_at", "-pk"]
         verbose_name = _("order")
         verbose_name_plural = _("orders")
+        permissions = [("confirm_order", "Can confirm orders"), ("cancel_order", "Can cancel orders")]
         indexes = [models.Index(fields=["status", "created_at"], name="orders_order_status_idx")]
 
     def __str__(self):
