@@ -33,7 +33,7 @@ class CustomerListView(StaffRequiredMixin, ListView):
 class CustomerDetailView(StaffRequiredMixin, DetailView):
     """Everything known about one customer."""
 
-    model = Customer
+    queryset = Customer.objects.prefetch_related("orders")
     context_object_name = "customer"
 
 
