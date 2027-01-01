@@ -71,3 +71,10 @@ class RegistrationTests(AuthTestCase):
         self.assertContains(response, 'class="register-form"')
         self.assertContains(response, "field-first_name")
         self.assertContains(response, "field-last_name")
+
+    def test_09_should_not_offer_at_sign_when_form_is_shown(self):
+        """The help text matches what the username accepts."""
+        response = self.client.get(reverse("register"))
+
+        self.assertContains(response, "Letters, digits and ./+/-/_ only.")
+        self.assertNotContains(response, "@/./+/-/_")
