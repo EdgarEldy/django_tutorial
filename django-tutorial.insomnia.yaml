@@ -1,0 +1,1729 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: django-tutorial
+meta:
+  id: wrk_b0236b0c1d75381c645aafc1649f2628
+  created: 1798761600000
+  modified: 1798761600000
+  description: "Run Health check first, then the folders from top to bottom."
+collection:
+  - name: "Public"
+    meta:
+      id: fld_3d067bedfe2f4677470dd6ccf64d05ed
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 0
+    children:
+      - url: "{{ baseUrl }}/health/"
+        name: "Health check"
+        meta:
+          id: req_2567ff5f47027722f7c19e0f4e538afa
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "Run this first: it also picks the suffix that keeps the sample names unique."
+          sortKey: 1
+        method: GET
+        scripts:
+          afterResponse: |-
+            insomnia.environment.set("run", String(Date.now()).slice(-6));
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/categories/"
+        name: "Categories"
+        meta:
+          id: req_aa02b9ed7804be3d98c618dab6c9e48f
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/products/?name=&min_price=1&ordering=-price"
+        name: "Products, filtered"
+        meta:
+          id: req_e72e13da8d14d8af2269773de68aa766
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/feed/products/"
+        name: "Product feed"
+        meta:
+          id: req_bbfdf1b9dc4e6cb56980a5a39cf1c3a0
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 4
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/sitemap.xml"
+        name: "Sitemap"
+        meta:
+          id: req_314ce4651858a30b67360f5f8ae0c793
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 5
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/help/getting-started/"
+        name: "Help page"
+        meta:
+          id: req_da9149e5a3e2a5e1de47db4b919a3f2d
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 6
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Registration"
+    meta:
+      id: fld_0f98b7f230f3c91292f0de4c99e263f2
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 1
+    children:
+      - url: "{{ baseUrl }}/accounts/register/"
+        name: "Registration form"
+        meta:
+          id: req_1fc727b0c0a2391cc49f3628249fa249
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 7
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/accounts/register/"
+        name: "Register"
+        meta:
+          id: req_75830bdca87785c181c8c3c870ad94c0
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 8
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "first_name"
+              value: "Ada"
+            - name: "last_name"
+              value: "Lovelace"
+            - name: "username"
+              value: "ada{{ run }}"
+            - name: "email"
+              value: "ada{{ run }}@example.com"
+            - name: "password1"
+              value: "Demo-Passw0rd!"
+            - name: "password2"
+              value: "Demo-Passw0rd!"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ mailhogUrl }}/api/v2/messages"
+        name: "Read the activation email"
+        meta:
+          id: req_6b0c5257f93ae84df980ac9922689f5a
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "MailHog API. Keeps the activation link."
+          sortKey: 9
+        method: GET
+        scripts:
+          afterResponse: |-
+            const body = insomnia.response.json();
+            const mail = body.items.find(m => m.Content.Headers.To[0].includes("ada" + insomnia.environment.get("run")));
+            const link = mail && mail.Content.Body.replace(/=\r?\n/g, "").match(/\/accounts\/activate\/[^\s\"<]+/);
+            if (link) insomnia.environment.set("activationPath", link[0]);
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}{{ activationPath }}"
+        name: "Activate the account"
+        meta:
+          id: req_f7f4166e7a03d38eccf833b52ceb124a
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 10
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Password reset"
+    meta:
+      id: fld_11f581ede2d21a7f2c9c8f6fdc9eb754
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 2
+    children:
+      - url: "{{ baseUrl }}/accounts/password-reset/"
+        name: "Forgotten password form"
+        meta:
+          id: req_aa4465cc9b6b1b85451a6ada544485df
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 11
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/accounts/password-reset/"
+        name: "Ask for a reset link"
+        meta:
+          id: req_0b51dc5b5eaaade415560cd3afac8c65
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 12
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "email"
+              value: "ada{{ run }}@example.com"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ mailhogUrl }}/api/v2/messages"
+        name: "Read the reset email"
+        meta:
+          id: req_3652ac544110d5396edfadfe0ea4abf7
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "MailHog API. Keeps the reset link."
+          sortKey: 13
+        method: GET
+        scripts:
+          afterResponse: |-
+            const body = insomnia.response.json();
+            const mail = body.items.find(m => m.Content.Headers.To[0].includes("ada" + insomnia.environment.get("run")));
+            const link = mail && mail.Content.Body.replace(/=\r?\n/g, "").match(/\/accounts\/reset\/[^\s\"<]+/);
+            if (link) insomnia.environment.set("resetPath", link[0]);
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}{{ resetPath }}"
+        name: "Open the reset link"
+        meta:
+          id: req_32699d526668b40cb075dd9bd802af3d
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "Redirects to the form that sets the password."
+          sortKey: 14
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            insomnia.environment.set("resetForm", insomnia.environment.get("resetPath").replace(/[^/]+\/$/, "set-password/"));
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}{{ resetForm }}"
+        name: "Choose a new password"
+        meta:
+          id: req_50fd957caff3aa43c35f732fceca6a3b
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 15
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "new_password1"
+              value: "Other-Passw0rd!"
+            - name: "new_password2"
+              value: "Other-Passw0rd!"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Session"
+    meta:
+      id: fld_71c7ae294b7abd866b3fb295b3b9e4a4
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 3
+    children:
+      - url: "{{ baseUrl }}/accounts/login/"
+        name: "Sign-in form"
+        meta:
+          id: req_162555b577b7c52a38547da78916c505
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 16
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/accounts/login/"
+        name: "Sign in as administrator"
+        meta:
+          id: req_d03962c296051a6fb5ac302115541591
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "The account of `python manage.py create_dev_admin`. The session cookie is kept by the client."
+          sortKey: 17
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "username"
+              value: "{{ adminEmail }}"
+            - name: "password"
+              value: "{{ adminPassword }}"
+            - name: "remember_me"
+              value: "on"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/accounts/profile/"
+        name: "Profile"
+        meta:
+          id: req_83c3360ea42aaf60ec97cc7f46058fb6
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "Django changes the CSRF secret at sign-in: this reads the new token."
+          sortKey: 18
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/"
+        name: "Dashboard"
+        meta:
+          id: req_fcc656c4779a8548b55f0931b5f183fe
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 19
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Categories"
+    meta:
+      id: fld_af1b98adf7f686b84cd0b443e022b7a0
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 4
+    children:
+      - url: "{{ baseUrl }}/categories/add/"
+        name: "New category form"
+        meta:
+          id: req_f9a25ed3171956e3798ac515714f859f
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 20
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/categories/add/"
+        name: "Create a category"
+        meta:
+          id: req_1ecb6f17a99a29f2210a1cd6e3807573
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 21
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "category_name"
+              value: "Beverages {{ run }}"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/categories/?search=Beverages+{{ run }}"
+        name: "Find the category"
+        meta:
+          id: req_c2f701378b6193683d39630d72e6e17e
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 22
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp("/categories/(\\d+)/edit/".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("categoryId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/categories/{{ categoryId }}/edit/"
+        name: "Rename the category"
+        meta:
+          id: req_87ec642756462a517175dc96dff563aa
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 23
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "category_name"
+              value: "Drinks {{ run }}"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/categories/{{ categoryId }}/"
+        name: "Category page"
+        meta:
+          id: req_357d0add69d44d2ee88b76c1356448f6
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 24
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/categories/export/"
+        name: "CSV export"
+        meta:
+          id: req_292651447554e0cd35866810a6ddc327
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 25
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Products"
+    meta:
+      id: fld_068f80c7519d0528fb08e82137a72131
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 5
+    children:
+      - url: "{{ baseUrl }}/products/add/"
+        name: "New product form"
+        meta:
+          id: req_0a98b7e1fb826a7f3fa0f686d8cd4afd
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 26
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/products/add/"
+        name: "Create a product"
+        meta:
+          id: req_9ba4d24d87e3d09ad14759e19189df63
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 27
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "category"
+              value: "{{ categoryId }}"
+            - name: "product_name"
+              value: "Coffee {{ run }}"
+            - name: "unit_price"
+              value: "12.50"
+            - name: "description"
+              value: "Ground coffee, 500 g"
+            - name: "active"
+              value: "on"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/products/?name=Coffee+{{ run }}"
+        name: "Find the product"
+        meta:
+          id: req_03294ca019786947c3f49d1ac0c51e30
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 28
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp("/products/(\\d+)/edit/".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("productId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/products/{{ productId }}/edit/"
+        name: "Change the price"
+        meta:
+          id: req_07bf96c856c0e61061ea88166686a27c
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 29
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "category"
+              value: "{{ categoryId }}"
+            - name: "product_name"
+              value: "Coffee {{ run }}"
+            - name: "unit_price"
+              value: "13.00"
+            - name: "description"
+              value: "Ground coffee, 500 g"
+            - name: "active"
+              value: "on"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/products/{{ productId }}/"
+        name: "Product page"
+        meta:
+          id: req_64b5eb0816dd9c8251a966c477ba24d9
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 30
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Customers"
+    meta:
+      id: fld_e6d0e1c8fc6a4fcf47869df87e04cd88
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 6
+    children:
+      - url: "{{ baseUrl }}/customers/add/"
+        name: "New customer form"
+        meta:
+          id: req_db1322b2b12fdef6d8c4d8c2c42e15c6
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 31
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/customers/add/"
+        name: "Create a customer"
+        meta:
+          id: req_828a83524ada724326768961f9ee1abf
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 32
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "first_name"
+              value: "Grace"
+            - name: "last_name"
+              value: "Hopper"
+            - name: "telephone"
+              value: "+257 79 123 456"
+            - name: "email"
+              value: "grace{{ run }}@example.com"
+            - name: "address"
+              value: "Bujumbura"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/customers/?search=grace{{ run }}"
+        name: "Find the customer"
+        meta:
+          id: req_91d584b2bb0ea1ebe86f570f326d06dd
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 33
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp("/customers/(\\d+)/edit/".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("customerId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/customers/{{ customerId }}/edit/"
+        name: "Change the address"
+        meta:
+          id: req_f88086bb6328f374c5e7fb1bae22d481
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 34
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "first_name"
+              value: "Grace"
+            - name: "last_name"
+              value: "Hopper"
+            - name: "telephone"
+              value: "+257 79 123 456"
+            - name: "email"
+              value: "grace{{ run }}@example.com"
+            - name: "address"
+              value: "Gitega"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/customers/{{ customerId }}/"
+        name: "Customer page"
+        meta:
+          id: req_928f0d2ecb07fb6113a02b761136386e
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 35
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Orders"
+    meta:
+      id: fld_7442e29d7d53e549b78d93c46b8cdcfc
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 7
+    children:
+      - url: "{{ baseUrl }}/orders/add/"
+        name: "New order form"
+        meta:
+          id: req_809e45dfe01fd842873ebde176d9136b
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 36
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/add/"
+        name: "Create an order"
+        meta:
+          id: req_7ea899aacd07edfcbb9ff6708af32fae
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 37
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "customer"
+              value: "{{ customerId }}"
+            - name: "items-TOTAL_FORMS"
+              value: "1"
+            - name: "items-INITIAL_FORMS"
+              value: "0"
+            - name: "items-MIN_NUM_FORMS"
+              value: "1"
+            - name: "items-MAX_NUM_FORMS"
+              value: "50"
+            - name: "items-0-product"
+              value: "{{ productId }}"
+            - name: "items-0-quantity"
+              value: "2"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/?customer={{ customerId }}"
+        name: "Find the order"
+        meta:
+          id: req_7ebf73772f6012f010a6219eb89c7734
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 38
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp("href=\"/orders/(\\d+)/\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("orderId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/{{ orderId }}/edit/"
+        name: "Change the quantity"
+        meta:
+          id: req_d13e1b51e71183e8b42a304f1bf0508d
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 39
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "customer"
+              value: "{{ customerId }}"
+            - name: "items-TOTAL_FORMS"
+              value: "1"
+            - name: "items-INITIAL_FORMS"
+              value: "0"
+            - name: "items-MIN_NUM_FORMS"
+              value: "1"
+            - name: "items-MAX_NUM_FORMS"
+              value: "50"
+            - name: "items-0-product"
+              value: "{{ productId }}"
+            - name: "items-0-quantity"
+              value: "3"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/{{ orderId }}/confirm/"
+        name: "Confirm the order"
+        meta:
+          id: req_70b7b6859c8a301fa3b58d00043951ab
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 40
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/{{ orderId }}/"
+        name: "Order page"
+        meta:
+          id: req_0f31f142d744545f26914822016d34fa
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 41
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/{{ orderId }}/cancel/"
+        name: "Cancel the order"
+        meta:
+          id: req_f81aa00919e93a6eea0569608e1e6868
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 42
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/add/"
+        name: "Create a second order"
+        meta:
+          id: req_b59e5edb37664fefed3aaae12adc390c
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 43
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "customer"
+              value: "{{ customerId }}"
+            - name: "items-TOTAL_FORMS"
+              value: "1"
+            - name: "items-INITIAL_FORMS"
+              value: "0"
+            - name: "items-MIN_NUM_FORMS"
+              value: "1"
+            - name: "items-MAX_NUM_FORMS"
+              value: "50"
+            - name: "items-0-product"
+              value: "{{ productId }}"
+            - name: "items-0-quantity"
+              value: "1"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/?customer={{ customerId }}&status=PENDING"
+        name: "Find the pending order"
+        meta:
+          id: req_301c63cdb797b8f42f9279520944463b
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 44
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp("href=\"/orders/(\\d+)/\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("pendingOrderId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/{{ pendingOrderId }}/delete/"
+        name: "Delete the pending order"
+        meta:
+          id: req_38d0c8e1c5fee1548e9b96f7618d876d
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 45
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/orders/summary/"
+        name: "Sales summary"
+        meta:
+          id: req_28570b7c4e8b090a59c1f1d9851f55c2
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 46
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Roles"
+    meta:
+      id: fld_a5cd3ed116608dac017f14c046ea56bf
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 8
+    children:
+      - url: "{{ baseUrl }}/permissions/"
+        name: "Permissions"
+        meta:
+          id: req_fe74c2dd5164cda74dee27a5f9847478
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 47
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/roles/add/"
+        name: "New role form"
+        meta:
+          id: req_60582117121e9677262a61796c32cc8b
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 48
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp("name=\"permissions\" value=\"(\\d+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("permissionId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/roles/add/"
+        name: "Create a role"
+        meta:
+          id: req_b3147c00873af2eed725e4bca90d81a8
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 49
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "name"
+              value: "Sales {{ run }}"
+            - name: "permissions"
+              value: "{{ permissionId }}"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/roles/"
+        name: "Find the role"
+        meta:
+          id: req_07ce727382f9785de6a848b18c91fa47
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 50
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp(">Sales {{run}}</a>[\\s\\S]*?/roles/(\\d+)/edit/".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("roleId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/roles/{{ roleId }}/"
+        name: "Role page"
+        meta:
+          id: req_77f5d2d709c947b659725c32fd16206d
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 51
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/roles/{{ roleId }}/edit/"
+        name: "Rename the role"
+        meta:
+          id: req_1e51a702e1a35932c61c8208155967a3
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 52
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "name"
+              value: "Sellers {{ run }}"
+            - name: "permissions"
+              value: "{{ permissionId }}"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/roles/{{ roleId }}/delete/"
+        name: "Delete the role"
+        meta:
+          id: req_8525cc08b5032e10d6af20afc1004e68
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 53
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Users"
+    meta:
+      id: fld_f9aae5fda8d810a29f12d1e61b4ab25f
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 9
+    children:
+      - url: "{{ baseUrl }}/users/"
+        name: "Users"
+        meta:
+          id: req_4c502dc6ce14797e2bb86775ccf09cbf
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "The list is paginated: set userId by hand if the account is on another page."
+          sortKey: 54
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+            { const m = text.match(new RegExp("ada{{run}}@example\\.com[\\s\\S]*?/users/(\\d+)/edit/".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("userId", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/users/{{ userId }}/lock/"
+        name: "Lock the account"
+        meta:
+          id: req_152c7f033136ddd38f69a1a73b7560db
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 55
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/users/{{ userId }}/unlock/"
+        name: "Unlock the account"
+        meta:
+          id: req_8e4d6823c09c59011677023e44bac186
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 56
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/users/{{ userId }}/edit/"
+        name: "Edit the account"
+        meta:
+          id: req_3f8e743e4af657a472e9c26ad364e362
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "No role sent: the roles are removed."
+          sortKey: 57
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "username"
+              value: "ada{{ run }}"
+            - name: "email"
+              value: "ada{{ run }}@example.com"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/users/{{ userId }}/delete/"
+        name: "Delete the account"
+        meta:
+          id: req_5260203dd809723a3374d88826173826
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 58
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: "Cleaning up"
+    meta:
+      id: fld_998603f4ff7fb2c56c5b84f9cec731db
+      created: 1798761600000
+      modified: 1798761600000
+      sortKey: 10
+    children:
+      - url: "{{ baseUrl }}/customers/{{ customerId }}/delete/"
+        name: "Delete the customer"
+        meta:
+          id: req_427655ce392ede1280f692b807881835
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "Refused with a message while an order refers to the customer."
+          sortKey: 59
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/products/{{ productId }}/delete/"
+        name: "Delete the product"
+        meta:
+          id: req_d38c838055e390bbcde77de1067df8d9
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "Refused while an order uses the product."
+          sortKey: 60
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/categories/{{ categoryId }}/delete/"
+        name: "Delete the category"
+        meta:
+          id: req_d2e5d7579fcbc5172cd269e0bb64f20e
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: "Refused while it has products."
+          sortKey: 61
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/i18n/setlang/"
+        name: "Switch to French"
+        meta:
+          id: req_5bf4e760ecd53dd1d4e8b162f462848e
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 62
+        method: POST
+        body:
+          mimeType: application/x-www-form-urlencoded
+          params:
+            - name: "language"
+              value: "fr"
+            - name: "next"
+              value: "/"
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/"
+        name: "Dashboard in French"
+        meta:
+          id: req_f2220c85b5741616c6857a8dc181fc95
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 63
+        method: GET
+        scripts:
+          afterResponse: |-
+            const text = String(insomnia.response.text());
+            { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", insomnia.environment.get("run")))); if (m) insomnia.environment.set("csrf", m[1]); }
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ baseUrl }}/accounts/logout/"
+        name: "Sign out"
+        meta:
+          id: req_2da83b276bf58d964b58861829c95f70
+          created: 1798761600000
+          modified: 1798761600000
+          isPrivate: false
+          description: ""
+          sortKey: 64
+        method: POST
+        headers:
+          - name: "X-CSRFToken"
+            value: "{{ csrf }}"
+          - name: "Content-Type"
+            value: "application/x-www-form-urlencoded"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_b0236b0c1d75381c645aafc1649f2628
+    created: 1798761600000
+    modified: 1798761600000
+environments:
+  name: Base Environment
+  meta:
+    id: env_b0236b0c1d75381c645aafc1649f2628
+    created: 1798761600000
+    modified: 1798761600000
+    isPrivate: false
+  data:
+    baseUrl: "http://localhost:8000"
+    mailhogUrl: "http://localhost:8025"
+    adminEmail: "admin@example.com"
+    adminPassword: "Admin1234#"
