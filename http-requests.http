@@ -1,0 +1,567 @@
+# Requests for the IntelliJ HTTP Client. Choose the `dev` environment, then run from top to bottom.
+# The application serves HTML pages: forms need the CSRF token read from a page, and the session cookie.
+@baseUrl = http://{{host}}
+
+##### Public #####
+
+### Health check
+# Run this first: it also picks the suffix that keeps the sample names unique.
+GET {{baseUrl}}/health/
+
+> {%
+  client.global.set("run", String(Date.now()).slice(-6));
+%}
+
+### Categories
+GET {{baseUrl}}/categories/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Products, filtered
+GET {{baseUrl}}/products/?name=&min_price=1&ordering=-price
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Product feed
+GET {{baseUrl}}/feed/products/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Sitemap
+GET {{baseUrl}}/sitemap.xml
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Help page
+GET {{baseUrl}}/help/getting-started/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+##### Registration #####
+
+### Registration form
+GET {{baseUrl}}/accounts/register/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Register
+POST {{baseUrl}}/accounts/register/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+first_name=Ada
+&last_name=Lovelace
+&username=ada{{run}}
+&email=ada{{run}}@example.com
+&password1=Demo-Passw0rd!
+&password2=Demo-Passw0rd!
+
+### Read the activation email
+# MailHog API. Keeps the activation link.
+GET http://{{mailhog}}/api/v2/messages
+
+> {%
+  const body = response.body;
+  const mail = body.items.find(m => m.Content.Headers.To[0].includes("ada" + client.global.get("run")));
+  const link = mail && mail.Content.Body.replace(/=\r?\n/g, "").match(/\/accounts\/activate\/[^\s\"<]+/);
+  if (link) client.global.set("activationPath", link[0]);
+%}
+
+### Activate the account
+GET {{baseUrl}}{{activationPath}}
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+##### Password reset #####
+
+### Forgotten password form
+GET {{baseUrl}}/accounts/password-reset/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Ask for a reset link
+POST {{baseUrl}}/accounts/password-reset/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+email=ada{{run}}@example.com
+
+### Read the reset email
+# MailHog API. Keeps the reset link.
+GET http://{{mailhog}}/api/v2/messages
+
+> {%
+  const body = response.body;
+  const mail = body.items.find(m => m.Content.Headers.To[0].includes("ada" + client.global.get("run")));
+  const link = mail && mail.Content.Body.replace(/=\r?\n/g, "").match(/\/accounts\/reset\/[^\s\"<]+/);
+  if (link) client.global.set("resetPath", link[0]);
+%}
+
+### Open the reset link
+# Redirects to the form that sets the password.
+GET {{baseUrl}}{{resetPath}}
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  client.global.set("resetForm", client.global.get("resetPath").replace(/[^/]+\/$/, "set-password/"));
+%}
+
+### Choose a new password
+POST {{baseUrl}}{{resetForm}}
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+new_password1=Other-Passw0rd!
+&new_password2=Other-Passw0rd!
+
+##### Session #####
+
+### Sign-in form
+GET {{baseUrl}}/accounts/login/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Sign in as administrator
+# The account of `python manage.py create_dev_admin`. The session cookie is kept by the client.
+POST {{baseUrl}}/accounts/login/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+username={{adminEmail}}
+&password={{adminPassword}}
+&remember_me=on
+
+### Profile
+# Django changes the CSRF secret at sign-in: this reads the new token.
+GET {{baseUrl}}/accounts/profile/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Dashboard
+GET {{baseUrl}}/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+##### Categories #####
+
+### New category form
+GET {{baseUrl}}/categories/add/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Create a category
+POST {{baseUrl}}/categories/add/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+category_name=Beverages {{run}}
+
+### Find the category
+GET {{baseUrl}}/categories/?search=Beverages+{{run}}
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp("/categories/(\\d+)/edit/".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("categoryId", m[1]); }
+%}
+
+### Rename the category
+POST {{baseUrl}}/categories/{{categoryId}}/edit/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+category_name=Drinks {{run}}
+
+### Category page
+GET {{baseUrl}}/categories/{{categoryId}}/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### CSV export
+GET {{baseUrl}}/categories/export/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+##### Products #####
+
+### New product form
+GET {{baseUrl}}/products/add/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Create a product
+POST {{baseUrl}}/products/add/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+category={{categoryId}}
+&product_name=Coffee {{run}}
+&unit_price=12.50
+&description=Ground coffee, 500 g
+&active=on
+
+### Find the product
+GET {{baseUrl}}/products/?name=Coffee+{{run}}
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp("/products/(\\d+)/edit/".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("productId", m[1]); }
+%}
+
+### Change the price
+POST {{baseUrl}}/products/{{productId}}/edit/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+category={{categoryId}}
+&product_name=Coffee {{run}}
+&unit_price=13.00
+&description=Ground coffee, 500 g
+&active=on
+
+### Product page
+GET {{baseUrl}}/products/{{productId}}/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+##### Customers #####
+
+### New customer form
+GET {{baseUrl}}/customers/add/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Create a customer
+POST {{baseUrl}}/customers/add/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+first_name=Grace
+&last_name=Hopper
+&telephone=%2B257 79 123 456
+&email=grace{{run}}@example.com
+&address=Bujumbura
+
+### Find the customer
+GET {{baseUrl}}/customers/?search=grace{{run}}
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp("/customers/(\\d+)/edit/".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("customerId", m[1]); }
+%}
+
+### Change the address
+POST {{baseUrl}}/customers/{{customerId}}/edit/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+first_name=Grace
+&last_name=Hopper
+&telephone=%2B257 79 123 456
+&email=grace{{run}}@example.com
+&address=Gitega
+
+### Customer page
+GET {{baseUrl}}/customers/{{customerId}}/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+##### Orders #####
+
+### New order form
+GET {{baseUrl}}/orders/add/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Create an order
+POST {{baseUrl}}/orders/add/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+customer={{customerId}}
+&items-TOTAL_FORMS=1
+&items-INITIAL_FORMS=0
+&items-MIN_NUM_FORMS=1
+&items-MAX_NUM_FORMS=50
+&items-0-product={{productId}}
+&items-0-quantity=2
+
+### Find the order
+GET {{baseUrl}}/orders/?customer={{customerId}}
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp("href=\"/orders/(\\d+)/\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("orderId", m[1]); }
+%}
+
+### Change the quantity
+POST {{baseUrl}}/orders/{{orderId}}/edit/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+customer={{customerId}}
+&items-TOTAL_FORMS=1
+&items-INITIAL_FORMS=0
+&items-MIN_NUM_FORMS=1
+&items-MAX_NUM_FORMS=50
+&items-0-product={{productId}}
+&items-0-quantity=3
+
+### Confirm the order
+POST {{baseUrl}}/orders/{{orderId}}/confirm/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Order page
+GET {{baseUrl}}/orders/{{orderId}}/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Cancel the order
+POST {{baseUrl}}/orders/{{orderId}}/cancel/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Create a second order
+POST {{baseUrl}}/orders/add/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+customer={{customerId}}
+&items-TOTAL_FORMS=1
+&items-INITIAL_FORMS=0
+&items-MIN_NUM_FORMS=1
+&items-MAX_NUM_FORMS=50
+&items-0-product={{productId}}
+&items-0-quantity=1
+
+### Find the pending order
+GET {{baseUrl}}/orders/?customer={{customerId}}&status=PENDING
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp("href=\"/orders/(\\d+)/\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("pendingOrderId", m[1]); }
+%}
+
+### Delete the pending order
+POST {{baseUrl}}/orders/{{pendingOrderId}}/delete/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Sales summary
+GET {{baseUrl}}/orders/summary/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+##### Roles #####
+
+### Permissions
+GET {{baseUrl}}/permissions/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### New role form
+GET {{baseUrl}}/roles/add/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp("name=\"permissions\" value=\"(\\d+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("permissionId", m[1]); }
+%}
+
+### Create a role
+POST {{baseUrl}}/roles/add/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+name=Sales {{run}}
+&permissions={{permissionId}}
+
+### Find the role
+GET {{baseUrl}}/roles/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp(">Sales {{run}}</a>[\\s\\S]*?/roles/(\\d+)/edit/".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("roleId", m[1]); }
+%}
+
+### Role page
+GET {{baseUrl}}/roles/{{roleId}}/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Rename the role
+POST {{baseUrl}}/roles/{{roleId}}/edit/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+name=Sellers {{run}}
+&permissions={{permissionId}}
+
+### Delete the role
+POST {{baseUrl}}/roles/{{roleId}}/delete/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+##### Users #####
+
+### Users
+# The list is paginated: set userId by hand if the account is on another page.
+GET {{baseUrl}}/users/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+  { const m = text.match(new RegExp("ada{{run}}@example\\.com[\\s\\S]*?/users/(\\d+)/edit/".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("userId", m[1]); }
+%}
+
+### Lock the account
+POST {{baseUrl}}/users/{{userId}}/lock/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Unlock the account
+POST {{baseUrl}}/users/{{userId}}/unlock/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Edit the account
+# No role sent: the roles are removed.
+POST {{baseUrl}}/users/{{userId}}/edit/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+username=ada{{run}}
+&email=ada{{run}}@example.com
+
+### Delete the account
+POST {{baseUrl}}/users/{{userId}}/delete/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+##### Cleaning up #####
+
+### Delete the customer
+# Refused with a message while an order refers to the customer.
+POST {{baseUrl}}/customers/{{customerId}}/delete/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Delete the product
+# Refused while an order uses the product.
+POST {{baseUrl}}/products/{{productId}}/delete/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Delete the category
+# Refused while it has products.
+POST {{baseUrl}}/categories/{{categoryId}}/delete/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+
+### Switch to French
+POST {{baseUrl}}/i18n/setlang/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
+language=fr
+&next=/
+
+### Dashboard in French
+GET {{baseUrl}}/
+
+> {%
+  const text = String(response.body);
+  { const m = text.match(new RegExp("name=\"csrfmiddlewaretoken\" value=\"([^\"]+)\"".replaceAll("{{run}}", client.global.get("run")))); if (m) client.global.set("csrf", m[1]); }
+%}
+
+### Sign out
+POST {{baseUrl}}/accounts/logout/
+X-CSRFToken: {{csrf}}
+Content-Type: application/x-www-form-urlencoded
+
